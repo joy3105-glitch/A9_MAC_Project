@@ -69,3 +69,20 @@ README_before_final_update.md
 
 # Local ASIC Liberty
 /liberty/
+
+# Keep final FPGA experiment evidence
+!results/fpga_ice40/*_yosys.log
+!results/fpga_ice40/*_nextpnr.log
+
+# Keep final ASIC synthesis evidence
+!results/asic_sky130_filtered/*.log
+!results/asic_sky130_filtered/*_mapped.v
+
+# Keep ASIC gate-level verification evidence
+!results/asic_sky130_filtered/simulation/P[012]_C[1-5].log
+
+# Keep ASIC timing evidence
+!results/asic_sky130_filtered/timing/*_timing.log
+
+# Keep ASIC power evidence
+!results/asic_sky130_filtered/power/*_power.log

@@ -1,0 +1,24 @@
+OpenSTA 2.4.0 41a51eaf4c Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+========== POWER P2 C1 ==========
+========== POWER CONDITIONS ==========
+Clock frequency: 50 MHz
+Data input activity: 0.1
+Data input duty: 0.5
+Method: Vectorless power estimation
+========== POWER REPORT ==========
+Group                    Internal    Switching      Leakage        Total
+                            Power        Power        Power        Power (Watts)
+------------------------------------------------------------------------
+Sequential           1.134217e-04 6.132241e-06 4.388088e-10 1.195543e-04  69.4%
+Combinational        2.925842e-05 2.339642e-05 8.290904e-10 5.265567e-05  30.6%
+Macro                0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+Pad                  0.000000e+00 0.000000e+00 0.000000e+00 0.000000e+00   0.0%
+------------------------------------------------------------------------
+Total                1.426801e-04 2.952866e-05 1.267897e-09 1.722100e-04 100.0%
+                            82.9%        17.1%         0.0%
+========== POWER COMPLETE ==========

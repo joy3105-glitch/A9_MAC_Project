@@ -1,0 +1,96 @@
+
+-- Running command `
+            read_liberty -lib /home/joy/A9_MAC_Project/liberty/sky130_hd_tt_mac.lib
+            read_verilog results/asic_sky130_filtered/P0_C5_mapped.v
+            hierarchy -check -top mac_parameterized
+            check -assert
+            stat -liberty /home/joy/A9_MAC_Project/liberty/sky130_hd_tt_mac.lib
+        ' --
+
+1. Executing Liberty frontend: /home/joy/A9_MAC_Project/liberty/sky130_hd_tt_mac.lib
+Imported 428 cell types from liberty file.
+
+2. Executing Verilog-2005 frontend: results/asic_sky130_filtered/P0_C5_mapped.v
+Parsing Verilog input from `results/asic_sky130_filtered/P0_C5_mapped.v' to AST representation.
+Generating RTLIL representation for module `\mac_parameterized'.
+Successfully finished Verilog frontend.
+
+3. Executing HIERARCHY pass (managing design hierarchy).
+
+3.1. Analyzing design hierarchy..
+Top module:  \mac_parameterized
+
+3.2. Analyzing design hierarchy..
+Top module:  \mac_parameterized
+Removed 0 unused modules.
+
+4. Executing CHECK pass (checking for obvious problems).
+Checking module mac_parameterized...
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== mac_parameterized ===
+
+   Number of wires:               2005
+   Number of wire bits:           2256
+   Number of public wires:        2005
+   Number of public wire bits:    2256
+   Number of memories:               0
+   Number of memory bits:            0
+   Number of processes:              0
+   Number of cells:               2035
+     sky130_fd_sc_hd__a2111o_1       3
+     sky130_fd_sc_hd__a2111oi_0      2
+     sky130_fd_sc_hd__a211o_1        2
+     sky130_fd_sc_hd__a211oi_1       1
+     sky130_fd_sc_hd__a21bo_1        1
+     sky130_fd_sc_hd__a21boi_0       6
+     sky130_fd_sc_hd__a21o_1        12
+     sky130_fd_sc_hd__a21oi_1       96
+     sky130_fd_sc_hd__a22o_1         2
+     sky130_fd_sc_hd__a22oi_1       48
+     sky130_fd_sc_hd__a2bb2oi_1      2
+     sky130_fd_sc_hd__a31o_1         2
+     sky130_fd_sc_hd__a31oi_1       30
+     sky130_fd_sc_hd__a32oi_1        2
+     sky130_fd_sc_hd__a41o_1         1
+     sky130_fd_sc_hd__and2_0        37
+     sky130_fd_sc_hd__and3_1        25
+     sky130_fd_sc_hd__and4_1        44
+     sky130_fd_sc_hd__clkinv_1      80
+     sky130_fd_sc_hd__dfxtp_1       44
+     sky130_fd_sc_hd__maj3_1       168
+     sky130_fd_sc_hd__mux2i_1       24
+     sky130_fd_sc_hd__nand2_1      194
+     sky130_fd_sc_hd__nand2b_1      62
+     sky130_fd_sc_hd__nand3_1       33
+     sky130_fd_sc_hd__nand3b_1       1
+     sky130_fd_sc_hd__nand4_1       11
+     sky130_fd_sc_hd__nand4b_1       2
+     sky130_fd_sc_hd__nor2_1       242
+     sky130_fd_sc_hd__nor2b_1       61
+     sky130_fd_sc_hd__nor3_1        33
+     sky130_fd_sc_hd__nor4_1         8
+     sky130_fd_sc_hd__o211ai_1       3
+     sky130_fd_sc_hd__o21a_1        21
+     sky130_fd_sc_hd__o21ai_0       88
+     sky130_fd_sc_hd__o21ba_1        1
+     sky130_fd_sc_hd__o21bai_1      10
+     sky130_fd_sc_hd__o221ai_1       1
+     sky130_fd_sc_hd__o22ai_1        2
+     sky130_fd_sc_hd__o311ai_0       3
+     sky130_fd_sc_hd__o31a_1         4
+     sky130_fd_sc_hd__o31ai_1        6
+     sky130_fd_sc_hd__o32a_1         2
+     sky130_fd_sc_hd__o41a_1         1
+     sky130_fd_sc_hd__or2_0         10
+     sky130_fd_sc_hd__or3_1         16
+     sky130_fd_sc_hd__or4_1          1
+     sky130_fd_sc_hd__xnor2_1      358
+     sky130_fd_sc_hd__xnor3_1       29
+     sky130_fd_sc_hd__xor2_1       166
+     sky130_fd_sc_hd__xor3_1        34
+
+   Chip area for module '\mac_parameterized': 15172.051200
+

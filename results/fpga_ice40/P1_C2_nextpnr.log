@@ -1,0 +1,632 @@
+Warning: No PCF file specified; IO pins will be placed automatically
+
+Info: Packing constants..
+Info: Packing IOs..
+Info: Packing LUT-FFs..
+Info:      345 LCs used as LUT4 only
+Info:       43 LCs used as LUT4 and DFF
+Info: Packing non-LUT FFs..
+Info:        3 LCs used as DFF only
+Info: Packing carries..
+Info:       71 LCs used as CARRY only
+Info: Packing indirect carry+LUT pairs...
+Info:       19 LUTs merged into carry LCs
+Info: Packing RAMs..
+Info: Placing PLLs..
+Info: Packing special functions..
+Info: Packing PLLs..
+Info: Promoting globals..
+Info: promoting clk$SB_IO_IN (fanout 46)
+Info: promoting rst$SB_IO_IN [reset] (fanout 46)
+Info: promoting Y_SB_DFFESR_Q_E_SB_LUT4_I2_O [cen] (fanout 19)
+Info: Constraining chains...
+Info:       13 LCs used to legalise carry chains.
+Info: Checksum: 0x305a92bb
+
+Info: Annotating ports with timing budgets for target frequency 50.00 MHz
+Info: Checksum: 0x74da31ca
+
+Info: Device utilisation:
+Info: 	         ICESTORM_LC:   458/ 7680     5%
+Info: 	        ICESTORM_RAM:     0/   32     0%
+Info: 	               SB_IO:    29/  256    11%
+Info: 	               SB_GB:     3/    8    37%
+Info: 	        ICESTORM_PLL:     0/    2     0%
+Info: 	         SB_WARMBOOT:     0/    1     0%
+
+Info: Placed 0 cells based on constraints.
+Info: Creating initial analytic placement for 296 cells, random placement wirelen = 12806.
+Info:     at initial placer iter 0, wirelen = 807
+Info:     at initial placer iter 1, wirelen = 744
+Info:     at initial placer iter 2, wirelen = 719
+Info:     at initial placer iter 3, wirelen = 745
+Info: Running main analytical placer, max placement attempts per cell = 30012.
+Info:     at iteration #1, type ALL: wirelen solved = 734, spread = 2049, legal = 2126; time = 0.01s
+Info:     at iteration #2, type ALL: wirelen solved = 795, spread = 1769, legal = 1835; time = 0.01s
+Info:     at iteration #3, type ALL: wirelen solved = 822, spread = 1754, legal = 1829; time = 0.01s
+Info:     at iteration #4, type ALL: wirelen solved = 883, spread = 1586, legal = 1709; time = 0.01s
+Info:     at iteration #5, type ALL: wirelen solved = 904, spread = 1596, legal = 1725; time = 0.01s
+Info:     at iteration #6, type ALL: wirelen solved = 919, spread = 1616, legal = 1720; time = 0.01s
+Info:     at iteration #7, type ALL: wirelen solved = 936, spread = 1745, legal = 1829; time = 0.01s
+Info:     at iteration #8, type ALL: wirelen solved = 972, spread = 1530, legal = 1672; time = 0.01s
+Info:     at iteration #9, type ALL: wirelen solved = 981, spread = 1674, legal = 1838; time = 0.01s
+Info:     at iteration #10, type ALL: wirelen solved = 1013, spread = 1571, legal = 1753; time = 0.01s
+Info:     at iteration #11, type ALL: wirelen solved = 1083, spread = 1623, legal = 1751; time = 0.01s
+Info:     at iteration #12, type ALL: wirelen solved = 1033, spread = 1715, legal = 1827; time = 0.01s
+Info:     at iteration #13, type ALL: wirelen solved = 1030, spread = 1664, legal = 1781; time = 0.01s
+Info: HeAP Placer Time: 0.12s
+Info:   of which solving equations: 0.09s
+Info:   of which spreading cells: 0.01s
+Info:   of which strict legalisation: 0.00s
+
+Info: Running simulated annealing placer for refinement.
+Info:   at iteration #1: temp = 0.000000, timing cost = 204, wirelen = 1672
+Info:   at iteration #5: temp = 0.000000, timing cost = 172, wirelen = 1371
+Info:   at iteration #10: temp = 0.000000, timing cost = 181, wirelen = 1325
+Info:   at iteration #14: temp = 0.000000, timing cost = 177, wirelen = 1296 
+Info: SA placement time 0.14s
+
+Info: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 41.79 MHz (FAIL at 50.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 11.12 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.11 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ -3932,  -2846) |******** 
+Info: [ -2846,  -1760) |******** 
+Info: [ -1760,   -674) | 
+Info: [  -674,    412) | 
+Info: [   412,   1498) |******** 
+Info: [  1498,   2584) | 
+Info: [  2584,   3670) | 
+Info: [  3670,   4756) | 
+Info: [  4756,   5842) | 
+Info: [  5842,   6928) | 
+Info: [  6928,   8014) |**** 
+Info: [  8014,   9100) |****************** 
+Info: [  9100,  10186) |**** 
+Info: [ 10186,  11272) |************************ 
+Info: [ 11272,  12358) |*************************************** 
+Info: [ 12358,  13444) |** 
+Info: [ 13444,  14530) |* 
+Info: [ 14530,  15616) |* 
+Info: [ 15616,  16702) |******************************************************** 
+Info: [ 16702,  17788) |*********************************************** 
+Info: Checksum: 0x7277c820
+
+Info: Routing..
+Info: Setting up routing queue.
+Info: Routing 1361 arcs.
+Info:            |   (re-)routed arcs  |   delta    | remaining|       time spent     |
+Info:    IterCnt |  w/ripup   wo/ripup |  w/r  wo/r |      arcs| batch(sec) total(sec)|
+Info:       1000 |       85        780 |   85   780 |       455|       0.15       0.15|
+Info:       1523 |      138       1246 |   53   466 |         0|       0.08       0.23|
+Info: Routing complete.
+Info: Router1 time 0.23s
+Info: Checksum: 0x7b389498
+
+Info: Critical path report for clock 'clk$SB_IO_IN_$glb_clk' (posedge -> posedge):
+Info: curr total
+Info:  0.5  0.5  Source clear_pipe_SB_DFFSR_Q_DFFLC.O
+Info:  0.6  1.1    Net Y_SB_DFFESR_Q_E[1] budget 0.000000 ns (17,14) -> (16,13)
+Info:                Sink acc_base_ext_SB_LUT4_O_18_LC.I2
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:74.11-74.21
+Info:  0.4  1.5  Source acc_base_ext_SB_LUT4_O_18_LC.O
+Info:  0.6  2.1    Net acc_base_ext[0] budget 0.000000 ns (16,13) -> (16,14)
+Info:                Sink sum_ext_SB_LUT4_O_18_LC.I2
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:78.35-78.47
+Info:  0.2  2.3  Source sum_ext_SB_LUT4_O_18_LC.COUT
+Info:  0.3  2.6    Net sum_ext_SB_LUT4_O_I3[1] budget 0.260000 ns (16,14) -> (16,14)
+Info:                Sink sum_ext_SB_LUT4_O_8_LC.I3
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:171.19-171.52
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3  2.9  Source sum_ext_SB_LUT4_O_8_LC.O
+Info:  0.6  3.5    Net sum_ext[1] budget 0.000000 ns (16,14) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.I3
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:79.35-79.42
+Info:  0.3  3.8  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.O
+Info:  0.6  4.4    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_I2[1] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.I2
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:49.21-49.23
+Info:  0.2  4.6  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.COUT
+Info:  0.0  4.6    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[1] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_7$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  4.7  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_7$CARRY.COUT
+Info:  0.0  4.7    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[2] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_6$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  4.9  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_6$CARRY.COUT
+Info:  0.0  4.9    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[3] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_5$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.0  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_5$CARRY.COUT
+Info:  0.0  5.0    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[4] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_4$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.1  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_4$CARRY.COUT
+Info:  0.0  5.1    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[5] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_3$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.3  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_3$CARRY.COUT
+Info:  0.0  5.3    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[6] budget 0.000000 ns (15,15) -> (15,15)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_2$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.4  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_2$CARRY.COUT
+Info:  0.2  5.6    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[7] budget 0.190000 ns (15,15) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_1$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.7  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_1$CARRY.COUT
+Info:  0.0  5.7    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[8] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  5.8  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO$CARRY.COUT
+Info:  0.0  5.8    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[9] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_18$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.0  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_18$CARRY.COUT
+Info:  0.0  6.0    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[10] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_17$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.1  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_17$CARRY.COUT
+Info:  0.0  6.1    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[11] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_16$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.2  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_16$CARRY.COUT
+Info:  0.0  6.2    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[12] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_15$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.3  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_15$CARRY.COUT
+Info:  0.0  6.3    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[13] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_14$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.5  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_14$CARRY.COUT
+Info:  0.0  6.5    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[14] budget 0.000000 ns (15,16) -> (15,16)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_13$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.6  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_13$CARRY.COUT
+Info:  0.2  6.8    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[15] budget 0.190000 ns (15,16) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_12$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  6.9  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_12$CARRY.COUT
+Info:  0.0  6.9    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[16] budget 0.000000 ns (15,17) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_11$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  7.0  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_11$CARRY.COUT
+Info:  0.0  7.0    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[17] budget 0.000000 ns (15,17) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_10$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  7.2  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_10$CARRY.COUT
+Info:  0.0  7.2    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[18] budget 0.000000 ns (15,17) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_9$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  7.3  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_9$CARRY.COUT
+Info:  0.0  7.3    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[19] budget 0.000000 ns (15,17) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1  7.4  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_LC.COUT
+Info:  0.3  7.7    Net $nextpnr_ICESTORM_LC_3$I3 budget 0.260000 ns (15,17) -> (15,17)
+Info:                Sink $nextpnr_ICESTORM_LC_3.I3
+Info:  0.3  8.0  Source $nextpnr_ICESTORM_LC_3.O
+Info:  0.6  8.6    Net acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_I0[20] budget 0.000000 ns (15,17) -> (15,17)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_LC.I0
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:178.18-178.39
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:37.23-37.25
+Info:  0.4  9.0  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_O_1_LC.O
+Info:  1.3 10.3    Net acc_next_SB_LUT4_O_15_I2[1] budget 0.000000 ns (15,17) -> (15,12)
+Info:                Sink acc_next_SB_LUT4_O_15_I2_SB_LUT4_I2_12_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 10.7  Source acc_next_SB_LUT4_O_15_I2_SB_LUT4_I2_12_LC.O
+Info:  0.6 11.3    Net acc_next_SB_LUT4_I3_O[0] budget 0.000000 ns (15,12) -> (14,12)
+Info:                Sink $nextpnr_ICESTORM_LC_8.I1
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:114.28-114.44
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 11.6  Source $nextpnr_ICESTORM_LC_8.COUT
+Info:  0.0 11.6    Net $nextpnr_ICESTORM_LC_8$O budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_8$CARRY.CIN
+Info:  0.1 11.7  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_8$CARRY.COUT
+Info:  0.0 11.7    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[1] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_7$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 11.8  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_7$CARRY.COUT
+Info:  0.0 11.8    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[2] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_6$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 11.9  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_6$CARRY.COUT
+Info:  0.0 11.9    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[3] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_5$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.1  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_5$CARRY.COUT
+Info:  0.0 12.1    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[4] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_4$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.2  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_4$CARRY.COUT
+Info:  0.0 12.2    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[5] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_3$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.3  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_3$CARRY.COUT
+Info:  0.0 12.3    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[6] budget 0.000000 ns (14,12) -> (14,12)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_2$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.5  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_2$CARRY.COUT
+Info:  0.2 12.6    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[7] budget 0.190000 ns (14,12) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_1$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.8  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_1$CARRY.COUT
+Info:  0.0 12.8    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[8] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 12.9  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO$CARRY.COUT
+Info:  0.0 12.9    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[9] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_16$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.0  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_16$CARRY.COUT
+Info:  0.0 13.0    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[10] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_15$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.2  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_15$CARRY.COUT
+Info:  0.0 13.2    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[11] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_14$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.3  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_14$CARRY.COUT
+Info:  0.0 13.3    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[12] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_13$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.4  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_13$CARRY.COUT
+Info:  0.0 13.4    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[13] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_12$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.5  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_12$CARRY.COUT
+Info:  0.0 13.5    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[14] budget 0.000000 ns (14,13) -> (14,13)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_11$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 13.7  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_11$CARRY.COUT
+Info:  0.2 13.9    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[15] budget 0.190000 ns (14,13) -> (14,14)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_10$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 14.0  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_10$CARRY.COUT
+Info:  0.0 14.0    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[16] budget 0.000000 ns (14,14) -> (14,14)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_9$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 14.1  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_CARRY_CO_9$CARRY.COUT
+Info:  0.0 14.1    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[17] budget 0.000000 ns (14,14) -> (14,14)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_LC.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 14.2  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_LC.COUT
+Info:  0.3 14.5    Net $nextpnr_ICESTORM_LC_9$I3 budget 0.260000 ns (14,14) -> (14,14)
+Info:                Sink $nextpnr_ICESTORM_LC_9.I3
+Info:  0.3 14.8  Source $nextpnr_ICESTORM_LC_9.O
+Info:  0.6 15.4    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_I0[18] budget 0.000000 ns (14,14) -> (14,14)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_LC.I0
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:107.21-107.31
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:37.23-37.25
+Info:  0.4 15.8  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_O_LC.O
+Info:  0.6 16.4    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O[3] budget 0.000000 ns (14,14) -> (13,15)
+Info:                Sink sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I0_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3 16.7  Source sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I0_LC.O
+Info:  1.3 18.0    Net sum_ext_SB_LUT4_I2_O_SB_LUT4_I3_O_SB_LUT4_I0_O[2] budget 0.000000 ns (13,15) -> (11,14)
+Info:                Sink y_next_SB_LUT4_O_I1_SB_LUT4_O_17_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:62.5-70.4
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3 18.3  Source y_next_SB_LUT4_O_I1_SB_LUT4_O_17_LC.O
+Info:  0.6 18.9    Net y_next_SB_LUT4_O_I1[0] budget 0.000000 ns (11,14) -> (11,15)
+Info:                Sink $nextpnr_ICESTORM_LC_6.I1
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 19.2  Source $nextpnr_ICESTORM_LC_6.COUT
+Info:  0.0 19.2    Net $nextpnr_ICESTORM_LC_6$O budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.CIN
+Info:  0.1 19.3  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_8$CARRY.COUT
+Info:  0.0 19.3    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[1] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_7$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 19.4  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_7$CARRY.COUT
+Info:  0.0 19.4    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[2] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_6$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 19.6  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_6$CARRY.COUT
+Info:  0.0 19.6    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[3] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_5$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 19.7  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_5$CARRY.COUT
+Info:  0.0 19.7    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[4] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_4$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 19.8  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_4$CARRY.COUT
+Info:  0.0 19.8    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[5] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_3$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 19.9  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_3$CARRY.COUT
+Info:  0.0 19.9    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[6] budget 0.000000 ns (11,15) -> (11,15)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_2$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.1  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_2$CARRY.COUT
+Info:  0.2 20.3    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[7] budget 0.190000 ns (11,15) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_1$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.4  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_1$CARRY.COUT
+Info:  0.0 20.4    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[8] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.5  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO$CARRY.COUT
+Info:  0.0 20.5    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[9] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_18$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.6  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_18$CARRY.COUT
+Info:  0.0 20.6    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[10] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_17$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.8  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_17$CARRY.COUT
+Info:  0.0 20.8    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[11] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_16$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 20.9  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_16$CARRY.COUT
+Info:  0.0 20.9    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[12] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_15$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.0  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_15$CARRY.COUT
+Info:  0.0 21.0    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[13] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_14$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.1  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_14$CARRY.COUT
+Info:  0.0 21.1    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[14] budget 0.000000 ns (11,16) -> (11,16)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_13$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.3  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_13$CARRY.COUT
+Info:  0.2 21.5    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[15] budget 0.190000 ns (11,16) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_12$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.6  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_12$CARRY.COUT
+Info:  0.0 21.6    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[16] budget 0.000000 ns (11,17) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_11$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.7  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_11$CARRY.COUT
+Info:  0.0 21.7    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[17] budget 0.000000 ns (11,17) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_10$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 21.8  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_10$CARRY.COUT
+Info:  0.0 21.8    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[18] budget 0.000000 ns (11,17) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_9$CARRY.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 22.0  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I3_SB_CARRY_CO_9$CARRY.COUT
+Info:  0.0 22.0    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[19] budget 0.000000 ns (11,17) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_LC.CIN
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 22.1  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_LC.COUT
+Info:  0.3 22.4    Net $nextpnr_ICESTORM_LC_7$I3 budget 0.260000 ns (11,17) -> (11,17)
+Info:                Sink $nextpnr_ICESTORM_LC_7.I3
+Info:  0.3 22.7  Source $nextpnr_ICESTORM_LC_7.O
+Info:  0.6 23.3    Net y_next_SB_LUT4_O_I2_SB_LUT4_O_1_I0[20] budget 5.936000 ns (11,17) -> (11,17)
+Info:                Sink y_next_SB_LUT4_O_I2_SB_LUT4_O_1_LC.I0
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:202.18-202.48
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:37.23-37.25
+Info:  0.4 23.7  Source y_next_SB_LUT4_O_I2_SB_LUT4_O_1_LC.O
+Info:  0.6 24.3    Net y_next_SB_LUT4_O_I2[1] budget 0.659000 ns (11,17) -> (11,18)
+Info:                Sink y_next_SB_LUT4_O_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4 24.7  Setup y_next_SB_LUT4_O_LC.I2
+Info: 13.4 ns logic, 11.3 ns routing
+
+Info: Critical path report for cross-domain path '<async>' -> 'posedge clk$SB_IO_IN_$glb_clk':
+Info: curr total
+Info:  0.0  0.0  Source B[2]$sb_io.D_IN_0
+Info:  2.1  2.1    Net B[2]$SB_IO_IN budget 2.448000 ns (20,33) -> (19,16)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_LUT4_O_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.3  2.4  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_I3_SB_LUT4_O_LC.O
+Info:  0.6  3.0    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_I3[3] budget 2.448000 ns (19,16) -> (18,16)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_LC.I0
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  3.5  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_LC.O
+Info:  0.6  4.1    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_4_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_I1[1] budget 2.447000 ns (18,16) -> (19,16)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_4_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  4.4  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_4_I1_SB_LUT4_O_I1_SB_LUT4_O_2_I1_SB_LUT4_I3_O_SB_LUT4_O_1_LC.O
+Info:  1.0  5.4    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_2_I2_SB_LUT4_O_1_I1[0] budget 2.450000 ns (19,16) -> (19,18)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_2_I1_SB_LUT4_O_2_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  5.8  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_2_I1_SB_LUT4_O_2_LC.O
+Info:  1.3  7.1    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_6_I1_SB_LUT4_O_2_I1[0] budget 2.450000 ns (19,18) -> (18,16)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_I1_SB_LUT4_O_2_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  7.5  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_I1_SB_LUT4_O_2_LC.O
+Info:  0.6  8.1    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_I1[0] budget 2.457000 ns (18,16) -> (18,17)
+Info:                Sink product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_LC.I1
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/cells_map.v:6.21-6.22
+Info:  0.4  8.5  Source product_SB_LUT4_O_11_I2_SB_LUT4_I2_O_SB_LUT4_O_5_LC.O
+Info:  1.3  9.8    Net product_SB_LUT4_O_11_I2_SB_LUT4_I2_O[11] budget 2.457000 ns (18,17) -> (17,15)
+Info:                Sink product_SB_LUT4_O_8_LC.I2
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/techmap.v:200.21-200.22
+Info:  0.2 10.1  Source product_SB_LUT4_O_8_LC.COUT
+Info:  0.2 10.3    Net product_SB_LUT4_O_I3[13] budget 0.190000 ns (17,15) -> (17,16)
+Info:                Sink product_SB_LUT4_O_7_LC.CIN
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 10.4  Source product_SB_LUT4_O_7_LC.COUT
+Info:  0.0 10.4    Net product_SB_LUT4_O_I3[14] budget 0.000000 ns (17,16) -> (17,16)
+Info:                Sink product_SB_LUT4_O_6_LC.CIN
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.1 10.5  Source product_SB_LUT4_O_6_LC.COUT
+Info:  0.3 10.8    Net product_SB_LUT4_O_I3[15] budget 0.260000 ns (17,16) -> (17,16)
+Info:                Sink product_SB_LUT4_O_5_LC.I3
+Info:                Defined in:
+Info:                  /usr/bin/../share/yosys/ice40/arith_map.v:51.21-51.22
+Info:  0.3 11.1  Setup product_SB_LUT4_O_5_LC.I3
+Info: 3.2 ns logic, 8.0 ns routing
+
+Info: Critical path report for cross-domain path 'posedge clk$SB_IO_IN_$glb_clk' -> '<async>':
+Info: curr total
+Info:  0.5  0.5  Source y_next_SB_LUT4_O_3_LC.O
+Info:  2.8  3.4    Net Y[4]$SB_IO_OUT budget 19.459999 ns (11,18) -> (33,17)
+Info:                Sink Y[4]$sb_io.D_OUT_0
+Info:                Defined in:
+Info:                  rtl/mac_pipeline.sv:20.44-20.45
+Info: 0.5 ns logic, 2.8 ns routing
+
+Warning: Max frequency for clock 'clk$SB_IO_IN_$glb_clk': 40.50 MHz (FAIL at 50.00 MHz)
+
+Info: Max delay <async>                       -> posedge clk$SB_IO_IN_$glb_clk: 11.11 ns
+Info: Max delay posedge clk$SB_IO_IN_$glb_clk -> <async>                      : 3.39 ns
+
+Info: Slack histogram:
+Info:  legend: * represents 1 endpoint(s)
+Info:          + represents [1,1) endpoint(s)
+Info: [ -4689,  -3534) |*******+
+Info: [ -3534,  -2379) |****** 
+Info: [ -2379,  -1224) | 
+Info: [ -1224,    -69) |+
+Info: [   -69,   1086) |****** 
+Info: [  1086,   2241) | 
+Info: [  2241,   3396) | 
+Info: [  3396,   4551) | 
+Info: [  4551,   5706) | 
+Info: [  5706,   6861) | 
+Info: [  6861,   8016) |************ 
+Info: [  8016,   9171) |******+
+Info: [  9171,  10326) |***+
+Info: [ 10326,  11481) |************ 
+Info: [ 11481,  12636) |*********+
+Info: [ 12636,  13791) |****************** 
+Info: [ 13791,  14946) |*****************+
+Info: [ 14946,  16101) |********+
+Info: [ 16101,  17256) |********************+
+Info: [ 17256,  18411) |************************************************************ 
+2 warnings, 0 errors
+
+Info: Program finished normally.

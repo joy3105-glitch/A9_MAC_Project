@@ -1,0 +1,19 @@
+========== ASIC SKY130 SUMMARY ==========
+P0_C1: cells= 392, FF= 24, area=   3404.52 um2, PASS
+P0_C2: cells= 724, FF= 28, area=   5763.03 um2, PASS
+P0_C3: cells= 951, FF= 32, area=   7647.33 um2, PASS
+P0_C4: cells=1273, FF= 36, area=   9964.56 um2, PASS
+P0_C5: cells=2035, FF= 44, area=  15172.05 um2, PASS
+P1_C1: cells= 371, FF= 38, area=   2904.04 um2, PASS
+P1_C2: cells= 697, FF= 46, area=   5154.94 um2, PASS
+P1_C3: cells= 947, FF= 54, area=   6877.85 um2, PASS
+P1_C4: cells=1255, FF= 62, area=   8845.98 um2, PASS
+P1_C5: cells=1955, FF= 78, area=  13857.04 um2, PASS
+P2_C1: cells= 397, FF= 52, area=   3294.41 um2, PASS
+P2_C2: cells= 741, FF= 64, area=   5612.88 um2, PASS
+P2_C3: cells= 994, FF= 76, area=   7483.43 um2, PASS
+P2_C4: cells=1291, FF= 88, area=   9519.13 um2, PASS
+P2_C5: cells=2007, FF=112, area=  14742.89 um2, PASS
+
+Saved: results/asic_sky130_filtered/asic_sky130_summary.csv
+Saved: results/report_figures/asic_area_vs_config.png

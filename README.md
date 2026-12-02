@@ -22,6 +22,45 @@ Xây MAC datapath và khảo sát ảnh hưởng của bit-width/pipeline đến
 - PPA/Fmax/latency table.
 - Numerical error analysis.
 
+### Đối tượng và phạm vi nghiên cứu
+
+| Nội dung | Phạm vi |
+|---|---|
+| Đối tượng | Một MAC datapath độc lập, signed fixed-point |
+| Độ rộng dữ liệu | C1–C5, input 6–16 bit |
+| Phân bổ fractional bits | F1–F5, input cố định 8 bit |
+| Kiến trúc | P0, P1, P2 |
+| Ma trận tổng hợp | 5 cấu hình bit-width × 3 kiến trúc = 15 cấu hình |
+| Xử lý số học | Rounding, truncation, saturation, wrap-around; so sánh sai số bằng Python |
+| FPGA | iCE40 HX8K, tổng hợp và place-and-route |
+| ASIC | SKY130 HD TT, mapped netlist và phân tích trước layout |
+| Độ chính xác | MAE, MSE, RMSE, Max Error |
+| Chi phí và hiệu năng | LUT4, FF, Carry, cell area, estimated power, Fmax, latency, II |
+
+Phạm vi hiện tại không bao gồm MAC array, bộ gia tốc hoàn chỉnh, chế tạo chip hoặc đo công suất thực tế. Các tham số được lựa chọn phục vụ khảo sát, không phải ràng buộc bắt buộc của đề tài.
+
+### Phương pháp và quy trình thực hiện
+
+```mermaid
+flowchart TD
+    N[Numeric specification] --> F[Floating-point reference]
+    N --> G[Fixed-point golden model]
+    F --> E[Numerical error analysis]
+    G --> E
+    G --> V[Verification vectors]
+    G --> R[Parameterized RTL: P0, P1, P2]
+    R --> T[RTL verification]
+    V --> T
+    T --> FPGA[FPGA synthesis and place-and-route]
+    T --> ASIC[ASIC mapping, gate-level verification, STA and power]
+    E --> P[Accuracy and hardware cost comparison]
+    FPGA --> P
+    ASIC --> P
+    P --> O[Pareto analysis and recommendation]
+```
+
+Floating-point reference cung cấp kết quả tham chiếu số học; fixed-point golden model cung cấp kết quả mong đợi theo đúng định dạng và chính sách số học. Hai phép so sánh phục vụ hai mục đích khác nhau: đánh giá sai số lượng tử hóa và kiểm chứng tính đúng chức năng của RTL.
+
 ## 2. Công cụ và môi trường thực nghiệm
 
 | Công cụ | Mục đích |
@@ -48,6 +87,17 @@ Cấu hình tham chiếu ban đầu:
 | Accumulator | 24 | Q16.8 |
 | Output | 8 | Q4.4 |
 
+### Cơ sở lựa chọn cấu hình tham chiếu
+
+Quy ước Qm.n của dự án: m bao gồm bit dấu, n là số bit phần phân số; tổng độ rộng là m + n.
+
+- Input Q4.4 là cấu hình tham chiếu 8 bit, có bước lượng tử 0.0625 và miền biểu diễn từ -8 đến 7.9375.
+- Product 16 bit Q8.8 giữ đầy đủ kết quả nhân hai toán hạng signed 8 bit.
+- Accumulator 24 bit Q16.8 giữ nguyên 8 fractional bits và mở rộng phần nguyên để hạn chế overflow khi tích lũy.
+- Output Q4.4 thống nhất định dạng kết quả và yêu cầu chuyển đổi độ phân giải sau tích lũy.
+
+Đây là cấu hình khởi đầu để xây dựng và kiểm chứng mô hình, không phải cấu hình đã được chứng minh tối ưu.
+
 Chính sách số học mặc định:
 
 - Signed fixed-point arithmetic.
@@ -73,6 +123,15 @@ Output được giữ cố định ở Q4.4 trong bit-width sweep.
 Cấu hình C2 sử dụng accumulator 19 bit trong thực nghiệm,
 khác với accumulator 24 bit của cấu hình tham chiếu ban đầu.
 
+### Cơ sở xây dựng C1–C5
+
+- Giữ 4 bit phần nguyên (bao gồm bit dấu), tăng fractional bits từ 2 đến 12 để khảo sát độ phân giải trong miền biểu diễn gần tương đương.
+- Product width và product fractional bits bằng hai lần các thông số tương ứng của input để giữ đầy đủ kết quả nhân.
+- Accumulator giữ cùng fractional bits với product và bổ sung 3 bit dự phòng, đủ để chứa tổng 8 tích signed đầy đủ khi bắt đầu từ 0. Đây là quy tắc thiết kế cho chuỗi khảo sát, không phải độ rộng tối thiểu cho mọi workload.
+- Output giữ cố định Q4.4 để so sánh cùng định dạng kết quả; lượng tử hóa đầu ra có thể giới hạn lợi ích của việc tăng độ rộng nội bộ.
+
+Vì input, product và accumulator cùng thay đổi, C1–C5 là khảo sát các cấu hình độ rộng datapath, không phải thí nghiệm chỉ thay đổi duy nhất input width. C2 dùng 16 + 3 = 19 bit accumulator theo quy tắc trên, trong khi cấu hình tham chiếu dùng 24 bit.
+
 ## 5. Kiến trúc MAC
 
 Ba kiến trúc RTL được triển khai để khảo sát ảnh hưởng
@@ -83,6 +142,38 @@ của pipeline đến tài nguyên phần cứng và hiệu năng.
 | P0 | [mac_parameterized.sv](rtl/mac_parameterized.sv) | 1 cycle | 1 |
 | P1 | [mac_pipeline.sv](rtl/mac_pipeline.sv) | 2 cycles | 1 |
 | P2 | [mac_pipeline2.sv](rtl/mac_pipeline2.sv) | 3 cycles | 1 |
+
+### Sơ đồ chức năng datapath
+
+```mermaid
+flowchart LR
+    A[A, B] --> M[Signed multiplier]
+    M --> S[Product rescale]
+    S --> C[Addition and accumulator saturation]
+    R[Accumulator register] --> B[Select zero or accumulator]
+    B --> C
+    CL[clear_acc] --> B
+    C --> R
+    C --> O[Output rescale and saturation]
+    O --> Y[Output register Y]
+```
+
+Sơ đồ chức năng P0 được giản lược từ RTL. Giá trị accumulator kế tiếp (`acc_next`) được dùng đồng thời để cập nhật accumulator và tính đầu ra; không có thêm một chu kỳ riêng giữa hai thanh ghi này. `valid_in`, `valid_out` và reset được lược bỏ khỏi hình.
+
+```mermaid
+flowchart TD
+    subgraph P0[P0 - 1 cycle]
+        A0[Input] --> M0[Multiply and rescale] --> C0[Accumulate and output conversion] --> R0[Accumulator and output registers]
+    end
+    subgraph P1[P1 - 2 cycles]
+        A1[Input] --> M1[Multiply and rescale] --> P11[Product register] --> C1[Accumulate and output conversion] --> R1[Accumulator and output registers]
+    end
+    subgraph P2[P2 - 3 cycles]
+        A2[Input] --> I2[Input registers] --> M2[Multiply and rescale] --> P22[Product register] --> C2[Accumulate and output conversion] --> R2[Accumulator and output registers]
+    end
+```
+
+Sơ đồ so sánh vị trí thanh ghi bổ sung; đường hồi tiếp accumulator như sơ đồ P0 được lược bỏ. Tín hiệu valid và clear được truyền đồng bộ qua các tầng pipeline tương ứng. P0 không có tầng pipeline bổ sung nhưng vẫn có thanh ghi accumulator và output.
 
 ### P0 – Parameterized MAC
 
@@ -168,6 +259,20 @@ Các chỉ số đánh giá:
 - Mean Squared Error (MSE).
 - Root Mean Squared Error (RMSE).
 - Maximum Absolute Error.
+
+### Điều kiện thực nghiệm
+
+| Tham số | Giá trị |
+|---|---|
+| Số mẫu | 1000 cặp vector A, B |
+| Độ dài mỗi vector | 8 |
+| Phân bố đầu vào | Uniform trong [-0.75, 0.75] |
+| Random seed | 42 |
+| Output | Q4.4 |
+
+Các điều kiện trên áp dụng cho bit-width sweep và fractional-bit sweep. Mỗi mẫu đánh giá kết quả tích lũy cuối chuỗi so với floating-point reference. Cùng bộ dữ liệu được sử dụng cho các cấu hình trong mỗi khảo sát. Tổng trị tuyệt đối của 8 tích thực không vượt quá 4.5 trong miền dữ liệu này, giúp hạn chế ảnh hưởng của overflow. Các trường hợp overflow được khảo sát riêng.
+
+Bộ 1000 mẫu đánh giá sai số khác với bộ 655 vector kiểm chứng RTL cho mỗi cấu hình. MAE là trung bình sai số tuyệt đối, MSE là trung bình bình phương sai số, RMSE là căn bậc hai của MSE và Max Error là sai số tuyệt đối lớn nhất.
 
 ### 7.1. Bit-width sweep
 
@@ -444,6 +549,8 @@ Fmax trên ASIC SKY130 HD so với P0.
 FPGA Fmax và ASIC Fmax được xác định bằng các flow khác nhau,
 do đó cần xem xét điều kiện thực nghiệm khi so sánh.
 
+Cần lưu ý rằng vị trí thanh ghi khác nhau có thể làm đường nhân thuộc nhóm input-to-register ở P0/P1 nhưng thuộc nhóm register-to-register ở P2. Do đó, chỉ tiêu register-to-register Fmax chưa nhất thiết bao phủ cùng các đường dữ liệu giữa các kiến trúc. Cần rà soát các nhóm timing path trước khi kết luận nguyên nhân chênh lệch hoặc hiệu quả pipeline trên ASIC.
+
 ### 10.3. Accuracy và hardware cost
 
 ![ASIC area vs MAE](results/ppa_plots/asic_area_vs_mae.png)
@@ -475,6 +582,8 @@ Biểu đồ biểu diễn hai trục area và Fmax của các ứng viên
 
 Việc một cấu hình thuộc Pareto frontier không có nghĩa
 cấu hình đó tối ưu đối với mọi mục tiêu thiết kế.
+
+Với bộ tiêu chí hiện tại, Pareto không loại bỏ cấu hình nào trong 15 cấu hình. Việc chọn cấu hình cuối cùng cần thêm ràng buộc ứng dụng; kết quả cũng phụ thuộc vào phương pháp ước lượng timing và power.
 
 Nguồn dữ liệu:
 [asic_pareto_summary.csv](results/asic_pareto_summary.csv).
@@ -530,6 +639,8 @@ của đề tài.
 
 Việc lựa chọn kiến trúc phụ thuộc vào các yêu cầu
 và ràng buộc cụ thể của ứng dụng.
+
+P1-C3 đạt FPGA Fmax 36.75 MHz, chưa đáp ứng mục tiêu khảo sát 50 MHz. Nếu đồng thời yêu cầu MAE <= 0.02 và FPGA Fmax >= 50 MHz thì không có cấu hình nào trong ma trận hiện tại đáp ứng cả hai. Các đề xuất trên vì vậy là lựa chọn sơ bộ theo từng tiêu chí, không phải kết luận tối ưu chung.
 
 Kết quả chi tiết:
 [optimization_recommendation.csv](results/optimization_recommendation.csv).
@@ -720,3 +831,20 @@ có thể được xem trực tiếp mà không cần chạy lại synthesis.
 Mã nguồn, testbench, verification vectors, synthesis reports,
 timing reports, power reports, bảng số liệu và biểu đồ
 được lưu trong các thư mục tương ứng của dự án.
+
+### Đối chiếu tiến độ theo các mốc đề tài
+
+| Mốc | Nội dung | Trạng thái hiện tại |
+|---|---|---|
+| Tuần 2 | Numeric specification | Đã có đặc tả và mô hình số học |
+| Tuần 5 | MAC baseline | Đã có RTL và kiểm chứng |
+| Tuần 8 | Parameter sweep | Đã có kết quả bit-width, fractional bits, pipeline và khảo sát số học |
+| Tuần 11 | FPGA/ASIC metrics | Đã có kết quả tổng hợp, timing và ASIC power ước lượng |
+| Tuần 15 | Optimization recommendation | Đã có đề xuất sơ bộ, cần rà soát và hoàn thiện |
+
+### Nội dung tiếp tục thực hiện
+
+- Rà soát điều kiện thực nghiệm và khả năng tái lập kết quả.
+- Phân tích các nhóm timing path để làm rõ ảnh hưởng của pipeline trên ASIC.
+- Hoàn thiện tiêu chí lựa chọn cấu hình và kết luận đánh đổi accuracy – hardware cost – performance.
+- Hoàn thiện báo cáo đồ án, cơ sở lý thuyết và tài liệu tham khảo.

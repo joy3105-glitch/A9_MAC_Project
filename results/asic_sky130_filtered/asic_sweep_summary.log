@@ -1,0 +1,91 @@
+========== ASIC P0_C1 ==========
+Found and reported 0 problems.
+   Number of cells:                392
+   Chip area for module '\mac_parameterized': 3404.515200
+PASS: P0_C1
+
+========== ASIC P0_C2 ==========
+Found and reported 0 problems.
+   Number of cells:                724
+   Chip area for module '\mac_parameterized': 5763.027200
+PASS: P0_C2
+
+========== ASIC P0_C3 ==========
+Found and reported 0 problems.
+   Number of cells:                951
+   Chip area for module '\mac_parameterized': 7647.334400
+PASS: P0_C3
+
+========== ASIC P0_C4 ==========
+Found and reported 0 problems.
+   Number of cells:               1273
+   Chip area for module '\mac_parameterized': 9964.556800
+PASS: P0_C4
+
+========== ASIC P0_C5 ==========
+Found and reported 0 problems.
+   Number of cells:               2035
+   Chip area for module '\mac_parameterized': 15172.051200
+PASS: P0_C5
+
+========== ASIC P1_C1 ==========
+Found and reported 0 problems.
+   Number of cells:                371
+   Chip area for module '\mac_pipeline': 2904.035200
+PASS: P1_C1
+
+========== ASIC P1_C2 ==========
+Found and reported 0 problems.
+   Number of cells:                697
+   Chip area for module '\mac_pipeline': 5154.944000
+PASS: P1_C2
+
+========== ASIC P1_C3 ==========
+Found and reported 0 problems.
+   Number of cells:                947
+   Chip area for module '\mac_pipeline': 6877.846400
+PASS: P1_C3
+
+========== ASIC P1_C4 ==========
+Found and reported 0 problems.
+   Number of cells:               1255
+   Chip area for module '\mac_pipeline': 8845.984000
+PASS: P1_C4
+
+========== ASIC P1_C5 ==========
+Found and reported 0 problems.
+   Number of cells:               1955
+   Chip area for module '\mac_pipeline': 13857.040000
+PASS: P1_C5
+
+========== ASIC P2_C1 ==========
+Found and reported 0 problems.
+   Number of cells:                397
+   Chip area for module '\mac_pipeline2': 3294.409600
+PASS: P2_C1
+
+========== ASIC P2_C2 ==========
+Found and reported 0 problems.
+   Number of cells:                741
+   Chip area for module '\mac_pipeline2': 5612.883200
+PASS: P2_C2
+
+========== ASIC P2_C3 ==========
+Found and reported 0 problems.
+   Number of cells:                994
+   Chip area for module '\mac_pipeline2': 7483.427200
+PASS: P2_C3
+
+========== ASIC P2_C4 ==========
+Found and reported 0 problems.
+   Number of cells:               1291
+   Chip area for module '\mac_pipeline2': 9519.129600
+PASS: P2_C4
+
+========== ASIC P2_C5 ==========
+Found and reported 0 problems.
+   Number of cells:               2007
+   Chip area for module '\mac_pipeline2': 14742.889600
+PASS: P2_C5
+
+========== ASIC SWEEP COMPLETED ==========

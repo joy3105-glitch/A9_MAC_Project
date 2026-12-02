@@ -1,0 +1,136 @@
+OpenSTA 2.4.0 41a51eaf4c Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+========== STA P1 C3 ==========
+========== OVERALL TIMING ==========
+Startpoint: _1839_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1832_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _1839_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.63    0.63 ^ _1839_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.27    0.90 v _0926_/X (sky130_fd_sc_hd__and3b_1)
+   0.38    1.28 v _0928_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    1.67 v _0930_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.07 v _0932_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.46 v _0934_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.85 v _0935_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    3.24 v _0936_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    3.64 v _0937_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.03 v _0938_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.42 v _0939_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.81 v _0940_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.21 v _0941_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.60 v _0942_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.99 v _0943_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    6.39 v _0944_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    6.78 v _0945_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.17 v _0947_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.56 v _0948_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.95 v _0949_/X (sky130_fd_sc_hd__maj3_1)
+   0.40    8.36 v _0950_/X (sky130_fd_sc_hd__maj3_1)
+   0.93    9.28 ^ _0957_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.48    9.76 v _0961_/Y (sky130_fd_sc_hd__nor3_1)
+   0.43   10.19 ^ _1022_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.16   10.35 v _1023_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.61   10.96 ^ _1652_/Y (sky130_fd_sc_hd__nor4_1)
+   0.27   11.23 v _1654_/Y (sky130_fd_sc_hd__nand4_1)
+   0.47   11.69 ^ _1656_/Y (sky130_fd_sc_hd__nor4_1)
+   0.26   11.95 v _1657_/Y (sky130_fd_sc_hd__nand3_1)
+   0.83   12.78 ^ _1682_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.28   13.07 ^ _1689_/X (sky130_fd_sc_hd__a311o_1)
+   0.09   13.16 v _1702_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.49   13.65 v _1733_/X (sky130_fd_sc_hd__o41a_1)
+   0.24   13.89 ^ _1744_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.09   13.98 v _1745_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.10   14.08 ^ _1746_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00   14.08 ^ _1832_/D (sky130_fd_sc_hd__dfxtp_1)
+          14.08   data arrival time
+
+  20.00   20.00   clock clk (rise edge)
+   0.00   20.00   clock network delay (ideal)
+   0.00   20.00   clock reconvergence pessimism
+          20.00 ^ _1832_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.07   19.93   library setup time
+          19.93   data required time
+---------------------------------------------------------
+          19.93   data required time
+         -14.08   data arrival time
+---------------------------------------------------------
+           5.85   slack (MET)
+
+
+worst slack 5.85
+tns 0.00
+========== REG TO REG TIMING ==========
+Startpoint: _1839_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _1832_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: max
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (ideal)
+   0.00    0.00 ^ _1839_/CLK (sky130_fd_sc_hd__dfxtp_1)
+   0.63    0.63 ^ _1839_/Q (sky130_fd_sc_hd__dfxtp_1)
+   0.27    0.90 v _0926_/X (sky130_fd_sc_hd__and3b_1)
+   0.38    1.28 v _0928_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    1.67 v _0930_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.07 v _0932_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.46 v _0934_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    2.85 v _0935_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    3.24 v _0936_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    3.64 v _0937_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.03 v _0938_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.42 v _0939_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    4.81 v _0940_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.21 v _0941_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.60 v _0942_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    5.99 v _0943_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    6.39 v _0944_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    6.78 v _0945_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.17 v _0947_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.56 v _0948_/X (sky130_fd_sc_hd__maj3_1)
+   0.39    7.95 v _0949_/X (sky130_fd_sc_hd__maj3_1)
+   0.40    8.36 v _0950_/X (sky130_fd_sc_hd__maj3_1)
+   0.93    9.28 ^ _0957_/Y (sky130_fd_sc_hd__a311oi_1)
+   0.48    9.76 v _0961_/Y (sky130_fd_sc_hd__nor3_1)
+   0.43   10.19 ^ _1022_/Y (sky130_fd_sc_hd__a21oi_1)
+   0.16   10.35 v _1023_/Y (sky130_fd_sc_hd__clkinv_1)
+   0.61   10.96 ^ _1652_/Y (sky130_fd_sc_hd__nor4_1)
+   0.27   11.23 v _1654_/Y (sky130_fd_sc_hd__nand4_1)
+   0.47   11.69 ^ _1656_/Y (sky130_fd_sc_hd__nor4_1)
+   0.26   11.95 v _1657_/Y (sky130_fd_sc_hd__nand3_1)
+   0.83   12.78 ^ _1682_/Y (sky130_fd_sc_hd__a2111oi_0)
+   0.28   13.07 ^ _1689_/X (sky130_fd_sc_hd__a311o_1)
+   0.09   13.16 v _1702_/Y (sky130_fd_sc_hd__a31oi_1)
+   0.49   13.65 v _1733_/X (sky130_fd_sc_hd__o41a_1)
+   0.24   13.89 ^ _1744_/Y (sky130_fd_sc_hd__o31ai_1)
+   0.09   13.98 v _1745_/Y (sky130_fd_sc_hd__mux2i_1)
+   0.10   14.08 ^ _1746_/Y (sky130_fd_sc_hd__nor2_1)
+   0.00   14.08 ^ _1832_/D (sky130_fd_sc_hd__dfxtp_1)
+          14.08   data arrival time
+
+  20.00   20.00   clock clk (rise edge)
+   0.00   20.00   clock network delay (ideal)
+   0.00   20.00   clock reconvergence pessimism
+          20.00 ^ _1832_/CLK (sky130_fd_sc_hd__dfxtp_1)
+  -0.07   19.93   library setup time
+          19.93   data required time
+---------------------------------------------------------
+          19.93   data required time
+         -14.08   data arrival time
+---------------------------------------------------------
+           5.85   slack (MET)
+
+
+========== STA COMPLETE ==========
