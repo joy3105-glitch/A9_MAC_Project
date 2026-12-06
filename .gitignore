@@ -86,3 +86,23 @@ README_before_final_update.md
 
 # Keep ASIC power evidence
 !results/asic_sky130_filtered/power/*_power.log
+
+# ASIC physical design - local generated artifacts
+/A9_ASIC_Deliverables.tar.gz
+/asic_physical/designs/*/runs/
+/asic_physical/designs/*/*.log
+/asic_physical/results/
+/asic_physical/deliverables/
+
+# Old ASIC experiments
+/results/asic_sky130/
+/results/asic_sky130_filtered/simulation/rtl_vectors_backup.csv
+/results/asic_sky130_filtered/simulation/rtl_vectors_before_*.csv
+
+# ASIC official verification logs
+!/asic_physical/evidence/verification/*.log
+!/asic_physical/evidence/verification/fmax/*.log
+
+# Local backups and preliminary trials
+/README_before_asic_fix.md
+/asic_physical/designs/*/config_trial*.tcl

@@ -1,0 +1,19 @@
+Design Name: mac_pipeline
+Run Directory: /home/joy/A9_MAC_Project/asic_physical/designs/P1_C2/runs/P1_C2_final
+----------------------------------------
+
+Magic DRC Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P1_C2/runs/P1_C2_final/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P1_C2/runs/P1_C2_final/logs/signoff/34-mac_pipeline.lef.lvs.log
+Number of nets: 856                        |Number of nets: 856                        
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P1_C2/runs/P1_C2_final/logs/signoff/36-arc.log
+Pin violations: 0
+Net violations: 0

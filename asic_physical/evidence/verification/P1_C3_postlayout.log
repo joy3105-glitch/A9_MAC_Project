@@ -1,0 +1,11 @@
+========================================
+P1 PIPELINE STREAMING TEST
+Loaded vectors: 655
+========================================
+----------------------------------------
+Vectors loaded : 655
+Output checks  : 655
+Errors         : 0
+PIPELINE STREAMING TEST: PASS
+========================================
+/home/joy/A9_MAC_Project/tb/mac_asic_p1_stream_tb.sv:177: $finish called at 6586000 (1ps)

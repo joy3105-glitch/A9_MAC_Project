@@ -33,7 +33,7 @@ Xây MAC datapath và khảo sát ảnh hưởng của bit-width/pipeline đến
 | Ma trận tổng hợp | 5 cấu hình bit-width × 3 kiến trúc = 15 cấu hình |
 | Xử lý số học | Rounding, truncation, saturation, wrap-around; so sánh sai số bằng Python |
 | FPGA | iCE40 HX8K, tổng hợp và place-and-route |
-| ASIC | SKY130 HD TT, mapped netlist và phân tích trước layout |
+| ASIC | SKY130 HD: 15 cấu hình pre-layout và 6 cấu hình physical design, GDSII |
 | Độ chính xác | MAE, MSE, RMSE, Max Error |
 | Chi phí và hiệu năng | LUT4, FF, Carry, cell area, estimated power, Fmax, latency, II |
 
@@ -74,7 +74,12 @@ Floating-point reference cung cấp kết quả tham chiếu số học; fixed-p
 | OpenSTA | ASIC static timing analysis và power estimation |
 | SKY130 HD Liberty | ASIC standard-cell library |
 | Ubuntu/WSL | Môi trường phát triển và thực nghiệm |
-| Docker | Môi trường chạy OpenSTA |
+| Docker | Môi trường chạy OpenSTA và OpenLane |
+| OpenLane | ASIC RTL-to-GDSII flow |
+| OpenROAD | Floorplan, placement, CTS và routing |
+| Magic | Layout và DRC |
+| Netgen | LVS |
+| KLayout | Quan sát GDSII |
 
 ## 3. Đặc tả số học fixed-point
 
@@ -395,7 +400,7 @@ Timing FAIL biểu thị thiết kế chưa đáp ứng ràng buộc
 Kết quả chi tiết:
 [fpga_ice40_summary.csv](results/fpga_ice40/fpga_ice40_summary.csv).
 
-## 9. ASIC synthesis, STA và Power
+## 9. ASIC synthesis, STA và Power (Pre-layout)
 
 - Technology: SKY130 HD.
 - Liberty corner: TT.
@@ -496,7 +501,7 @@ Nguồn dữ liệu:
 - [ASIC Power summary](results/asic_sky130_filtered/power/asic_power_summary.csv)
 - [ASIC Power reports](results/asic_sky130_filtered/power/)
 
-## 10. PPA/Fmax/latency comparison
+## 10. PPA/Fmax/latency comparison (Pre-layout ASIC)
 
 Bảng tổng hợp 15 cấu hình bao gồm:
 
@@ -588,7 +593,7 @@ Với bộ tiêu chí hiện tại, Pareto không loại bỏ cấu hình nào t
 Nguồn dữ liệu:
 [asic_pareto_summary.csv](results/asic_pareto_summary.csv).
 
-## 11. Optimization recommendation
+## 11. Preliminary optimization recommendation
 
 Các cấu hình được lựa chọn dựa trên sự đánh đổi giữa
 độ chính xác, tài nguyên phần cứng, diện tích,
@@ -678,6 +683,15 @@ A9_MAC_Project/
 │   ├── run_asic_sta_sweep.sh
 │   ├── run_asic_power_sweep.sh
 │   └── sta/
+├── asic_physical/
+│   ├── designs/
+│   ├── scripts/
+│   └── evidence/
+│       ├── layouts/
+│       ├── netlists/
+│       ├── reports/
+│       ├── summary/
+│       └── verification/
 ├── liberty/
 ├── results/
 │   ├── fpga_ice40/
@@ -824,6 +838,10 @@ có thể được xem trực tiếp mà không cần chạy lại synthesis.
 | FPGA synthesis và timing | 15 configurations |
 | ASIC synthesis và STA | 15 configurations |
 | ASIC Power estimation | 15 configurations |
+| ASIC Physical Design | 6 representative configurations |
+| GDSII generation | 6/6 configurations |
+| Post-layout functional verification | 3930 checks, 0 errors |
+| Post-layout PPA/Fmax | 6 configurations |
 | PPA/Fmax/latency comparison | Bảng tổng hợp 15 configurations |
 | Pareto analysis | MAE, area, power và estimated Fmax |
 | Optimization recommendation | Lựa chọn theo từng mục tiêu thiết kế |
@@ -845,6 +863,153 @@ timing reports, power reports, bảng số liệu và biểu đồ
 ### Nội dung tiếp tục thực hiện
 
 - Rà soát điều kiện thực nghiệm và khả năng tái lập kết quả.
-- Phân tích các nhóm timing path để làm rõ ảnh hưởng của pipeline trên ASIC.
+- Triển khai và kiểm chứng MAC trên board FPGA DE0-Nano.
 - Hoàn thiện tiêu chí lựa chọn cấu hình và kết luận đánh đổi accuracy – hardware cost – performance.
 - Hoàn thiện báo cáo đồ án, cơ sở lý thuyết và tài liệu tham khảo.
+
+## 16. ASIC Physical Design và GDSII
+
+### 16.1. Experimental setup
+
+| Parameter | Value |
+|---|---|
+| Technology | SKY130A |
+| Standard-cell library | sky130_fd_sc_hd |
+| Flow | OpenLane 1.0.2 |
+| Clock period | 20 ns |
+| Clock frequency | 50 MHz |
+| Core utilization target | 40% |
+| Placement density target | 0.45 |
+| Typical corner | TT, 25 C, 1.8 V |
+| Input/output delay | 4 ns |
+
+### 16.2. Experimental scope
+
+ASIC synthesis và pre-layout evaluation được thực hiện
+trên toàn bộ 15 cấu hình.
+
+Physical Design được thực hiện trên 6 cấu hình đại diện:
+
+- Pipeline sweep: P0-C2, P1-C2, P2-C2.
+- Bit-width sweep: P1-C1, P1-C2, P1-C3, P1-C5.
+- P1-C3: ứng viên khuyến nghị tối ưu sơ bộ.
+
+### 16.3. RTL-to-GDSII flow
+
+RTL synthesis, floorplan, placement, clock tree synthesis,
+routing, parasitic extraction, GDSII generation,
+physical verification và post-layout analysis.
+
+### 16.4. GDSII deliverables
+
+| Config | Layout |
+|---|---|
+| P0-C2 | [GDSII](asic_physical/evidence/layouts/P0_C2/mac_parameterized.gds) |
+| P1-C1 | [GDSII](asic_physical/evidence/layouts/P1_C1/mac_pipeline.gds) |
+| P1-C2 | [GDSII](asic_physical/evidence/layouts/P1_C2/mac_pipeline.gds) |
+| P1-C3 | [GDSII](asic_physical/evidence/layouts/P1_C3/mac_pipeline.gds) |
+| P1-C5 | [GDSII](asic_physical/evidence/layouts/P1_C5/mac_pipeline.gds) |
+| P2-C2 | [GDSII](asic_physical/evidence/layouts/P2_C2/mac_pipeline2.gds) |
+
+### 16.5. Post-layout PPA
+
+| Config | MAE | Core area (um2) | Power (mW) | Estimated Fmax (MHz) | Latency (cycles) |
+|---|---:|---:|---:|---:|---:|
+| P0-C2 | 0.028077 | 21620.74 | 1.540 | 73.10 | 1 |
+| P1-C1 | 0.099481 | 10887.94 | 0.354 | 124.84 | 2 |
+| P1-C2 | 0.028077 | 18768.00 | 0.641 | 115.21 | 2 |
+| P1-C3 | 0.016526 | 25689.64 | 0.872 | 100.10 | 2 |
+| P1-C5 | 0.015588 | 53388.70 | 2.040 | 85.25 | 2 |
+| P2-C2 | 0.028077 | 20234.41 | 0.597 | 125.00 | 3 |
+
+Core area là diện tích vùng core vật lý,
+khác với standard-cell area trước layout.
+
+Power được ước tính tại 50 MHz, không phải
+công suất đo thực tế hoặc công suất tại Fmax.
+
+Fmax được ước tính bằng clock-period sweep trên
+final netlist và SPEF tại TT corner, với I/O delay
+cố định 4 ns và setup/hold slack không âm.
+
+
+### 16.6. Latency and throughput
+
+| Config | Minimum tested period (ns) | Latency (ns) | II | Throughput (MMAC/s) |
+|---|---:|---:|---:|---:|
+| P0-C2 | 13.68 | 13.68 | 1 | 73.10 |
+| P1-C1 | 8.01 | 16.02 | 1 | 124.84 |
+| P1-C2 | 8.68 | 17.36 | 1 | 115.21 |
+| P1-C3 | 9.99 | 19.98 | 1 | 100.10 |
+| P1-C5 | 11.73 | 23.46 | 1 | 85.25 |
+| P2-C2 | 8.00 | 24.00 | 1 | 125.00 |
+
+Các giá trị trên được tính tại Fmax ước tính
+trong điều kiện streaming liên tục.
+
+### 16.7. Post-layout functional verification
+
+| Config | Checks | Errors | Result |
+|---|---:|---:|---|
+| P0-C2 | 655 | 0 | PASS |
+| P1-C1 | 655 | 0 | PASS |
+| P1-C2 | 655 | 0 | PASS |
+| P1-C3 | 655 | 0 | PASS |
+| P1-C5 | 655 | 0 | PASS |
+| P2-C2 | 655 | 0 | PASS |
+| Total | 3930 | 0 | PASS |
+
+Kiểm chứng sử dụng final gate-level netlist,
+SKY130 simulation models và golden model vectors.
+
+Đây là functional simulation, không phải
+SDF-annotated timing simulation.
+
+### 16.8. Physical verification
+
+| Config | Magic DRC errors | LVS errors | Antenna pin violations | TT timing 50 MHz | Multi-corner timing 50 MHz |
+|---|---:|---:|---:|---|---|
+| P0-C2 | 0 | 0 | 1 | PASS | FAIL |
+| P1-C1 | 0 | 0 | 0 | PASS | PASS |
+| P1-C2 | 0 | 0 | 0 | PASS | PASS |
+| P1-C3 | 0 | 0 | 1 | PASS | PASS |
+| P1-C5 | 0 | 0 | 3 | PASS | FAIL |
+| P2-C2 | 0 | 0 | 0 | PASS | PASS |
+
+CVC/ERC và KLayout DRC chưa được xác nhận hoàn tất.
+
+Fmax tại TT corner không phải multi-corner signoff Fmax.
+
+Kết quả phục vụ nghiên cứu, không phải chứng nhận
+thiết kế đủ điều kiện tapeout.
+
+### 16.9. Experimental findings
+
+Tại C2, pipeline cải thiện estimated post-layout Fmax
+nhưng làm tăng latency theo số chu kỳ.
+
+Với kiến trúc P1, tăng bit-width giúp giảm numerical
+error nhưng tăng core area và estimated power.
+
+P1-C3 là ứng viên cân bằng giữa accuracy và hardware
+cost trong phạm vi khảo sát.
+
+Chưa thể khẳng định tối ưu toàn cục ở cấp post-layout
+do chỉ triển khai 6 trong tổng số 15 cấu hình.
+
+### 16.10. Experimental evidence
+
+- [Final PPA summary](asic_physical/evidence/summary/asic_postlayout_final_summary.csv)
+- [GDSII layouts](asic_physical/evidence/layouts/)
+- [Final netlists](asic_physical/evidence/netlists/)
+- [Physical reports](asic_physical/evidence/reports/)
+- [Verification logs](asic_physical/evidence/verification/)
+- [Fmax logs](asic_physical/evidence/verification/fmax/)
+- [Design configurations](asic_physical/designs/)
+- [Experiment scripts](asic_physical/scripts/)
+
+OpenLane runs, PDK và dữ liệu trung gian được lưu
+riêng tại máy thực nghiệm.
+
+Để tái lập flow cần cài đặt OpenLane, SKY130 PDK
+và cấu hình các đường dẫn môi trường tương ứng.
