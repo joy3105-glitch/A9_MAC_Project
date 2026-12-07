@@ -106,3 +106,5 @@ README_before_final_update.md
 # Local backups and preliminary trials
 /README_before_asic_fix.md
 /asic_physical/designs/*/config_trial*.tcl
+
+/A9_ASIC_Deliverables_15Configs.tar.gz

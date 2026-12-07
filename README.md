@@ -1013,3 +1013,90 @@ riêng tại máy thực nghiệm.
 
 Để tái lập flow cần cài đặt OpenLane, SKY130 PDK
 và cấu hình các đường dẫn môi trường tương ứng.
+
+## 17. Final ASIC Physical Design Results (15 Configurations)
+
+The ASIC physical design evaluation covers all 15 MAC
+configurations (P0-P2, C1-C5).
+
+### 17.1. Final verification results
+
+| Metric | Result |
+|---|---:|
+| ASIC physical design | 15/15 |
+| GDSII generation | 15/15 |
+| Post-layout functional verification | 15/15 PASS |
+| Total output checks | 9825 |
+| Functional errors | 0 |
+| Post-layout Fmax evaluation | 15/15 |
+| Typical timing at 50 MHz | 15/15 PASS |
+| Multicorner timing at 50 MHz | 10/15 PASS |
+| Routing DRC errors | 0 for all configurations |
+| Magic DRC errors | 0 for all configurations |
+| LVS errors | 0 for all configurations |
+| Antenna-free configurations | 5/15 |
+
+### 17.2. Final result files
+
+- [Post-layout PPA summary](asic_physical/evidence/summary/asic_postlayout_summary_all.csv)
+- [Final PPA and Fmax summary](asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv)
+- [Optimization recommendation](asic_physical/evidence/summary/asic_postlayout_recommendation.csv)
+- [GDSII layouts](asic_physical/evidence/layouts/)
+- [Gate-level netlists](asic_physical/evidence/netlists/)
+- [Physical design reports](asic_physical/evidence/reports/)
+- [Functional verification logs](asic_physical/evidence/verification/)
+- [Post-layout Fmax logs](asic_physical/evidence/verification/fmax/)
+
+### 17.3. Optimization recommendation
+
+The experimental selection criteria are MAE <= 0.02,
+functional verification PASS, and multicorner timing
+PASS at 50 MHz.
+
+Five configurations satisfy these conditions.
+
+| Criterion | Configuration | Result |
+|---|---|---:|
+| Minimum core area | P1_C3 | 25689.64 um2 |
+| Minimum power | P2_C3 | 0.724 mW |
+| Maximum estimated Fmax | P2_C4 | 121.80 MHz |
+| Minimum latency at estimated Fmax | P1_C3 | 19.98 ns |
+| Minimum MAE | P2_C5 | 0.015588 |
+
+P1_C3 is recommended as a balanced configuration,
+prioritizing accuracy, core area, and latency.
+
+P2_C3 is an alternative when power and throughput
+are prioritized at the same numerical accuracy.
+
+### 17.4. Evaluation limitations
+
+- ASIC technology: SKY130.
+- Nominal implementation frequency: 50 MHz.
+- Reported area represents physical core area.
+- Reported power is estimated at 50 MHz.
+- Fmax is estimated using post-layout STA at
+  the TT corner with fixed 4 ns I/O delays.
+- Post-layout functional simulation does not
+  include SDF timing annotation.
+- Five configurations fail multicorner timing
+  at 50 MHz.
+- Ten configurations retain antenna violations.
+- The MAE threshold is an experimental selection criterion.
+- These layouts are academic evaluation products,
+  not tape-out-ready designs.
+
+### 17.5. Complete local deliverables
+
+Archive: A9_ASIC_Deliverables_15Configs.tar.gz
+
+The archive contains all 15 configurations,
+physical design outputs, reports, verification logs,
+and experiment scripts.
+
+The complete archive is stored locally and is not
+included in the Git repository.
+
+SHA256:
+
+de1c9df19376bb4ce6502d4d47203bbfb900b6f5cbfadb23551670ffbd6fa1f7

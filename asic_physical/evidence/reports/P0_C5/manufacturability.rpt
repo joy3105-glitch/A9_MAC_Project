@@ -1,0 +1,19 @@
+Design Name: mac_parameterized
+Run Directory: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C5/runs/P0_C5_final
+----------------------------------------
+
+Magic DRC Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C5/runs/P0_C5_final/reports/signoff/drc.rpt
+Total Magic DRC violations is 0
+----------------------------------------
+
+LVS Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C5/runs/P0_C5_final/logs/signoff/34-mac_parameterized.lef.lvs.log
+Number of nets: 2375                       |Number of nets: 2375                       
+Design is LVS clean.
+----------------------------------------
+
+Antenna Summary:
+Source: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C5/runs/P0_C5_final/logs/signoff/36-arc.log
+Pin violations: 1
+Net violations: 1

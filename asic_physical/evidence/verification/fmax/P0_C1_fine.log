@@ -1,0 +1,25 @@
+OpenSTA 2.4.0 41a51eaf4c Copyright (c) 2021, Parallax Software, Inc.
+License GPLv3: GNU GPL version 3 <http://gnu.org/licenses/gpl.html>
+
+This is free software, and you are free to change and redistribute it
+under certain conditions; type `show_copying' for details. 
+This program comes with ABSOLUTELY NO WARRANTY; for details type `show_warranty'.
+Warning: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C1/runs/P0_C1_final/results/final/verilog/gl/mac_parameterized.nl.v line 499, module sky130_fd_sc_hd__fill_2 not found. Creating black box for FILLER_0_0_113.
+Warning: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C1/runs/P0_C1_final/results/final/verilog/gl/mac_parameterized.nl.v line 516, module sky130_fd_sc_hd__fill_1 not found. Creating black box for FILLER_0_0_223.
+Warning: /home/joy/A9_MAC_Project/asic_physical/designs/P0_C1/runs/P0_C1_final/results/final/verilog/gl/mac_parameterized.nl.v line 1654, module sky130_fd_sc_hd__tapvpwrvgnd_1 not found. Creating black box for TAP_100.
+========== TIMING SWEEP ==========
+PERIOD_NS 9.68
+worst slack -0.019337
+worst slack 0.214587
+PERIOD_NS 9.69
+worst slack -0.009337
+worst slack 0.214587
+PERIOD_NS 9.70
+worst slack 0.000663
+worst slack 0.214587
+PERIOD_NS 9.71
+worst slack 0.010663
+worst slack 0.214587
+PERIOD_NS 9.72
+worst slack 0.020663
+worst slack 0.214587
