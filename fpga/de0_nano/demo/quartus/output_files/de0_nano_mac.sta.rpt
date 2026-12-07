@@ -1,0 +1,1202 @@
+Timing Analyzer report for de0_nano_mac
+Mon Dec  7 14:02:28 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1200mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1200mV 85C Model Setup Summary
+  9. Slow 1200mV 85C Model Hold Summary
+ 10. Slow 1200mV 85C Model Recovery Summary
+ 11. Slow 1200mV 85C Model Removal Summary
+ 12. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1200mV 85C Model Setup: 'CLOCK_50'
+ 14. Slow 1200mV 85C Model Hold: 'CLOCK_50'
+ 15. Slow 1200mV 85C Model Metastability Summary
+ 16. Slow 1200mV 0C Model Fmax Summary
+ 17. Slow 1200mV 0C Model Setup Summary
+ 18. Slow 1200mV 0C Model Hold Summary
+ 19. Slow 1200mV 0C Model Recovery Summary
+ 20. Slow 1200mV 0C Model Removal Summary
+ 21. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 22. Slow 1200mV 0C Model Setup: 'CLOCK_50'
+ 23. Slow 1200mV 0C Model Hold: 'CLOCK_50'
+ 24. Slow 1200mV 0C Model Metastability Summary
+ 25. Fast 1200mV 0C Model Setup Summary
+ 26. Fast 1200mV 0C Model Hold Summary
+ 27. Fast 1200mV 0C Model Recovery Summary
+ 28. Fast 1200mV 0C Model Removal Summary
+ 29. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 30. Fast 1200mV 0C Model Setup: 'CLOCK_50'
+ 31. Fast 1200mV 0C Model Hold: 'CLOCK_50'
+ 32. Fast 1200mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 39. Setup Transfers
+ 40. Hold Transfers
+ 41. Report TCCS
+ 42. Report RSKM
+ 43. Unconstrained Paths Summary
+ 44. Clock Status Summary
+ 45. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; de0_nano_mac                                            ;
+; Device Family         ; Cyclone IV E                                            ;
+; Device Name           ; EP4CE22F17C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.03        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   1.8%      ;
+;     Processors 3-4         ;   0.6%      ;
++----------------------------+-------------+
+
+
++------------------------------------------------------+
+; SDC File List                                        ;
++------------------+--------+--------------------------+
+; SDC File Path    ; Status ; Read at                  ;
++------------------+--------+--------------------------+
+; de0_nano_mac.sdc ; OK     ; Mon Dec  7 14:02:27 2026 ;
++------------------+--------+--------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                               ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets      ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+; CLOCK_50   ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { CLOCK_50 } ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+--------------+
+
+
++------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary             ;
++----------+-----------------+------------+------+
+; Fmax     ; Restricted Fmax ; Clock Name ; Note ;
++----------+-----------------+------------+------+
+; 75.1 MHz ; 75.1 MHz        ; CLOCK_50   ;      ;
++----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++----------+-------+------------------+
+; Clock    ; Slack ; End Point TNS    ;
++----------+-------+------------------+
+; CLOCK_50 ; 6.685 ; 0.000            ;
++----------+-------+------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++----------+-------+-----------------+
+; Clock    ; Slack ; End Point TNS   ;
++----------+-------+-----------------+
+; CLOCK_50 ; 0.358 ; 0.000           ;
++----------+-------+-----------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++----------+-------+--------------------------------+
+; Clock    ; Slack ; End Point TNS                  ;
++----------+-------+--------------------------------+
+; CLOCK_50 ; 9.595 ; 0.000                          ;
++----------+-------+--------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'CLOCK_50'                                                                                                           ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                 ; To Node                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; 6.685 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.248     ;
+; 6.921 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.012     ;
+; 6.921 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.012     ;
+; 6.922 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.011     ;
+; 6.926 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.007     ;
+; 6.926 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.062     ; 13.007     ;
+; 7.300 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.634     ;
+; 7.333 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.601     ;
+; 7.417 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.517     ;
+; 7.446 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.489     ;
+; 7.494 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.440     ;
+; 7.536 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.398     ;
+; 7.536 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.398     ;
+; 7.537 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.397     ;
+; 7.539 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.396     ;
+; 7.541 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.393     ;
+; 7.541 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.393     ;
+; 7.546 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.388     ;
+; 7.569 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.365     ;
+; 7.569 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.365     ;
+; 7.570 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.364     ;
+; 7.574 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.360     ;
+; 7.574 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.360     ;
+; 7.653 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.281     ;
+; 7.653 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.281     ;
+; 7.654 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.280     ;
+; 7.658 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.276     ;
+; 7.658 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.276     ;
+; 7.682 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.253     ;
+; 7.682 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.253     ;
+; 7.683 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.252     ;
+; 7.687 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.248     ;
+; 7.687 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.248     ;
+; 7.727 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.208     ;
+; 7.730 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.204     ;
+; 7.730 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.204     ;
+; 7.731 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.203     ;
+; 7.735 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.199     ;
+; 7.735 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.199     ;
+; 7.775 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.160     ;
+; 7.775 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.160     ;
+; 7.776 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.159     ;
+; 7.780 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.155     ;
+; 7.780 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.155     ;
+; 7.782 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.152     ;
+; 7.782 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.152     ;
+; 7.783 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.151     ;
+; 7.787 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.147     ;
+; 7.787 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 12.147     ;
+; 7.810 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.125     ;
+; 7.810 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 12.125     ;
+; 7.963 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.972     ;
+; 7.963 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.972     ;
+; 7.964 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.971     ;
+; 7.968 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.967     ;
+; 7.968 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.967     ;
+; 8.000 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.931     ;
+; 8.013 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.922     ;
+; 8.046 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.889     ;
+; 8.046 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.889     ;
+; 8.046 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.889     ;
+; 8.046 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.889     ;
+; 8.047 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.888     ;
+; 8.047 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.888     ;
+; 8.051 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.884     ;
+; 8.051 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.884     ;
+; 8.051 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.884     ;
+; 8.051 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.884     ;
+; 8.124 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.810     ;
+; 8.236 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.695     ;
+; 8.236 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.695     ;
+; 8.237 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.694     ;
+; 8.241 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.690     ;
+; 8.241 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.064     ; 11.690     ;
+; 8.249 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.686     ;
+; 8.249 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.686     ;
+; 8.250 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.685     ;
+; 8.254 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.681     ;
+; 8.254 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.060     ; 11.681     ;
+; 8.276 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.656     ;
+; 8.329 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.603     ;
+; 8.360 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.574     ;
+; 8.360 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.574     ;
+; 8.361 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.573     ;
+; 8.365 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.569     ;
+; 8.365 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.061     ; 11.569     ;
+; 8.391 ; mac_pipeline:u_mac|product_scaled_reg[12] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.541     ;
+; 8.443 ; mac_pipeline:u_mac|product_scaled_reg[13] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.489     ;
+; 8.469 ; mac_pipeline:u_mac|product_scaled_reg[15] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.463     ;
+; 8.510 ; mac_pipeline:u_mac|product_scaled_reg[14] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.422     ;
+; 8.512 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.420     ;
+; 8.512 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.420     ;
+; 8.513 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.419     ;
+; 8.517 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.415     ;
+; 8.517 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.415     ;
+; 8.565 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.367     ;
+; 8.565 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.367     ;
+; 8.566 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.366     ;
+; 8.570 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.362     ;
+; 8.570 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.063     ; 11.362     ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'CLOCK_50'                                                                                                                ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                          ; To Node                            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.358 ; mac_pipeline:u_mac|accumulator[3]  ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[21] ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[10] ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[11] ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[12] ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[13] ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[14] ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[15] ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[16] ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[17] ; mac_pipeline:u_mac|accumulator[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[18] ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[19] ; mac_pipeline:u_mac|accumulator[19] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[20] ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; mac_pipeline:u_mac|accumulator[22] ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; vector_index[1]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.358 ; vector_index[0]                    ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.577      ;
+; 0.359 ; key_stable                         ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 0.577      ;
+; 0.374 ; mac_pipeline:u_mac|Y[7]            ; LED[7]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.593      ;
+; 0.378 ; debounce_count[18]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.597      ;
+; 0.378 ; key_previous                       ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.597      ;
+; 0.381 ; key_previous                       ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.600      ;
+; 0.390 ; vector_index[0]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.609      ;
+; 0.516 ; reset_sync[0]                      ; reset_sync[1]                      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.735      ;
+; 0.557 ; debounce_count[6]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.776      ;
+; 0.557 ; debounce_count[9]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.776      ;
+; 0.558 ; debounce_count[4]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.777      ;
+; 0.558 ; debounce_count[5]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.777      ;
+; 0.558 ; debounce_count[11]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.777      ;
+; 0.558 ; debounce_count[15]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.777      ;
+; 0.559 ; debounce_count[3]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; debounce_count[7]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; debounce_count[10]                 ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.778      ;
+; 0.559 ; debounce_count[14]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.778      ;
+; 0.560 ; debounce_count[17]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.779      ;
+; 0.560 ; debounce_count[13]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.779      ;
+; 0.562 ; debounce_count[2]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.781      ;
+; 0.563 ; debounce_count[16]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.782      ;
+; 0.569 ; debounce_count[8]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.788      ;
+; 0.570 ; debounce_count[12]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.789      ;
+; 0.572 ; debounce_count[1]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.791      ;
+; 0.582 ; debounce_count[0]                  ; debounce_count[0]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.801      ;
+; 0.629 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 0.847      ;
+; 0.652 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 0.870      ;
+; 0.693 ; mac_pipeline:u_mac|Y[3]            ; LED[3]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.912      ;
+; 0.707 ; mac_pipeline:u_mac|Y[2]            ; LED[2]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 0.926      ;
+; 0.718 ; key_stable                         ; key_previous                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.087      ; 0.962      ;
+; 0.788 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.007      ;
+; 0.788 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.007      ;
+; 0.788 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.007      ;
+; 0.801 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.020      ;
+; 0.802 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.021      ;
+; 0.810 ; key_sync                           ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.068      ; 1.035      ;
+; 0.820 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.063      ; 1.040      ;
+; 0.824 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|valid_out       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.063      ; 1.044      ;
+; 0.831 ; debounce_count[9]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.050      ;
+; 0.832 ; debounce_count[5]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.051      ;
+; 0.832 ; debounce_count[11]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.051      ;
+; 0.833 ; debounce_count[3]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.052      ;
+; 0.833 ; debounce_count[15]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.052      ;
+; 0.833 ; debounce_count[7]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.052      ;
+; 0.834 ; debounce_count[17]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.053      ;
+; 0.834 ; debounce_count[13]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.053      ;
+; 0.841 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 1.059      ;
+; 0.845 ; debounce_count[6]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.064      ;
+; 0.846 ; debounce_count[1]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.065      ;
+; 0.846 ; debounce_count[4]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.065      ;
+; 0.846 ; debounce_count[10]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.065      ;
+; 0.847 ; debounce_count[14]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.066      ;
+; 0.847 ; debounce_count[6]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.066      ;
+; 0.848 ; debounce_count[4]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.067      ;
+; 0.848 ; debounce_count[10]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.067      ;
+; 0.849 ; debounce_count[2]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.068      ;
+; 0.849 ; debounce_count[0]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.068      ;
+; 0.849 ; debounce_count[14]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.068      ;
+; 0.850 ; debounce_count[16]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.069      ;
+; 0.851 ; debounce_count[2]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.070      ;
+; 0.851 ; debounce_count[0]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.070      ;
+; 0.852 ; debounce_count[16]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.071      ;
+; 0.853 ; key_previous                       ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.072      ;
+; 0.854 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 1.072      ;
+; 0.858 ; debounce_count[12]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.077      ;
+; 0.860 ; debounce_count[8]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.059      ; 1.076      ;
+; 0.860 ; debounce_count[12]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.079      ;
+; 0.862 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 1.080      ;
+; 0.862 ; debounce_count[8]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.059      ; 1.078      ;
+; 0.865 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 1.083      ;
+; 0.869 ; key_stable                         ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.087      ; 1.113      ;
+; 0.920 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.139      ;
+; 0.931 ; mac_pipeline:u_mac|Y[4]            ; LED[4]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 1.149      ;
+; 0.932 ; mac_pipeline:u_mac|Y[1]            ; LED[1]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.060      ; 1.149      ;
+; 0.941 ; debounce_count[9]                  ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.160      ;
+; 0.942 ; debounce_count[5]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.161      ;
+; 0.942 ; debounce_count[11]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.161      ;
+; 0.943 ; debounce_count[3]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.162      ;
+; 0.943 ; debounce_count[9]                  ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.162      ;
+; 0.943 ; debounce_count[15]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.162      ;
+; 0.944 ; debounce_count[13]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.163      ;
+; 0.944 ; debounce_count[5]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.163      ;
+; 0.944 ; debounce_count[11]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.163      ;
+; 0.945 ; debounce_count[3]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.062      ; 1.164      ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+-----------------------------------------------
+; Slow 1200mV 85C Model Metastability Summary ;
+-----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 1
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 35.644 ns
+
+
+
+
++-------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary               ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 83.87 MHz ; 83.87 MHz       ; CLOCK_50   ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++----------+-------+-----------------+
+; Clock    ; Slack ; End Point TNS   ;
++----------+-------+-----------------+
+; CLOCK_50 ; 8.077 ; 0.000           ;
++----------+-------+-----------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++----------+-------+----------------+
+; Clock    ; Slack ; End Point TNS  ;
++----------+-------+----------------+
+; CLOCK_50 ; 0.312 ; 0.000          ;
++----------+-------+----------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++----------+-------+-------------------------------+
+; Clock    ; Slack ; End Point TNS                 ;
++----------+-------+-------------------------------+
+; CLOCK_50 ; 9.595 ; 0.000                         ;
++----------+-------+-------------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'CLOCK_50'                                                                                                            ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                                 ; To Node                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; 8.077 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.864     ;
+; 8.291 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.650     ;
+; 8.291 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.650     ;
+; 8.291 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.650     ;
+; 8.296 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.645     ;
+; 8.296 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.645     ;
+; 8.616 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.325     ;
+; 8.657 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.284     ;
+; 8.751 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.190     ;
+; 8.796 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 11.146     ;
+; 8.799 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.142     ;
+; 8.830 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.111     ;
+; 8.830 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.111     ;
+; 8.830 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.111     ;
+; 8.835 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.106     ;
+; 8.835 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.106     ;
+; 8.860 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 11.082     ;
+; 8.871 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.070     ;
+; 8.871 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.070     ;
+; 8.871 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.070     ;
+; 8.876 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.065     ;
+; 8.876 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 11.065     ;
+; 8.881 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 11.061     ;
+; 8.965 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.976     ;
+; 8.965 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.976     ;
+; 8.965 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.976     ;
+; 8.970 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.971     ;
+; 8.970 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.971     ;
+; 9.010 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.932     ;
+; 9.010 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.932     ;
+; 9.010 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.932     ;
+; 9.013 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.928     ;
+; 9.013 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.928     ;
+; 9.013 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.928     ;
+; 9.015 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.927     ;
+; 9.015 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.927     ;
+; 9.018 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.923     ;
+; 9.018 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.054     ; 10.923     ;
+; 9.049 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.893     ;
+; 9.074 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.868     ;
+; 9.074 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.868     ;
+; 9.074 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.868     ;
+; 9.079 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.863     ;
+; 9.079 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.863     ;
+; 9.095 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.847     ;
+; 9.095 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.847     ;
+; 9.095 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.847     ;
+; 9.100 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.842     ;
+; 9.100 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.842     ;
+; 9.115 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.827     ;
+; 9.119 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.823     ;
+; 9.263 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.679     ;
+; 9.263 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.679     ;
+; 9.263 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.679     ;
+; 9.263 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.679     ;
+; 9.268 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.674     ;
+; 9.268 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.674     ;
+; 9.295 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.642     ;
+; 9.329 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.613     ;
+; 9.329 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.613     ;
+; 9.329 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.613     ;
+; 9.333 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.609     ;
+; 9.333 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.609     ;
+; 9.333 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.609     ;
+; 9.334 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.608     ;
+; 9.334 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.608     ;
+; 9.338 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.604     ;
+; 9.338 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.604     ;
+; 9.371 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.571     ;
+; 9.477 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.465     ;
+; 9.477 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.465     ;
+; 9.477 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.465     ;
+; 9.482 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.460     ;
+; 9.482 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.460     ;
+; 9.509 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.428     ;
+; 9.509 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.428     ;
+; 9.509 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.428     ;
+; 9.514 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.423     ;
+; 9.514 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.058     ; 10.423     ;
+; 9.546 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.393     ;
+; 9.585 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.357     ;
+; 9.585 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.357     ;
+; 9.585 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.357     ;
+; 9.590 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.352     ;
+; 9.590 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.053     ; 10.352     ;
+; 9.599 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.340     ;
+; 9.645 ; mac_pipeline:u_mac|product_scaled_reg[12] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.294     ;
+; 9.697 ; mac_pipeline:u_mac|product_scaled_reg[13] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.242     ;
+; 9.712 ; mac_pipeline:u_mac|product_scaled_reg[15] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.227     ;
+; 9.748 ; mac_pipeline:u_mac|product_scaled_reg[14] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.191     ;
+; 9.760 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.179     ;
+; 9.760 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.179     ;
+; 9.760 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.179     ;
+; 9.765 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.174     ;
+; 9.765 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.174     ;
+; 9.813 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.126     ;
+; 9.813 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.126     ;
+; 9.813 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.126     ;
+; 9.818 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.121     ;
+; 9.818 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.056     ; 10.121     ;
++-------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'CLOCK_50'                                                                                                                 ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                          ; To Node                            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.312 ; mac_pipeline:u_mac|accumulator[3]  ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; mac_pipeline:u_mac|accumulator[14] ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; mac_pipeline:u_mac|accumulator[16] ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; mac_pipeline:u_mac|accumulator[17] ; mac_pipeline:u_mac|accumulator[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; mac_pipeline:u_mac|accumulator[18] ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; mac_pipeline:u_mac|accumulator[19] ; mac_pipeline:u_mac|accumulator[19] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; vector_index[1]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; vector_index[0]                    ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; key_stable                         ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[21] ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[10] ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[11] ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[12] ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[13] ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[15] ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[20] ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; mac_pipeline:u_mac|accumulator[22] ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.511      ;
+; 0.335 ; debounce_count[18]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.535      ;
+; 0.337 ; key_previous                       ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.536      ;
+; 0.340 ; mac_pipeline:u_mac|Y[7]            ; LED[7]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.539      ;
+; 0.346 ; key_previous                       ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.545      ;
+; 0.348 ; vector_index[0]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.547      ;
+; 0.466 ; reset_sync[0]                      ; reset_sync[1]                      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.665      ;
+; 0.499 ; debounce_count[4]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.699      ;
+; 0.499 ; debounce_count[9]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.699      ;
+; 0.500 ; debounce_count[6]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.700      ;
+; 0.500 ; debounce_count[7]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.700      ;
+; 0.500 ; debounce_count[11]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.700      ;
+; 0.500 ; debounce_count[15]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.700      ;
+; 0.501 ; debounce_count[5]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.701      ;
+; 0.502 ; debounce_count[3]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.702      ;
+; 0.502 ; debounce_count[10]                 ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.702      ;
+; 0.502 ; debounce_count[13]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.702      ;
+; 0.502 ; debounce_count[14]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.702      ;
+; 0.503 ; debounce_count[17]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.703      ;
+; 0.503 ; debounce_count[2]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.703      ;
+; 0.505 ; debounce_count[16]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.705      ;
+; 0.510 ; debounce_count[8]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.710      ;
+; 0.511 ; debounce_count[12]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.711      ;
+; 0.513 ; debounce_count[1]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.713      ;
+; 0.520 ; debounce_count[0]                  ; debounce_count[0]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.720      ;
+; 0.559 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.757      ;
+; 0.581 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.779      ;
+; 0.643 ; mac_pipeline:u_mac|Y[3]            ; LED[3]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.841      ;
+; 0.653 ; key_stable                         ; key_previous                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.077      ; 0.874      ;
+; 0.657 ; mac_pipeline:u_mac|Y[2]            ; LED[2]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.855      ;
+; 0.720 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.919      ;
+; 0.720 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.919      ;
+; 0.720 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.919      ;
+; 0.723 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.921      ;
+; 0.724 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.922      ;
+; 0.735 ; key_sync                           ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.061      ; 0.940      ;
+; 0.744 ; debounce_count[9]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.944      ;
+; 0.744 ; debounce_count[15]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.944      ;
+; 0.745 ; debounce_count[7]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.945      ;
+; 0.745 ; debounce_count[11]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.945      ;
+; 0.746 ; debounce_count[5]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.946      ;
+; 0.747 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.946      ;
+; 0.747 ; debounce_count[3]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.947      ;
+; 0.747 ; debounce_count[13]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.947      ;
+; 0.748 ; debounce_count[17]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.948      ;
+; 0.748 ; debounce_count[4]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.948      ;
+; 0.749 ; debounce_count[6]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.949      ;
+; 0.751 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.949      ;
+; 0.751 ; debounce_count[14]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.951      ;
+; 0.751 ; debounce_count[10]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.951      ;
+; 0.752 ; debounce_count[2]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.952      ;
+; 0.753 ; debounce_count[0]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.953      ;
+; 0.754 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|valid_out       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.954      ;
+; 0.754 ; debounce_count[16]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.954      ;
+; 0.755 ; debounce_count[4]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.955      ;
+; 0.756 ; debounce_count[6]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.956      ;
+; 0.758 ; debounce_count[1]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.958      ;
+; 0.758 ; debounce_count[14]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.958      ;
+; 0.758 ; debounce_count[10]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.958      ;
+; 0.759 ; debounce_count[2]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.959      ;
+; 0.760 ; debounce_count[12]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.960      ;
+; 0.760 ; debounce_count[0]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.960      ;
+; 0.761 ; debounce_count[16]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.961      ;
+; 0.762 ; debounce_count[8]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.053      ; 0.959      ;
+; 0.764 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.962      ;
+; 0.767 ; debounce_count[12]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 0.967      ;
+; 0.769 ; debounce_count[8]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.053      ; 0.966      ;
+; 0.771 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.969      ;
+; 0.772 ; key_previous                       ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.055      ; 0.971      ;
+; 0.774 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.054      ; 0.972      ;
+; 0.795 ; key_stable                         ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.077      ; 1.016      ;
+; 0.833 ; debounce_count[9]                  ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.033      ;
+; 0.833 ; debounce_count[15]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.033      ;
+; 0.834 ; debounce_count[11]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.034      ;
+; 0.835 ; debounce_count[5]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.035      ;
+; 0.836 ; debounce_count[3]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.036      ;
+; 0.836 ; debounce_count[13]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.036      ;
+; 0.837 ; debounce_count[7]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.053      ; 1.034      ;
+; 0.840 ; debounce_count[9]                  ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.040      ;
+; 0.840 ; debounce_count[15]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.040      ;
+; 0.841 ; debounce_count[11]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.041      ;
+; 0.842 ; debounce_count[5]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.042      ;
+; 0.843 ; debounce_count[3]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.043      ;
+; 0.843 ; debounce_count[13]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.056      ; 1.043      ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Slow 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 1
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 36.057 ns
+
+
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++----------+--------+----------------+
+; Clock    ; Slack  ; End Point TNS  ;
++----------+--------+----------------+
+; CLOCK_50 ; 12.478 ; 0.000          ;
++----------+--------+----------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++----------+-------+----------------+
+; Clock    ; Slack ; End Point TNS  ;
++----------+-------+----------------+
+; CLOCK_50 ; 0.186 ; 0.000          ;
++----------+-------+----------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++----------+-------+-------------------------------+
+; Clock    ; Slack ; End Point TNS                 ;
++----------+-------+-------------------------------+
+; CLOCK_50 ; 9.272 ; 0.000                         ;
++----------+-------+-------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'CLOCK_50'                                                                                                             ;
++--------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node                                 ; To Node                 ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+; 12.478 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.473      ;
+; 12.604 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.347      ;
+; 12.605 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.346      ;
+; 12.605 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.346      ;
+; 12.606 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.345      ;
+; 12.610 ; mac_pipeline:u_mac|clear_pipe             ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 7.341      ;
+; 12.792 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.161      ;
+; 12.807 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.146      ;
+; 12.830 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 7.124      ;
+; 12.851 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.102      ;
+; 12.918 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.035      ;
+; 12.919 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.034      ;
+; 12.919 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.034      ;
+; 12.919 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.034      ;
+; 12.920 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.033      ;
+; 12.924 ; mac_pipeline:u_mac|accumulator[17]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.029      ;
+; 12.933 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.020      ;
+; 12.934 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.019      ;
+; 12.934 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.019      ;
+; 12.935 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.018      ;
+; 12.939 ; mac_pipeline:u_mac|accumulator[16]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 7.014      ;
+; 12.956 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.998      ;
+; 12.956 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.998      ;
+; 12.957 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.997      ;
+; 12.957 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.997      ;
+; 12.958 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.996      ;
+; 12.962 ; mac_pipeline:u_mac|accumulator[11]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.992      ;
+; 12.968 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.983      ;
+; 12.977 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.976      ;
+; 12.978 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.975      ;
+; 12.978 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.975      ;
+; 12.979 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.974      ;
+; 12.983 ; mac_pipeline:u_mac|accumulator[14]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.970      ;
+; 12.990 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.964      ;
+; 13.032 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.922      ;
+; 13.038 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.916      ;
+; 13.045 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.908      ;
+; 13.046 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.907      ;
+; 13.046 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.907      ;
+; 13.047 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.906      ;
+; 13.051 ; mac_pipeline:u_mac|accumulator[18]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.034     ; 6.902      ;
+; 13.082 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.872      ;
+; 13.083 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.871      ;
+; 13.083 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.871      ;
+; 13.084 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.870      ;
+; 13.088 ; mac_pipeline:u_mac|accumulator[12]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.866      ;
+; 13.094 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.857      ;
+; 13.095 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.856      ;
+; 13.095 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.856      ;
+; 13.096 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.855      ;
+; 13.100 ; mac_pipeline:u_mac|accumulator[10]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.851      ;
+; 13.116 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.838      ;
+; 13.117 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.837      ;
+; 13.117 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.837      ;
+; 13.118 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.836      ;
+; 13.122 ; mac_pipeline:u_mac|accumulator[13]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.832      ;
+; 13.158 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.796      ;
+; 13.159 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.795      ;
+; 13.159 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.795      ;
+; 13.160 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.794      ;
+; 13.163 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.786      ;
+; 13.164 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.790      ;
+; 13.164 ; mac_pipeline:u_mac|accumulator[21]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.790      ;
+; 13.165 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.789      ;
+; 13.165 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.789      ;
+; 13.166 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.788      ;
+; 13.170 ; mac_pipeline:u_mac|accumulator[15]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.784      ;
+; 13.216 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.738      ;
+; 13.289 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.660      ;
+; 13.290 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.659      ;
+; 13.290 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.659      ;
+; 13.291 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.658      ;
+; 13.295 ; mac_pipeline:u_mac|accumulator[19]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.038     ; 6.654      ;
+; 13.302 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.649      ;
+; 13.342 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.612      ;
+; 13.343 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.611      ;
+; 13.343 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.611      ;
+; 13.344 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.610      ;
+; 13.348 ; mac_pipeline:u_mac|accumulator[22]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.033     ; 6.606      ;
+; 13.355 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.595      ;
+; 13.363 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.587      ;
+; 13.424 ; mac_pipeline:u_mac|product_scaled_reg[13] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.526      ;
+; 13.428 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.523      ;
+; 13.429 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.522      ;
+; 13.429 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.522      ;
+; 13.430 ; mac_pipeline:u_mac|product_scaled_reg[15] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.520      ;
+; 13.430 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.521      ;
+; 13.431 ; mac_pipeline:u_mac|product_scaled_reg[12] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.519      ;
+; 13.434 ; mac_pipeline:u_mac|accumulator[20]        ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.036     ; 6.517      ;
+; 13.481 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.469      ;
+; 13.482 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.468      ;
+; 13.482 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.468      ;
+; 13.483 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.467      ;
+; 13.487 ; mac_pipeline:u_mac|product_scaled_reg[11] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.463      ;
+; 13.489 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[2] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.461      ;
+; 13.490 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[1] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.460      ;
+; 13.490 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[6] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.460      ;
+; 13.491 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[3] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.459      ;
+; 13.495 ; mac_pipeline:u_mac|product_scaled_reg[10] ; mac_pipeline:u_mac|Y[4] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.455      ;
+; 13.499 ; mac_pipeline:u_mac|product_scaled_reg[14] ; mac_pipeline:u_mac|Y[5] ; CLOCK_50     ; CLOCK_50    ; 20.000       ; -0.037     ; 6.451      ;
++--------+-------------------------------------------+-------------------------+--------------+-------------+--------------+------------+------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'CLOCK_50'                                                                                                                 ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node                          ; To Node                            ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+; 0.186 ; mac_pipeline:u_mac|accumulator[10] ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; mac_pipeline:u_mac|accumulator[14] ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; mac_pipeline:u_mac|accumulator[16] ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; mac_pipeline:u_mac|accumulator[17] ; mac_pipeline:u_mac|accumulator[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; mac_pipeline:u_mac|accumulator[18] ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; mac_pipeline:u_mac|accumulator[20] ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; vector_index[1]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.186 ; vector_index[0]                    ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[3]  ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[21] ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[11] ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[12] ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[13] ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[15] ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[19] ; mac_pipeline:u_mac|accumulator[19] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; mac_pipeline:u_mac|accumulator[22] ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; key_stable                         ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.307      ;
+; 0.195 ; mac_pipeline:u_mac|Y[7]            ; LED[7]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.316      ;
+; 0.196 ; key_previous                       ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.317      ;
+; 0.197 ; debounce_count[18]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.318      ;
+; 0.197 ; key_previous                       ; vector_index[0]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.318      ;
+; 0.204 ; vector_index[0]                    ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.325      ;
+; 0.267 ; reset_sync[0]                      ; reset_sync[1]                      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.387      ;
+; 0.296 ; debounce_count[9]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.417      ;
+; 0.297 ; debounce_count[10]                 ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.418      ;
+; 0.297 ; debounce_count[15]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.418      ;
+; 0.298 ; debounce_count[17]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.419      ;
+; 0.298 ; debounce_count[3]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; debounce_count[5]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; debounce_count[6]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; debounce_count[7]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.418      ;
+; 0.298 ; debounce_count[11]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.419      ;
+; 0.299 ; debounce_count[4]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.419      ;
+; 0.299 ; debounce_count[13]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.420      ;
+; 0.299 ; debounce_count[14]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.420      ;
+; 0.299 ; debounce_count[16]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.420      ;
+; 0.300 ; debounce_count[2]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.420      ;
+; 0.305 ; debounce_count[8]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.425      ;
+; 0.305 ; debounce_count[12]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.426      ;
+; 0.306 ; debounce_count[1]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.426      ;
+; 0.311 ; debounce_count[0]                  ; debounce_count[0]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.431      ;
+; 0.339 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[15] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.457      ;
+; 0.352 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[12] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.470      ;
+; 0.361 ; mac_pipeline:u_mac|Y[3]            ; LED[3]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.481      ;
+; 0.367 ; mac_pipeline:u_mac|Y[2]            ; LED[2]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.487      ;
+; 0.384 ; key_stable                         ; key_previous                       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.052      ; 0.520      ;
+; 0.405 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[14] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.526      ;
+; 0.405 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[18] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.526      ;
+; 0.406 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[16] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.527      ;
+; 0.424 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[20] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.545      ;
+; 0.425 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[10] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.546      ;
+; 0.430 ; key_sync                           ; key_stable                         ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.041      ; 0.555      ;
+; 0.430 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[3]  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.551      ;
+; 0.433 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|valid_out       ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.039      ; 0.556      ;
+; 0.445 ; debounce_count[9]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.566      ;
+; 0.446 ; debounce_count[15]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.567      ;
+; 0.447 ; debounce_count[17]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.568      ;
+; 0.447 ; debounce_count[5]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.567      ;
+; 0.447 ; debounce_count[3]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.567      ;
+; 0.447 ; debounce_count[7]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.567      ;
+; 0.447 ; debounce_count[11]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.568      ;
+; 0.448 ; debounce_count[13]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.569      ;
+; 0.449 ; key_previous                       ; vector_index[1]                    ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.570      ;
+; 0.450 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[21] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.568      ;
+; 0.455 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[13] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.573      ;
+; 0.455 ; debounce_count[10]                 ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.576      ;
+; 0.455 ; debounce_count[1]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.575      ;
+; 0.456 ; debounce_count[6]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.576      ;
+; 0.457 ; debounce_count[14]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.578      ;
+; 0.457 ; debounce_count[16]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.578      ;
+; 0.457 ; debounce_count[4]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.577      ;
+; 0.458 ; debounce_count[2]                  ; debounce_count[3]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.578      ;
+; 0.458 ; debounce_count[0]                  ; debounce_count[1]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.578      ;
+; 0.458 ; debounce_count[10]                 ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.579      ;
+; 0.459 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[11] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.577      ;
+; 0.459 ; debounce_count[6]                  ; debounce_count[8]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.579      ;
+; 0.460 ; debounce_count[14]                 ; debounce_count[16]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.581      ;
+; 0.460 ; debounce_count[16]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.581      ;
+; 0.460 ; debounce_count[4]                  ; debounce_count[6]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.580      ;
+; 0.461 ; debounce_count[2]                  ; debounce_count[4]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.581      ;
+; 0.461 ; debounce_count[0]                  ; debounce_count[2]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.581      ;
+; 0.463 ; debounce_count[12]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.584      ;
+; 0.465 ; debounce_count[8]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.583      ;
+; 0.466 ; debounce_count[12]                 ; debounce_count[14]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.587      ;
+; 0.467 ; mac_pipeline:u_mac|clear_pipe      ; mac_pipeline:u_mac|accumulator[22] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.585      ;
+; 0.468 ; debounce_count[8]                  ; debounce_count[10]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.586      ;
+; 0.471 ; key_stable                         ; mac_pipeline:u_mac|valid_pipe      ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.052      ; 0.607      ;
+; 0.482 ; mac_pipeline:u_mac|valid_pipe      ; mac_pipeline:u_mac|accumulator[17] ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.603      ;
+; 0.501 ; mac_pipeline:u_mac|Y[4]            ; LED[4]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.619      ;
+; 0.503 ; mac_pipeline:u_mac|Y[1]            ; LED[1]~reg0                        ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.621      ;
+; 0.508 ; debounce_count[9]                  ; debounce_count[11]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.629      ;
+; 0.509 ; debounce_count[15]                 ; debounce_count[17]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.630      ;
+; 0.510 ; debounce_count[5]                  ; debounce_count[7]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.630      ;
+; 0.510 ; debounce_count[3]                  ; debounce_count[5]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.036      ; 0.630      ;
+; 0.510 ; debounce_count[11]                 ; debounce_count[13]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.631      ;
+; 0.511 ; debounce_count[13]                 ; debounce_count[15]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.632      ;
+; 0.511 ; debounce_count[9]                  ; debounce_count[12]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.632      ;
+; 0.512 ; debounce_count[15]                 ; debounce_count[18]                 ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.037      ; 0.633      ;
+; 0.512 ; debounce_count[7]                  ; debounce_count[9]                  ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.630      ;
+; 0.513 ; key_meta                           ; key_sync                           ; CLOCK_50     ; CLOCK_50    ; 0.000        ; 0.034      ; 0.631      ;
++-------+------------------------------------+------------------------------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Fast 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+The design MTBF is not calculated because there are no specified synchronizers in the design.
+Number of Synchronizer Chains Found: 1
+Shortest Synchronizer Chain: 2 Registers
+Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+Worst Case Available Settling Time: 37.458 ns
+
+
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 6.685 ; 0.186 ; N/A      ; N/A     ; 9.272               ;
+;  CLOCK_50        ; 6.685 ; 0.186 ; N/A      ; N/A     ; 9.272               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  CLOCK_50        ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; LED[0]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[1]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[2]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[3]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[4]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[5]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[6]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; LED[7]        ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; CLOCK_50                ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[0]                  ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; KEY[1]                  ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
+; ~ALTERA_DATA0~          ; 3.3-V LVTTL  ; 2640 ps         ; 2640 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; LED[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; LED[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; LED[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.24e-08 V                   ; 3.14 V              ; -0.115 V            ; 0.31 V                               ; 0.241 V                              ; 5.06e-10 s                  ; 4.37e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 2.24e-08 V                  ; 3.14 V             ; -0.115 V           ; 0.31 V                              ; 0.241 V                             ; 5.06e-10 s                 ; 4.37e-10 s                 ; No                        ; No                        ;
+; LED[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.14 V              ; -0.074 V            ; 0.343 V                              ; 0.194 V                              ; 7.35e-10 s                  ; 6.36e-10 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.14 V             ; -0.074 V           ; 0.343 V                             ; 0.194 V                             ; 7.35e-10 s                 ; 6.36e-10 s                 ; No                        ; No                        ;
+; LED[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.09 V              ; -0.0119 V           ; 0.277 V                              ; 0.297 V                              ; 4.54e-09 s                  ; 3.32e-09 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.09 V             ; -0.0119 V          ; 0.277 V                             ; 0.297 V                             ; 4.54e-09 s                 ; 3.32e-09 s                 ; No                        ; No                        ;
+; LED[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.16 V              ; -0.11 V             ; 0.302 V                              ; 0.22 V                               ; 4.82e-10 s                  ; 4.27e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.16 V             ; -0.11 V            ; 0.302 V                             ; 0.22 V                              ; 4.82e-10 s                 ; 4.27e-10 s                 ; Yes                       ; No                        ;
+; LED[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.54e-08 V                   ; 3.09 V              ; -0.0119 V           ; 0.277 V                              ; 0.297 V                              ; 4.54e-09 s                  ; 3.32e-09 s                  ; No                         ; No                         ; 3.08 V                      ; 1.54e-08 V                  ; 3.09 V             ; -0.0119 V          ; 0.277 V                             ; 0.297 V                             ; 4.54e-09 s                 ; 3.32e-09 s                 ; No                        ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 8.05e-09 V                   ; 3.21 V              ; -0.181 V            ; 0.16 V                               ; 0.253 V                              ; 2.77e-10 s                  ; 2.32e-10 s                  ; No                         ; Yes                        ; 3.08 V                      ; 8.05e-09 V                  ; 3.21 V             ; -0.181 V           ; 0.16 V                              ; 0.253 V                             ; 2.77e-10 s                 ; 2.32e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.61e-09 V                   ; 2.38 V              ; -0.00274 V          ; 0.141 V                              ; 0.006 V                              ; 4.7e-10 s                   ; 6.02e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.61e-09 V                  ; 2.38 V             ; -0.00274 V         ; 0.141 V                             ; 0.006 V                             ; 4.7e-10 s                  ; 6.02e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; LED[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; LED[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; LED[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2.99e-06 V                   ; 3.11 V              ; -0.0717 V           ; 0.209 V                              ; 0.168 V                              ; 6.66e-10 s                  ; 6.19e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2.99e-06 V                  ; 3.11 V             ; -0.0717 V          ; 0.209 V                             ; 0.168 V                             ; 6.66e-10 s                 ; 6.19e-10 s                 ; Yes                       ; No                        ;
+; LED[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.12 V              ; -0.0547 V           ; 0.276 V                              ; 0.181 V                              ; 9.17e-10 s                  ; 8.31e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.12 V             ; -0.0547 V          ; 0.276 V                             ; 0.181 V                             ; 9.17e-10 s                 ; 8.31e-10 s                 ; Yes                       ; No                        ;
+; LED[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.08 V              ; -0.00666 V          ; 0.298 V                              ; 0.277 V                              ; 5.29e-09 s                  ; 4.2e-09 s                   ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.08 V             ; -0.00666 V         ; 0.298 V                             ; 0.277 V                             ; 5.29e-09 s                 ; 4.2e-09 s                  ; Yes                       ; No                        ;
+; LED[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.13 V              ; -0.0781 V           ; 0.202 V                              ; 0.359 V                              ; 6.54e-10 s                  ; 5e-10 s                     ; No                         ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.13 V             ; -0.0781 V          ; 0.202 V                             ; 0.359 V                             ; 6.54e-10 s                 ; 5e-10 s                    ; No                        ; No                        ;
+; LED[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 2e-06 V                      ; 3.08 V              ; -0.00666 V          ; 0.298 V                              ; 0.277 V                              ; 5.29e-09 s                  ; 4.2e-09 s                   ; Yes                        ; No                         ; 3.08 V                      ; 2e-06 V                     ; 3.08 V             ; -0.00666 V         ; 0.298 V                             ; 0.277 V                             ; 5.29e-09 s                 ; 4.2e-09 s                  ; Yes                       ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.08 V                       ; 1.02e-06 V                   ; 3.14 V              ; -0.123 V            ; 0.134 V                              ; 0.323 V                              ; 3.02e-10 s                  ; 2.85e-10 s                  ; Yes                        ; No                         ; 3.08 V                      ; 1.02e-06 V                  ; 3.14 V             ; -0.123 V           ; 0.134 V                             ; 0.323 V                             ; 3.02e-10 s                 ; 2.85e-10 s                 ; Yes                       ; No                        ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 9.45e-07 V                   ; 2.35 V              ; -0.00643 V          ; 0.081 V                              ; 0.031 V                              ; 5.31e-10 s                  ; 7.59e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 9.45e-07 V                  ; 2.35 V             ; -0.00643 V         ; 0.081 V                             ; 0.031 V                             ; 5.31e-10 s                 ; 7.59e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; LED[0]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; LED[1]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; LED[2]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; LED[3]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.85e-07 V                   ; 3.57 V              ; -0.141 V            ; 0.301 V                              ; 0.239 V                              ; 4.61e-10 s                  ; 4.2e-10 s                   ; No                         ; No                         ; 3.46 V                      ; 1.85e-07 V                  ; 3.57 V             ; -0.141 V           ; 0.301 V                             ; 0.239 V                             ; 4.61e-10 s                 ; 4.2e-10 s                  ; No                        ; No                        ;
+; LED[4]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.57 V              ; -0.0855 V           ; 0.315 V                              ; 0.175 V                              ; 6.79e-10 s                  ; 6.15e-10 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.57 V             ; -0.0855 V          ; 0.315 V                             ; 0.175 V                             ; 6.79e-10 s                 ; 6.15e-10 s                 ; No                        ; No                        ;
+; LED[5]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.48 V              ; -0.0162 V           ; 0.354 V                              ; 0.317 V                              ; 3.88e-09 s                  ; 3.06e-09 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.48 V             ; -0.0162 V          ; 0.354 V                             ; 0.317 V                             ; 3.88e-09 s                 ; 3.06e-09 s                 ; No                        ; No                        ;
+; LED[6]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.6 V               ; -0.127 V            ; 0.302 V                              ; 0.21 V                               ; 4.55e-10 s                  ; 4.11e-10 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.6 V              ; -0.127 V           ; 0.302 V                             ; 0.21 V                              ; 4.55e-10 s                 ; 4.11e-10 s                 ; No                        ; No                        ;
+; LED[7]        ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 1.25e-07 V                   ; 3.48 V              ; -0.0162 V           ; 0.354 V                              ; 0.317 V                              ; 3.88e-09 s                  ; 3.06e-09 s                  ; No                         ; No                         ; 3.46 V                      ; 1.25e-07 V                  ; 3.48 V             ; -0.0162 V          ; 0.354 V                             ; 0.317 V                             ; 3.88e-09 s                 ; 3.06e-09 s                 ; No                        ; No                        ;
+; ~ALTERA_DCLK~ ; 3.3-V LVTTL  ; 0 s                 ; 0 s                 ; 3.46 V                       ; 6.54e-08 V                   ; 3.66 V              ; -0.26 V             ; 0.41 V                               ; 0.32 V                               ; 1.57e-10 s                  ; 2.15e-10 s                  ; No                         ; Yes                        ; 3.46 V                      ; 6.54e-08 V                  ; 3.66 V             ; -0.26 V            ; 0.41 V                              ; 0.32 V                              ; 1.57e-10 s                 ; 2.15e-10 s                 ; No                        ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.54e-08 V                   ; 2.7 V               ; -0.00943 V          ; 0.276 V                              ; 0.035 V                              ; 3.19e-10 s                  ; 4.99e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.54e-08 V                  ; 2.7 V              ; -0.00943 V         ; 0.276 V                             ; 0.035 V                             ; 3.19e-10 s                 ; 4.99e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++-------------------------------------------------------------------+
+; Setup Transfers                                                   ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 1448479  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++-------------------------------------------------------------------+
+; Hold Transfers                                                    ;
++------------+----------+----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+----------+----------+----------+----------+
+; CLOCK_50   ; CLOCK_50 ; 1448479  ; 0        ; 0        ; 0        ;
++------------+----------+----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++------------------------------------------+
+; Clock Status Summary                     ;
++----------+----------+------+-------------+
+; Target   ; Clock    ; Type ; Status      ;
++----------+----------+------+-------------+
+; CLOCK_50 ; CLOCK_50 ; Base ; Constrained ;
++----------+----------+------+-------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Mon Dec  7 14:02:27 2026
+Info: Command: quartus_sta de0_nano_mac -c de0_nano_mac
+Info: qsta_default_script.tcl version: #1
+Warning (18236): Number of processors has not been specified which may cause overloading on shared machines.  Set the global assignment NUM_PARALLEL_PROCESSORS in your QSF to an appropriate value for best performance.
+Info (20030): Parallel compilation is enabled and will use 4 of the 4 processors detected
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: 'de0_nano_mac.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info (332146): Worst-case setup slack is 6.685
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     6.685               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.358
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.358               0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.595
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.595               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 1
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 35.644 ns
+    Info (332114): 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 8.077
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     8.077               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.312
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.312               0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.595
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.595               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 1
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 36.057 ns
+    Info (332114): 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 12.478
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    12.478               0.000 CLOCK_50 
+Info (332146): Worst-case hold slack is 0.186
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.186               0.000 CLOCK_50 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.272
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.272               0.000 CLOCK_50 
+Info (332114): Report Metastability: Found 1 synchronizer chains.
+    Info (332114): The design MTBF is not calculated because there are no specified synchronizers in the design.
+    Info (332114): Number of Synchronizer Chains Found: 1
+    Info (332114): Shortest Synchronizer Chain: 2 Registers
+    Info (332114): Fraction of Chains for which MTBFs Could Not be Calculated: 1.000
+    Info (332114): Worst Case Available Settling Time: 37.458 ns
+    Info (332114): 
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 1 warning
+    Info: Peak virtual memory: 4837 megabytes
+    Info: Processing ended: Mon Dec  7 14:02:28 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:01
+
+

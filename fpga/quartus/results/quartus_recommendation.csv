@@ -1,0 +1,10 @@
+objective,mae_limit,architecture,config,mae,logic_elements,registers,multiplier_9bit_elements,fmax_mhz,restricted_fmax_mhz,latency_cycles,ii_cycles,timing_50mhz,pareto_optimal
+minimum_logic_elements,0.02,P1,C3,0.016526219274487042,202,54,2,72.93,72.93,2,1,PASS,YES
+minimum_registers,0.02,P0,C3,0.016526219274487042,204,32,2,54.61,54.61,1,1,PASS,YES
+minimum_latency,0.02,P0,C3,0.016526219274487042,204,32,2,54.61,54.61,1,1,PASS,YES
+minimum_latency,0.02,P0,C4,0.015648788239745873,223,36,2,55.21,55.21,1,1,PASS,YES
+minimum_latency,0.02,P0,C5,0.015587765853635147,263,44,2,53.93,53.93,1,1,PASS,YES
+maximum_fmax,0.02,P2,C3,0.016526219274487042,224,56,2,74.48,74.48,3,1,PASS,YES
+minimum_mae,0.02,P0,C5,0.015587765853635147,263,44,2,53.93,53.93,1,1,PASS,YES
+minimum_mae,0.02,P1,C5,0.015587765853635147,281,78,2,67.49,67.49,2,1,PASS,YES
+minimum_mae,0.02,P2,C5,0.015587765853635147,303,80,2,63.77,63.77,3,1,PASS,NO

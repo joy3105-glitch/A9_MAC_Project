@@ -1,0 +1,20 @@
+# vsim -do {log -r /*; run -all; quit -f} -l results/modelsim_batch/P2_C2.log -c -onfinish exit -wlf results/modelsim_batch/P2_C2.wlf -gOUTPUT_FRAC=4 -gOUTPUT_WIDTH=8 -gACC_FRAC=8 -gACC_WIDTH=19 -gINPUT_FRAC=4 -gINPUT_WIDTH=8 work.mac_pipeline2_stream_tb 
+# Loading sv_std.std
+# Loading work.mac_pipeline2_stream_tb
+# Loading work.mac_pipeline2
+# log -r /* 
+#  run -all 
+# ========================================
+# P2 PIPELINE STREAMING TEST
+# Loaded vectors: 655
+# Expected latency: 3 cycles
+# Expected initiation interval: 1 cycle
+# ========================================
+# ----------------------------------------
+# Vectors loaded : 655
+# Output checks  : 655
+# Errors         : 0
+# P2 PIPELINE STREAMING TEST: PASS
+# ========================================
+# ** Note: $finish    : tb/mac_pipeline2_stream_tb.sv(199)
+#    Time: 6596 ns  Iteration: 0  Instance: /mac_pipeline2_stream_tb

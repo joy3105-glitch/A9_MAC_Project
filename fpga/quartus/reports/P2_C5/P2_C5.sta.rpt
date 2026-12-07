@@ -1,0 +1,1214 @@
+Timing Analyzer report for P2_C5
+Fri Dec  4 16:04:11 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Timing Analyzer Summary
+  3. Parallel Compilation
+  4. SDC File List
+  5. Clocks
+  6. Slow 1200mV 85C Model Fmax Summary
+  7. Timing Closure Recommendations
+  8. Slow 1200mV 85C Model Setup Summary
+  9. Slow 1200mV 85C Model Hold Summary
+ 10. Slow 1200mV 85C Model Recovery Summary
+ 11. Slow 1200mV 85C Model Removal Summary
+ 12. Slow 1200mV 85C Model Minimum Pulse Width Summary
+ 13. Slow 1200mV 85C Model Setup: 'clk'
+ 14. Slow 1200mV 85C Model Hold: 'clk'
+ 15. Slow 1200mV 85C Model Metastability Summary
+ 16. Slow 1200mV 0C Model Fmax Summary
+ 17. Slow 1200mV 0C Model Setup Summary
+ 18. Slow 1200mV 0C Model Hold Summary
+ 19. Slow 1200mV 0C Model Recovery Summary
+ 20. Slow 1200mV 0C Model Removal Summary
+ 21. Slow 1200mV 0C Model Minimum Pulse Width Summary
+ 22. Slow 1200mV 0C Model Setup: 'clk'
+ 23. Slow 1200mV 0C Model Hold: 'clk'
+ 24. Slow 1200mV 0C Model Metastability Summary
+ 25. Fast 1200mV 0C Model Setup Summary
+ 26. Fast 1200mV 0C Model Hold Summary
+ 27. Fast 1200mV 0C Model Recovery Summary
+ 28. Fast 1200mV 0C Model Removal Summary
+ 29. Fast 1200mV 0C Model Minimum Pulse Width Summary
+ 30. Fast 1200mV 0C Model Setup: 'clk'
+ 31. Fast 1200mV 0C Model Hold: 'clk'
+ 32. Fast 1200mV 0C Model Metastability Summary
+ 33. Multicorner Timing Analysis Summary
+ 34. Board Trace Model Assignments
+ 35. Input Transition Times
+ 36. Signal Integrity Metrics (Slow 1200mv 0c Model)
+ 37. Signal Integrity Metrics (Slow 1200mv 85c Model)
+ 38. Signal Integrity Metrics (Fast 1200mv 0c Model)
+ 39. Setup Transfers
+ 40. Hold Transfers
+ 41. Report TCCS
+ 42. Report RSKM
+ 43. Unconstrained Paths Summary
+ 44. Clock Status Summary
+ 45. Timing Analyzer Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++---------------------------------------------------------------------------------+
+; Timing Analyzer Summary                                                         ;
++-----------------------+---------------------------------------------------------+
+; Quartus Prime Version ; Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Timing Analyzer       ; Legacy Timing Analyzer                                  ;
+; Revision Name         ; P2_C5                                                   ;
+; Device Family         ; Cyclone IV E                                            ;
+; Device Name           ; EP4CE22F17C6                                            ;
+; Timing Models         ; Final                                                   ;
+; Delay Model           ; Combined                                                ;
+; Rise/Fall Delays      ; Enabled                                                 ;
++-----------------------+---------------------------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.12        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   7.7%      ;
+;     Processor 3            ;   3.1%      ;
+;     Processor 4            ;   1.1%      ;
++----------------------------+-------------+
+
+
++---------------------------------------------------+
+; SDC File List                                     ;
++---------------+--------+--------------------------+
+; SDC File Path ; Status ; Read at                  ;
++---------------+--------+--------------------------+
+; mac.sdc       ; OK     ; Fri Dec  4 16:04:10 2026 ;
++---------------+--------+--------------------------+
+
+
++---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Clocks                                                                                                                                                                          ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; Clock Name ; Type ; Period ; Frequency ; Rise  ; Fall   ; Duty Cycle ; Divide by ; Multiply by ; Phase ; Offset ; Edge List ; Edge Shift ; Inverted ; Master ; Source ; Targets ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+; clk        ; Base ; 20.000 ; 50.0 MHz  ; 0.000 ; 10.000 ;            ;           ;             ;       ;        ;           ;            ;          ;        ;        ; { clk } ;
++------------+------+--------+-----------+-------+--------+------------+-----------+-------------+-------+--------+-----------+------------+----------+--------+--------+---------+
+
+
++-------------------------------------------------+
+; Slow 1200mV 85C Model Fmax Summary              ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 63.77 MHz ; 63.77 MHz       ; clk        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
+----------------------------------
+; Timing Closure Recommendations ;
+----------------------------------
+HTML report is unavailable in plain text report export.
+
+
++-------------------------------------+
+; Slow 1200mV 85C Model Setup Summary ;
++-------+-------+---------------------+
+; Clock ; Slack ; End Point TNS       ;
++-------+-------+---------------------+
+; clk   ; 4.319 ; 0.000               ;
++-------+-------+---------------------+
+
+
++------------------------------------+
+; Slow 1200mV 85C Model Hold Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 0.359 ; 0.000              ;
++-------+-------+--------------------+
+
+
+------------------------------------------
+; Slow 1200mV 85C Model Recovery Summary ;
+------------------------------------------
+No paths to report.
+
+
+-----------------------------------------
+; Slow 1200mV 85C Model Removal Summary ;
+-----------------------------------------
+No paths to report.
+
+
++---------------------------------------------------+
+; Slow 1200mV 85C Model Minimum Pulse Width Summary ;
++-------+-------+-----------------------------------+
+; Clock ; Slack ; End Point TNS                     ;
++-------+-------+-----------------------------------+
+; clk   ; 9.495 ; 0.000                             ;
++-------+-------+-----------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Setup: 'clk'                                                                              ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node             ; To Node   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; 4.319 ; accumulator[0]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.611     ;
+; 4.323 ; accumulator[0]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.607     ;
+; 4.325 ; accumulator[0]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.605     ;
+; 4.571 ; clear_stage2          ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.358     ;
+; 4.575 ; clear_stage2          ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.354     ;
+; 4.577 ; clear_stage2          ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.352     ;
+; 4.604 ; accumulator[0]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.326     ;
+; 4.609 ; accumulator[0]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.321     ;
+; 4.609 ; accumulator[0]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.321     ;
+; 4.609 ; accumulator[0]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 15.321     ;
+; 4.856 ; clear_stage2          ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.073     ;
+; 4.861 ; clear_stage2          ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.068     ;
+; 4.861 ; clear_stage2          ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.068     ;
+; 4.861 ; clear_stage2          ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 15.068     ;
+; 4.902 ; accumulator[2]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 15.029     ;
+; 4.906 ; accumulator[2]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 15.025     ;
+; 4.908 ; accumulator[2]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 15.023     ;
+; 5.054 ; accumulator[1]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.878     ;
+; 5.058 ; accumulator[1]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.874     ;
+; 5.060 ; accumulator[1]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.872     ;
+; 5.187 ; accumulator[2]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.744     ;
+; 5.192 ; accumulator[2]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.739     ;
+; 5.192 ; accumulator[2]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.739     ;
+; 5.192 ; accumulator[2]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.739     ;
+; 5.296 ; accumulator[5]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.636     ;
+; 5.300 ; accumulator[5]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.632     ;
+; 5.302 ; accumulator[5]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.630     ;
+; 5.309 ; accumulator[11]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.623     ;
+; 5.313 ; accumulator[11]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.619     ;
+; 5.315 ; accumulator[11]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.617     ;
+; 5.339 ; accumulator[1]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.593     ;
+; 5.340 ; accumulator[3]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.592     ;
+; 5.344 ; accumulator[1]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.588     ;
+; 5.344 ; accumulator[1]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.588     ;
+; 5.344 ; accumulator[1]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.588     ;
+; 5.344 ; accumulator[3]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.588     ;
+; 5.346 ; accumulator[3]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.586     ;
+; 5.351 ; product_scaled_reg[6] ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.578     ;
+; 5.355 ; product_scaled_reg[6] ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.574     ;
+; 5.357 ; product_scaled_reg[6] ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.572     ;
+; 5.368 ; accumulator[14]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.564     ;
+; 5.372 ; accumulator[14]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.560     ;
+; 5.374 ; accumulator[14]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.558     ;
+; 5.389 ; accumulator[4]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.543     ;
+; 5.393 ; accumulator[4]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.539     ;
+; 5.395 ; accumulator[4]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.537     ;
+; 5.440 ; accumulator[10]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.492     ;
+; 5.444 ; accumulator[10]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.488     ;
+; 5.446 ; accumulator[10]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.486     ;
+; 5.453 ; accumulator[7]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.479     ;
+; 5.457 ; accumulator[7]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.475     ;
+; 5.459 ; accumulator[7]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.473     ;
+; 5.473 ; accumulator[6]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.459     ;
+; 5.477 ; accumulator[6]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.455     ;
+; 5.479 ; accumulator[6]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.453     ;
+; 5.510 ; accumulator[13]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.422     ;
+; 5.514 ; accumulator[13]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.418     ;
+; 5.515 ; accumulator[9]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.417     ;
+; 5.516 ; accumulator[13]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.416     ;
+; 5.519 ; accumulator[9]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.413     ;
+; 5.521 ; accumulator[9]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.411     ;
+; 5.581 ; accumulator[5]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.351     ;
+; 5.586 ; accumulator[5]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.346     ;
+; 5.586 ; accumulator[5]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.346     ;
+; 5.586 ; accumulator[5]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.346     ;
+; 5.592 ; accumulator[8]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.340     ;
+; 5.594 ; accumulator[11]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.338     ;
+; 5.596 ; accumulator[8]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.336     ;
+; 5.598 ; accumulator[8]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.334     ;
+; 5.599 ; accumulator[11]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.333     ;
+; 5.599 ; accumulator[11]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.333     ;
+; 5.599 ; accumulator[11]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.333     ;
+; 5.612 ; accumulator[12]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.319     ;
+; 5.616 ; accumulator[12]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.315     ;
+; 5.618 ; accumulator[12]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.064     ; 14.313     ;
+; 5.625 ; accumulator[3]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.307     ;
+; 5.630 ; accumulator[3]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.302     ;
+; 5.630 ; accumulator[3]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.302     ;
+; 5.630 ; accumulator[3]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.302     ;
+; 5.636 ; product_scaled_reg[6] ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.293     ;
+; 5.641 ; product_scaled_reg[6] ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.288     ;
+; 5.641 ; product_scaled_reg[6] ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.288     ;
+; 5.641 ; product_scaled_reg[6] ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.066     ; 14.288     ;
+; 5.647 ; accumulator[15]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 14.283     ;
+; 5.651 ; accumulator[15]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 14.279     ;
+; 5.653 ; accumulator[15]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.065     ; 14.277     ;
+; 5.653 ; accumulator[14]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.279     ;
+; 5.658 ; accumulator[14]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.274     ;
+; 5.658 ; accumulator[14]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.274     ;
+; 5.658 ; accumulator[14]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.274     ;
+; 5.674 ; accumulator[4]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.258     ;
+; 5.679 ; accumulator[4]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.253     ;
+; 5.679 ; accumulator[4]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.253     ;
+; 5.679 ; accumulator[4]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.253     ;
+; 5.725 ; accumulator[10]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.207     ;
+; 5.730 ; accumulator[10]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.202     ;
+; 5.730 ; accumulator[10]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.202     ;
+; 5.730 ; accumulator[10]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.202     ;
+; 5.738 ; accumulator[7]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.194     ;
+; 5.743 ; accumulator[7]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.063     ; 14.189     ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 85C Model Hold: 'clk'                                                                               ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.359 ; accumulator[33] ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[0]  ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[1]  ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[34] ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[2]  ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[3]  ; accumulator[3]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[4]  ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[5]  ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[6]  ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[7]  ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[8]  ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[9]  ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[10] ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[11] ; accumulator[11] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[12] ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[13] ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[14] ; accumulator[14] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[15] ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[16] ; accumulator[16] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[17] ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[18] ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[19] ; accumulator[19] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[20] ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[21] ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[22] ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[23] ; accumulator[23] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[24] ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[25] ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[26] ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[27] ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[28] ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[29] ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[30] ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[31] ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.359 ; accumulator[32] ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.577      ;
+; 0.412 ; valid_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.630      ;
+; 0.414 ; valid_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.632      ;
+; 0.414 ; valid_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.632      ;
+; 0.554 ; valid_stage1    ; valid_stage2    ; clk          ; clk         ; 0.000        ; 0.061      ; 0.772      ;
+; 0.597 ; valid_stage2    ; valid_out~reg0  ; clk          ; clk         ; 0.000        ; 0.061      ; 0.815      ;
+; 0.751 ; valid_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.969      ;
+; 0.751 ; valid_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.969      ;
+; 0.751 ; valid_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.969      ;
+; 0.751 ; valid_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.969      ;
+; 0.754 ; valid_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.061      ; 0.972      ;
+; 0.828 ; clear_stage2    ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.060      ; 1.045      ;
+; 0.828 ; clear_stage2    ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.060      ; 1.045      ;
+; 0.887 ; clear_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.103      ;
+; 0.887 ; clear_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.103      ;
+; 0.892 ; clear_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.108      ;
+; 0.962 ; clear_stage2    ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.177      ;
+; 0.963 ; clear_stage2    ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.178      ;
+; 0.970 ; clear_stage2    ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.185      ;
+; 0.970 ; clear_stage2    ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.058      ; 1.185      ;
+; 0.971 ; clear_stage2    ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.186      ;
+; 0.973 ; clear_stage2    ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.058      ; 1.188      ;
+; 0.975 ; clear_stage2    ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.058      ; 1.190      ;
+; 1.023 ; clear_acc       ; clear_stage1    ; clk          ; clk         ; 0.000        ; 2.195      ; 3.375      ;
+; 1.031 ; rst             ; a_reg[3]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.968      ;
+; 1.031 ; rst             ; a_reg[12]       ; clk          ; clk         ; 0.000        ; 2.114      ; 2.968      ;
+; 1.040 ; rst             ; b_reg[6]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.977      ;
+; 1.043 ; rst             ; a_reg[5]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.980      ;
+; 1.045 ; rst             ; a_reg[8]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.982      ;
+; 1.046 ; rst             ; b_reg[2]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.983      ;
+; 1.047 ; rst             ; a_reg[4]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.984      ;
+; 1.055 ; rst             ; a_reg[9]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.992      ;
+; 1.057 ; rst             ; a_reg[7]        ; clk          ; clk         ; 0.000        ; 2.114      ; 2.994      ;
+; 1.061 ; rst             ; a_reg[13]       ; clk          ; clk         ; 0.000        ; 2.114      ; 2.998      ;
+; 1.064 ; rst             ; b_reg[8]        ; clk          ; clk         ; 0.000        ; 2.114      ; 3.001      ;
+; 1.065 ; rst             ; b_reg[0]        ; clk          ; clk         ; 0.000        ; 2.114      ; 3.002      ;
+; 1.066 ; clear_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.282      ;
+; 1.068 ; clear_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.059      ; 1.284      ;
+; 1.070 ; clear_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.286      ;
+; 1.073 ; rst             ; a_reg[15]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.010      ;
+; 1.078 ; rst             ; b_reg[1]        ; clk          ; clk         ; 0.000        ; 2.114      ; 3.015      ;
+; 1.081 ; rst             ; a_reg[10]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.018      ;
+; 1.082 ; rst             ; b_reg[13]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.019      ;
+; 1.085 ; rst             ; b_reg[11]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.022      ;
+; 1.093 ; rst             ; b_reg[4]        ; clk          ; clk         ; 0.000        ; 2.114      ; 3.030      ;
+; 1.093 ; rst             ; b_reg[15]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.030      ;
+; 1.096 ; rst             ; a_reg[11]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.033      ;
+; 1.101 ; rst             ; a_reg[14]       ; clk          ; clk         ; 0.000        ; 2.114      ; 3.038      ;
+; 1.105 ; clear_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.321      ;
+; 1.110 ; clear_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.059      ; 1.326      ;
+; 1.162 ; rst             ; clear_stage1    ; clk          ; clk         ; 0.000        ; 2.195      ; 3.514      ;
+; 1.167 ; clear_stage2    ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.057      ; 1.381      ;
+; 1.168 ; clear_stage2    ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.387      ;
+; 1.170 ; clear_stage2    ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.389      ;
+; 1.171 ; clear_stage2    ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.057      ; 1.385      ;
+; 1.172 ; clear_stage2    ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.057      ; 1.386      ;
+; 1.174 ; clear_stage2    ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.389      ;
+; 1.174 ; clear_stage2    ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.393      ;
+; 1.175 ; clear_stage2    ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.390      ;
+; 1.176 ; rst             ; b_reg[9]        ; clk          ; clk         ; 0.000        ; 2.114      ; 3.113      ;
+; 1.177 ; clear_stage2    ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.058      ; 1.392      ;
+; 1.180 ; rst             ; valid_out~reg0  ; clk          ; clk         ; 0.000        ; 2.195      ; 3.532      ;
+; 1.181 ; rst             ; valid_stage2    ; clk          ; clk         ; 0.000        ; 2.195      ; 3.533      ;
+; 1.181 ; clear_stage2    ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.400      ;
+; 1.183 ; clear_stage2    ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.402      ;
+; 1.184 ; clear_stage2    ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.062      ; 1.403      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
+-----------------------------------------------
+; Slow 1200mV 85C Model Metastability Summary ;
+-----------------------------------------------
+No synchronizer chains to report.
+
+
++-------------------------------------------------+
+; Slow 1200mV 0C Model Fmax Summary               ;
++-----------+-----------------+------------+------+
+; Fmax      ; Restricted Fmax ; Clock Name ; Note ;
++-----------+-----------------+------------+------+
+; 71.95 MHz ; 71.95 MHz       ; clk        ;      ;
++-----------+-----------------+------------+------+
+This panel reports FMAX for every clock in the design, regardless of the user-specified clock periods.  FMAX is only computed for paths where the source and destination registers or ports are driven by the same clock.  Paths of different clocks, including generated clocks, are ignored.  For paths between a clock and its inversion, FMAX is computed as if the rising and falling edges are scaled along with FMAX, such that the duty cycle (in terms of a percentage) is maintained. Altera recommends that you always use clock constraints and other slack reports for sign-off analysis.
+
+
++------------------------------------+
+; Slow 1200mV 0C Model Setup Summary ;
++-------+-------+--------------------+
+; Clock ; Slack ; End Point TNS      ;
++-------+-------+--------------------+
+; clk   ; 6.102 ; 0.000              ;
++-------+-------+--------------------+
+
+
++-----------------------------------+
+; Slow 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.312 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Slow 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Slow 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Slow 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 9.539 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Setup: 'clk'                                                                               ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node             ; To Node   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; 6.102 ; accumulator[0]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.835     ;
+; 6.105 ; accumulator[0]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.832     ;
+; 6.107 ; accumulator[0]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.830     ;
+; 6.350 ; accumulator[0]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.587     ;
+; 6.353 ; accumulator[0]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.584     ;
+; 6.354 ; accumulator[0]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.583     ;
+; 6.354 ; accumulator[0]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 13.583     ;
+; 6.355 ; clear_stage2          ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.581     ;
+; 6.358 ; clear_stage2          ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.578     ;
+; 6.360 ; clear_stage2          ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.576     ;
+; 6.603 ; clear_stage2          ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.333     ;
+; 6.606 ; clear_stage2          ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.330     ;
+; 6.607 ; clear_stage2          ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.329     ;
+; 6.607 ; clear_stage2          ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 13.329     ;
+; 6.626 ; accumulator[2]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.312     ;
+; 6.629 ; accumulator[2]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.309     ;
+; 6.631 ; accumulator[2]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.307     ;
+; 6.836 ; accumulator[1]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 13.103     ;
+; 6.839 ; accumulator[1]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 13.100     ;
+; 6.841 ; accumulator[1]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 13.098     ;
+; 6.874 ; accumulator[2]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.064     ;
+; 6.877 ; accumulator[2]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.061     ;
+; 6.878 ; accumulator[2]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.060     ;
+; 6.878 ; accumulator[2]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 13.060     ;
+; 7.033 ; accumulator[14]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.906     ;
+; 7.036 ; product_scaled_reg[6] ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.900     ;
+; 7.036 ; accumulator[14]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.903     ;
+; 7.038 ; accumulator[14]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.901     ;
+; 7.039 ; product_scaled_reg[6] ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.897     ;
+; 7.041 ; product_scaled_reg[6] ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.895     ;
+; 7.041 ; accumulator[11]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.898     ;
+; 7.044 ; accumulator[11]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.895     ;
+; 7.046 ; accumulator[11]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.893     ;
+; 7.048 ; accumulator[5]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.891     ;
+; 7.051 ; accumulator[5]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.888     ;
+; 7.053 ; accumulator[5]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.886     ;
+; 7.084 ; accumulator[1]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.855     ;
+; 7.084 ; accumulator[3]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.855     ;
+; 7.087 ; accumulator[4]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.852     ;
+; 7.087 ; accumulator[1]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.852     ;
+; 7.087 ; accumulator[3]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.852     ;
+; 7.088 ; accumulator[1]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.851     ;
+; 7.088 ; accumulator[1]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.851     ;
+; 7.089 ; accumulator[3]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.850     ;
+; 7.090 ; accumulator[4]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.849     ;
+; 7.092 ; accumulator[4]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.847     ;
+; 7.105 ; accumulator[10]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.834     ;
+; 7.108 ; accumulator[10]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.831     ;
+; 7.110 ; accumulator[10]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.829     ;
+; 7.156 ; accumulator[6]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.783     ;
+; 7.159 ; accumulator[6]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.780     ;
+; 7.161 ; accumulator[6]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.778     ;
+; 7.175 ; accumulator[7]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.764     ;
+; 7.178 ; accumulator[7]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.761     ;
+; 7.180 ; accumulator[7]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.759     ;
+; 7.222 ; accumulator[13]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.717     ;
+; 7.225 ; accumulator[13]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.714     ;
+; 7.227 ; accumulator[13]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.712     ;
+; 7.239 ; accumulator[9]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.700     ;
+; 7.242 ; accumulator[9]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.697     ;
+; 7.244 ; accumulator[9]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.695     ;
+; 7.252 ; accumulator[8]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.687     ;
+; 7.254 ; accumulator[12]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 12.684     ;
+; 7.255 ; accumulator[8]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.684     ;
+; 7.257 ; accumulator[12]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 12.681     ;
+; 7.257 ; accumulator[8]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.682     ;
+; 7.259 ; accumulator[12]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.057     ; 12.679     ;
+; 7.281 ; accumulator[14]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.658     ;
+; 7.284 ; product_scaled_reg[6] ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.652     ;
+; 7.284 ; accumulator[14]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.655     ;
+; 7.285 ; accumulator[14]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.654     ;
+; 7.285 ; accumulator[14]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.654     ;
+; 7.287 ; product_scaled_reg[6] ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.649     ;
+; 7.288 ; product_scaled_reg[6] ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.648     ;
+; 7.288 ; product_scaled_reg[6] ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.059     ; 12.648     ;
+; 7.289 ; accumulator[11]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.650     ;
+; 7.292 ; accumulator[11]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.647     ;
+; 7.293 ; accumulator[11]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.646     ;
+; 7.293 ; accumulator[11]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.646     ;
+; 7.296 ; accumulator[5]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.643     ;
+; 7.299 ; accumulator[5]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.640     ;
+; 7.300 ; accumulator[5]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.639     ;
+; 7.300 ; accumulator[5]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.639     ;
+; 7.331 ; accumulator[15]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 12.606     ;
+; 7.332 ; accumulator[3]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.607     ;
+; 7.334 ; accumulator[15]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 12.603     ;
+; 7.335 ; accumulator[4]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.604     ;
+; 7.335 ; accumulator[3]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.604     ;
+; 7.336 ; accumulator[15]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.058     ; 12.601     ;
+; 7.336 ; accumulator[3]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.603     ;
+; 7.336 ; accumulator[3]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.603     ;
+; 7.338 ; accumulator[4]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.601     ;
+; 7.339 ; accumulator[4]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.600     ;
+; 7.339 ; accumulator[4]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.600     ;
+; 7.353 ; accumulator[10]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.586     ;
+; 7.356 ; accumulator[10]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.583     ;
+; 7.357 ; accumulator[10]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.582     ;
+; 7.357 ; accumulator[10]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.582     ;
+; 7.404 ; accumulator[6]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.535     ;
+; 7.407 ; accumulator[6]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.056     ; 12.532     ;
++-------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Slow 1200mV 0C Model Hold: 'clk'                                                                                ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.312 ; accumulator[33] ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; accumulator[12] ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; accumulator[30] ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; accumulator[31] ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.312 ; accumulator[32] ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.055      ; 0.511      ;
+; 0.313 ; accumulator[0]  ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[1]  ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[34] ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[2]  ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[3]  ; accumulator[3]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[4]  ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[5]  ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[6]  ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[7]  ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[8]  ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[9]  ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[10] ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[11] ; accumulator[11] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[13] ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[14] ; accumulator[14] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[15] ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[16] ; accumulator[16] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[17] ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[18] ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[19] ; accumulator[19] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[20] ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[21] ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[22] ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[23] ; accumulator[23] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[24] ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[25] ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[26] ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[27] ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[28] ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.313 ; accumulator[29] ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.511      ;
+; 0.366 ; valid_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.564      ;
+; 0.368 ; valid_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.566      ;
+; 0.368 ; valid_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.566      ;
+; 0.498 ; valid_stage1    ; valid_stage2    ; clk          ; clk         ; 0.000        ; 0.054      ; 0.696      ;
+; 0.537 ; valid_stage2    ; valid_out~reg0  ; clk          ; clk         ; 0.000        ; 0.054      ; 0.735      ;
+; 0.685 ; valid_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.883      ;
+; 0.686 ; valid_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.884      ;
+; 0.686 ; valid_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.884      ;
+; 0.686 ; valid_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.884      ;
+; 0.689 ; valid_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.054      ; 0.887      ;
+; 0.761 ; clear_stage2    ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.053      ; 0.958      ;
+; 0.761 ; clear_stage2    ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.053      ; 0.958      ;
+; 0.811 ; clear_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.007      ;
+; 0.812 ; clear_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.008      ;
+; 0.824 ; clear_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.020      ;
+; 0.865 ; clear_stage2    ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.060      ;
+; 0.866 ; clear_stage2    ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.061      ;
+; 0.872 ; clear_stage2    ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.051      ; 1.067      ;
+; 0.873 ; clear_stage2    ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.068      ;
+; 0.874 ; clear_stage2    ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.069      ;
+; 0.875 ; clear_stage2    ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.051      ; 1.070      ;
+; 0.877 ; clear_stage2    ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.051      ; 1.072      ;
+; 0.953 ; rst             ; a_reg[12]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.695      ;
+; 0.954 ; rst             ; a_reg[3]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.696      ;
+; 0.958 ; clear_acc       ; clear_stage1    ; clk          ; clk         ; 0.000        ; 1.985      ; 3.087      ;
+; 0.963 ; rst             ; b_reg[2]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.705      ;
+; 0.963 ; rst             ; a_reg[5]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.705      ;
+; 0.964 ; rst             ; b_reg[6]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.706      ;
+; 0.968 ; rst             ; a_reg[4]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.710      ;
+; 0.970 ; rst             ; a_reg[8]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.712      ;
+; 0.973 ; rst             ; a_reg[7]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.715      ;
+; 0.975 ; rst             ; a_reg[9]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.717      ;
+; 0.978 ; rst             ; a_reg[13]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.720      ;
+; 0.978 ; clear_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.174      ;
+; 0.979 ; clear_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.052      ; 1.175      ;
+; 0.980 ; clear_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.176      ;
+; 0.981 ; rst             ; b_reg[8]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.723      ;
+; 0.984 ; rst             ; b_reg[0]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.726      ;
+; 0.986 ; rst             ; a_reg[15]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.728      ;
+; 0.994 ; rst             ; b_reg[1]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.736      ;
+; 0.996 ; rst             ; b_reg[13]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.738      ;
+; 0.998 ; rst             ; a_reg[10]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.740      ;
+; 1.002 ; rst             ; b_reg[11]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.744      ;
+; 1.008 ; rst             ; b_reg[4]        ; clk          ; clk         ; 0.000        ; 1.903      ; 2.750      ;
+; 1.008 ; rst             ; b_reg[15]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.750      ;
+; 1.012 ; rst             ; a_reg[14]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.754      ;
+; 1.013 ; rst             ; a_reg[11]       ; clk          ; clk         ; 0.000        ; 1.903      ; 2.755      ;
+; 1.024 ; clear_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.220      ;
+; 1.025 ; clear_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.052      ; 1.221      ;
+; 1.063 ; clear_stage2    ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.258      ;
+; 1.064 ; clear_stage2    ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.259      ;
+; 1.065 ; clear_stage2    ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.264      ;
+; 1.066 ; clear_stage2    ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.261      ;
+; 1.067 ; clear_stage2    ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.266      ;
+; 1.071 ; clear_stage2    ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.270      ;
+; 1.073 ; clear_stage2    ; accumulator[11] ; clk          ; clk         ; 0.000        ; 0.051      ; 1.268      ;
+; 1.075 ; clear_stage2    ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.050      ; 1.269      ;
+; 1.076 ; rst             ; clear_stage1    ; clk          ; clk         ; 0.000        ; 1.985      ; 3.205      ;
+; 1.077 ; clear_stage2    ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.276      ;
+; 1.079 ; clear_stage2    ; accumulator[14] ; clk          ; clk         ; 0.000        ; 0.051      ; 1.274      ;
+; 1.079 ; clear_stage2    ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.050      ; 1.273      ;
+; 1.079 ; clear_stage2    ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.278      ;
+; 1.080 ; clear_stage2    ; accumulator[3]  ; clk          ; clk         ; 0.000        ; 0.051      ; 1.275      ;
+; 1.080 ; clear_stage2    ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.050      ; 1.274      ;
+; 1.080 ; clear_stage2    ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.055      ; 1.279      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Slow 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++------------------------------------+
+; Fast 1200mV 0C Model Setup Summary ;
++-------+--------+-------------------+
+; Clock ; Slack  ; End Point TNS     ;
++-------+--------+-------------------+
+; clk   ; 10.939 ; 0.000             ;
++-------+--------+-------------------+
+
+
++-----------------------------------+
+; Fast 1200mV 0C Model Hold Summary ;
++-------+-------+-------------------+
+; Clock ; Slack ; End Point TNS     ;
++-------+-------+-------------------+
+; clk   ; 0.187 ; 0.000             ;
++-------+-------+-------------------+
+
+
+-----------------------------------------
+; Fast 1200mV 0C Model Recovery Summary ;
+-----------------------------------------
+No paths to report.
+
+
+----------------------------------------
+; Fast 1200mV 0C Model Removal Summary ;
+----------------------------------------
+No paths to report.
+
+
++--------------------------------------------------+
+; Fast 1200mV 0C Model Minimum Pulse Width Summary ;
++-------+-------+----------------------------------+
+; Clock ; Slack ; End Point TNS                    ;
++-------+-------+----------------------------------+
+; clk   ; 9.418 ; 0.000                            ;
++-------+-------+----------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Setup: 'clk'                                                                                ;
++--------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; Slack  ; From Node             ; To Node   ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++--------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+; 10.939 ; accumulator[0]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 9.008      ;
+; 10.941 ; accumulator[0]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 9.006      ;
+; 10.942 ; accumulator[0]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 9.005      ;
+; 11.100 ; accumulator[0]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.847      ;
+; 11.101 ; accumulator[0]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.846      ;
+; 11.101 ; accumulator[0]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.846      ;
+; 11.102 ; accumulator[0]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.845      ;
+; 11.140 ; clear_stage2          ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.806      ;
+; 11.142 ; clear_stage2          ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.804      ;
+; 11.143 ; clear_stage2          ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.803      ;
+; 11.289 ; accumulator[2]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.659      ;
+; 11.291 ; accumulator[2]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.657      ;
+; 11.292 ; accumulator[2]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.656      ;
+; 11.301 ; clear_stage2          ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.645      ;
+; 11.302 ; clear_stage2          ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.644      ;
+; 11.302 ; clear_stage2          ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.644      ;
+; 11.303 ; clear_stage2          ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.643      ;
+; 11.363 ; accumulator[1]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.586      ;
+; 11.365 ; accumulator[1]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.584      ;
+; 11.366 ; accumulator[1]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.583      ;
+; 11.450 ; accumulator[2]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.498      ;
+; 11.451 ; accumulator[2]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.497      ;
+; 11.451 ; accumulator[2]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.497      ;
+; 11.452 ; accumulator[2]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.496      ;
+; 11.480 ; accumulator[11]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.469      ;
+; 11.482 ; accumulator[11]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.467      ;
+; 11.483 ; accumulator[11]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.466      ;
+; 11.497 ; accumulator[5]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.452      ;
+; 11.499 ; accumulator[5]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.450      ;
+; 11.500 ; accumulator[5]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.449      ;
+; 11.524 ; accumulator[1]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.425      ;
+; 11.524 ; accumulator[3]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.425      ;
+; 11.525 ; accumulator[1]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.424      ;
+; 11.525 ; accumulator[1]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.424      ;
+; 11.526 ; accumulator[1]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.423      ;
+; 11.526 ; accumulator[3]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.423      ;
+; 11.527 ; accumulator[3]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.422      ;
+; 11.549 ; product_scaled_reg[6] ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.397      ;
+; 11.551 ; product_scaled_reg[6] ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.395      ;
+; 11.552 ; product_scaled_reg[6] ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.394      ;
+; 11.573 ; accumulator[4]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.376      ;
+; 11.575 ; accumulator[4]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.374      ;
+; 11.576 ; accumulator[4]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.373      ;
+; 11.583 ; accumulator[14]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.366      ;
+; 11.585 ; accumulator[14]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.364      ;
+; 11.586 ; accumulator[14]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.363      ;
+; 11.592 ; accumulator[7]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.357      ;
+; 11.594 ; accumulator[7]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.355      ;
+; 11.595 ; accumulator[7]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.354      ;
+; 11.611 ; accumulator[13]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.338      ;
+; 11.613 ; accumulator[13]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.336      ;
+; 11.614 ; accumulator[13]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.335      ;
+; 11.626 ; accumulator[9]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.323      ;
+; 11.628 ; accumulator[9]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.321      ;
+; 11.629 ; accumulator[6]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.320      ;
+; 11.629 ; accumulator[9]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.320      ;
+; 11.631 ; accumulator[6]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.318      ;
+; 11.632 ; accumulator[6]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.317      ;
+; 11.636 ; accumulator[10]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.313      ;
+; 11.638 ; accumulator[10]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.311      ;
+; 11.639 ; accumulator[10]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.310      ;
+; 11.641 ; accumulator[11]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.308      ;
+; 11.642 ; accumulator[11]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.307      ;
+; 11.642 ; accumulator[11]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.307      ;
+; 11.643 ; accumulator[11]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.306      ;
+; 11.658 ; accumulator[5]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.291      ;
+; 11.659 ; accumulator[5]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.290      ;
+; 11.659 ; accumulator[5]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.290      ;
+; 11.660 ; accumulator[5]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.289      ;
+; 11.677 ; accumulator[15]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.270      ;
+; 11.679 ; accumulator[15]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.268      ;
+; 11.680 ; accumulator[15]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.040     ; 8.267      ;
+; 11.685 ; accumulator[3]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.264      ;
+; 11.686 ; accumulator[3]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.263      ;
+; 11.686 ; accumulator[3]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.263      ;
+; 11.687 ; accumulator[3]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.262      ;
+; 11.696 ; accumulator[8]        ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.253      ;
+; 11.698 ; accumulator[8]        ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.251      ;
+; 11.699 ; accumulator[8]        ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.250      ;
+; 11.710 ; product_scaled_reg[6] ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.236      ;
+; 11.711 ; product_scaled_reg[6] ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.235      ;
+; 11.711 ; product_scaled_reg[6] ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.235      ;
+; 11.712 ; product_scaled_reg[6] ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.041     ; 8.234      ;
+; 11.713 ; accumulator[12]       ; Y[2]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.235      ;
+; 11.715 ; accumulator[12]       ; Y[4]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.233      ;
+; 11.716 ; accumulator[12]       ; Y[1]~reg0 ; clk          ; clk         ; 20.000       ; -0.039     ; 8.232      ;
+; 11.734 ; accumulator[4]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.215      ;
+; 11.735 ; accumulator[4]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.214      ;
+; 11.735 ; accumulator[4]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.214      ;
+; 11.736 ; accumulator[4]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.213      ;
+; 11.744 ; accumulator[14]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.205      ;
+; 11.745 ; accumulator[14]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.204      ;
+; 11.745 ; accumulator[14]       ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.204      ;
+; 11.746 ; accumulator[14]       ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.203      ;
+; 11.753 ; accumulator[7]        ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.196      ;
+; 11.754 ; accumulator[7]        ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.195      ;
+; 11.754 ; accumulator[7]        ; Y[5]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.195      ;
+; 11.755 ; accumulator[7]        ; Y[6]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.194      ;
+; 11.772 ; accumulator[13]       ; Y[0]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.177      ;
+; 11.773 ; accumulator[13]       ; Y[3]~reg0 ; clk          ; clk         ; 20.000       ; -0.038     ; 8.176      ;
++--------+-----------------------+-----------+--------------+-------------+--------------+------------+------------+
+
+
++-----------------------------------------------------------------------------------------------------------------+
+; Fast 1200mV 0C Model Hold: 'clk'                                                                                ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; Slack ; From Node       ; To Node         ; Launch Clock ; Latch Clock ; Relationship ; Clock Skew ; Data Delay ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+; 0.187 ; accumulator[33] ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[0]  ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[1]  ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[34] ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[2]  ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[3]  ; accumulator[3]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[4]  ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[5]  ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[6]  ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[7]  ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[8]  ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[9]  ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[10] ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[11] ; accumulator[11] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[12] ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[13] ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[14] ; accumulator[14] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[15] ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[16] ; accumulator[16] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[17] ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[18] ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[19] ; accumulator[19] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[20] ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[21] ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[22] ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[23] ; accumulator[23] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[24] ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[25] ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[26] ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[27] ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[28] ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[29] ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[30] ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[31] ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.187 ; accumulator[32] ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.307      ;
+; 0.217 ; valid_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.337      ;
+; 0.217 ; valid_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.337      ;
+; 0.218 ; valid_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.338      ;
+; 0.295 ; valid_stage1    ; valid_stage2    ; clk          ; clk         ; 0.000        ; 0.036      ; 0.415      ;
+; 0.320 ; valid_stage2    ; valid_out~reg0  ; clk          ; clk         ; 0.000        ; 0.036      ; 0.440      ;
+; 0.400 ; valid_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.520      ;
+; 0.401 ; valid_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.521      ;
+; 0.403 ; valid_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.523      ;
+; 0.403 ; valid_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.523      ;
+; 0.403 ; valid_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.036      ; 0.523      ;
+; 0.447 ; clear_stage2    ; accumulator[0]  ; clk          ; clk         ; 0.000        ; 0.035      ; 0.566      ;
+; 0.447 ; clear_stage2    ; accumulator[15] ; clk          ; clk         ; 0.000        ; 0.035      ; 0.566      ;
+; 0.490 ; clear_stage2    ; accumulator[33] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.608      ;
+; 0.490 ; clear_stage2    ; accumulator[30] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.608      ;
+; 0.497 ; clear_stage2    ; accumulator[12] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.615      ;
+; 0.519 ; clear_stage2    ; accumulator[6]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.636      ;
+; 0.520 ; clear_stage2    ; accumulator[5]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.637      ;
+; 0.524 ; clear_stage2    ; accumulator[9]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.641      ;
+; 0.524 ; clear_stage2    ; accumulator[10] ; clk          ; clk         ; 0.000        ; 0.033      ; 0.641      ;
+; 0.525 ; clear_stage2    ; accumulator[8]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.642      ;
+; 0.527 ; clear_stage2    ; accumulator[17] ; clk          ; clk         ; 0.000        ; 0.033      ; 0.644      ;
+; 0.529 ; clear_stage2    ; accumulator[13] ; clk          ; clk         ; 0.000        ; 0.033      ; 0.646      ;
+; 0.585 ; clear_stage2    ; accumulator[29] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.703      ;
+; 0.586 ; clear_stage2    ; accumulator[2]  ; clk          ; clk         ; 0.000        ; 0.034      ; 0.704      ;
+; 0.588 ; clear_stage2    ; accumulator[34] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.706      ;
+; 0.613 ; clear_stage2    ; accumulator[31] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.731      ;
+; 0.614 ; clear_stage2    ; accumulator[32] ; clk          ; clk         ; 0.000        ; 0.034      ; 0.732      ;
+; 0.632 ; clear_stage2    ; accumulator[1]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.749      ;
+; 0.634 ; clear_stage2    ; accumulator[4]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.751      ;
+; 0.634 ; clear_stage2    ; accumulator[18] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.755      ;
+; 0.635 ; clear_stage2    ; accumulator[7]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.752      ;
+; 0.635 ; clear_stage2    ; accumulator[21] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.756      ;
+; 0.638 ; clear_stage2    ; accumulator[11] ; clk          ; clk         ; 0.000        ; 0.033      ; 0.755      ;
+; 0.638 ; clear_stage2    ; accumulator[27] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.759      ;
+; 0.643 ; clear_stage2    ; accumulator[20] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.764      ;
+; 0.644 ; clear_stage2    ; accumulator[22] ; clk          ; clk         ; 0.000        ; 0.032      ; 0.760      ;
+; 0.645 ; clear_stage2    ; accumulator[14] ; clk          ; clk         ; 0.000        ; 0.033      ; 0.762      ;
+; 0.645 ; clear_stage2    ; accumulator[26] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.766      ;
+; 0.646 ; clear_stage2    ; accumulator[3]  ; clk          ; clk         ; 0.000        ; 0.033      ; 0.763      ;
+; 0.646 ; clear_stage2    ; accumulator[24] ; clk          ; clk         ; 0.000        ; 0.032      ; 0.762      ;
+; 0.647 ; rst             ; a_reg[3]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.729      ;
+; 0.647 ; rst             ; a_reg[12]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.729      ;
+; 0.647 ; clear_stage2    ; accumulator[28] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.768      ;
+; 0.648 ; clear_stage2    ; accumulator[19] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.769      ;
+; 0.649 ; clear_stage2    ; accumulator[25] ; clk          ; clk         ; 0.000        ; 0.032      ; 0.765      ;
+; 0.650 ; clear_stage2    ; accumulator[16] ; clk          ; clk         ; 0.000        ; 0.037      ; 0.771      ;
+; 0.654 ; rst             ; b_reg[6]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.736      ;
+; 0.654 ; rst             ; a_reg[5]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.736      ;
+; 0.656 ; rst             ; a_reg[8]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.738      ;
+; 0.656 ; rst             ; b_reg[2]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.738      ;
+; 0.658 ; rst             ; a_reg[4]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.740      ;
+; 0.660 ; rst             ; a_reg[7]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.742      ;
+; 0.663 ; rst             ; a_reg[9]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.745      ;
+; 0.666 ; rst             ; a_reg[13]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.748      ;
+; 0.667 ; rst             ; b_reg[0]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.749      ;
+; 0.667 ; rst             ; b_reg[8]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.749      ;
+; 0.672 ; rst             ; b_reg[1]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.754      ;
+; 0.672 ; rst             ; a_reg[15]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.754      ;
+; 0.673 ; rst             ; a_reg[10]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.755      ;
+; 0.677 ; rst             ; b_reg[13]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.759      ;
+; 0.683 ; rst             ; b_reg[11]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.765      ;
+; 0.683 ; rst             ; a_reg[11]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.765      ;
+; 0.683 ; rst             ; a_reg[14]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.765      ;
+; 0.685 ; rst             ; b_reg[4]        ; clk          ; clk         ; 0.000        ; 1.205      ; 1.767      ;
+; 0.686 ; rst             ; b_reg[15]       ; clk          ; clk         ; 0.000        ; 1.205      ; 1.768      ;
++-------+-----------------+-----------------+--------------+-------------+--------------+------------+------------+
+
+
+----------------------------------------------
+; Fast 1200mV 0C Model Metastability Summary ;
+----------------------------------------------
+No synchronizer chains to report.
+
+
++-----------------------------------------------------------------------------+
+; Multicorner Timing Analysis Summary                                         ;
++------------------+-------+-------+----------+---------+---------------------+
+; Clock            ; Setup ; Hold  ; Recovery ; Removal ; Minimum Pulse Width ;
++------------------+-------+-------+----------+---------+---------------------+
+; Worst-case Slack ; 4.319 ; 0.187 ; N/A      ; N/A     ; 9.418               ;
+;  clk             ; 4.319 ; 0.187 ; N/A      ; N/A     ; 9.418               ;
+; Design-wide TNS  ; 0.0   ; 0.0   ; 0.0      ; 0.0     ; 0.0                 ;
+;  clk             ; 0.000 ; 0.000 ; N/A      ; N/A     ; 0.000               ;
++------------------+-------+-------+----------+---------+---------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Board Trace Model Assignments                                                                                                                                                                                                                                                                                                                                                                                    ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Pin           ; I/O Standard ; Near Tline Length ; Near Tline L per Length ; Near Tline C per Length ; Near Series R ; Near Differential R ; Near Pull-up R ; Near Pull-down R ; Near C ; Far Tline Length ; Far Tline L per Length ; Far Tline C per Length ; Far Series R ; Far Pull-up R ; Far Pull-down R ; Far C ; Termination Voltage ; Far Differential R ; EBD File Name ; EBD Signal Name ; EBD Far-end ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+; Y[0]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[1]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[2]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[3]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[4]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[5]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[6]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; Y[7]          ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; valid_out     ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 in              ; 0 H/in                  ; 0 F/in                  ; short         ; -                   ; open           ; open             ; open   ; 0 in             ; 0 H/in                 ; 0 F/in                 ; short        ; open          ; open            ; open  ; 0 V                 ; -                  ; n/a           ; n/a             ; n/a         ;
++---------------+--------------+-------------------+-------------------------+-------------------------+---------------+---------------------+----------------+------------------+--------+------------------+------------------------+------------------------+--------------+---------------+-----------------+-------+---------------------+--------------------+---------------+-----------------+-------------+
+
+
++----------------------------------------------------------------------------+
+; Input Transition Times                                                     ;
++-------------------------+--------------+-----------------+-----------------+
+; Pin                     ; I/O Standard ; 10-90 Rise Time ; 90-10 Fall Time ;
++-------------------------+--------------+-----------------+-----------------+
+; rst                     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; clk                     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; clear_acc               ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; valid_in                ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[0]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[1]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[2]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[3]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[4]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[5]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[6]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[7]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[8]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[9]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[10]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[11]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[12]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[13]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[14]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; A[15]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[0]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[1]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[2]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[3]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[4]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[5]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[6]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[7]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[8]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[9]                    ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[10]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[11]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[12]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[13]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[14]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; B[15]                   ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_ASDO_DATA1~     ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_FLASH_nCE_nCSO~ ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
+; ~ALTERA_DATA0~          ; 2.5 V        ; 2000 ps         ; 2000 ps         ;
++-------------------------+--------------+-----------------+-----------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Y[0]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[1]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[2]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[3]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[4]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[5]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.33 V              ; -0.00616 V          ; 0.191 V                              ; 0.099 V                              ; 2.83e-09 s                  ; 2.56e-09 s                  ; No                         ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.33 V             ; -0.00616 V         ; 0.191 V                             ; 0.099 V                             ; 2.83e-09 s                 ; 2.56e-09 s                 ; No                        ; Yes                       ;
+; Y[6]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; Y[7]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; valid_out     ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.95e-09 V                   ; 2.38 V              ; -0.016 V            ; 0.22 V                               ; 0.025 V                              ; 3.06e-10 s                  ; 3.3e-10 s                   ; Yes                        ; Yes                        ; 2.32 V                      ; 5.95e-09 V                  ; 2.38 V             ; -0.016 V           ; 0.22 V                              ; 0.025 V                             ; 3.06e-10 s                 ; 3.3e-10 s                  ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 3.45e-09 V                   ; 2.38 V              ; -0.0609 V           ; 0.148 V                              ; 0.095 V                              ; 2.82e-10 s                  ; 2.59e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 3.45e-09 V                  ; 2.38 V             ; -0.0609 V          ; 0.148 V                             ; 0.095 V                             ; 2.82e-10 s                 ; 2.59e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.61e-09 V                   ; 2.38 V              ; -0.00274 V          ; 0.141 V                              ; 0.006 V                              ; 4.7e-10 s                   ; 6.02e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.61e-09 V                  ; 2.38 V             ; -0.00274 V         ; 0.141 V                             ; 0.006 V                             ; 4.7e-10 s                  ; 6.02e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Slow 1200mv 85c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                           ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Y[0]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[1]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[2]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[3]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[4]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[5]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.33 V              ; -0.00344 V          ; 0.134 V                              ; 0.075 V                              ; 3.33e-09 s                  ; 3.16e-09 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.33 V             ; -0.00344 V         ; 0.134 V                             ; 0.075 V                             ; 3.33e-09 s                 ; 3.16e-09 s                 ; Yes                       ; Yes                       ;
+; Y[6]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; Y[7]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; valid_out     ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 1.06e-06 V                   ; 2.36 V              ; -0.00724 V          ; 0.107 V                              ; 0.02 V                               ; 4.5e-10 s                   ; 4.25e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 1.06e-06 V                  ; 2.36 V             ; -0.00724 V         ; 0.107 V                             ; 0.02 V                              ; 4.5e-10 s                  ; 4.25e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 5.74e-07 V                   ; 2.36 V              ; -0.0201 V           ; 0.072 V                              ; 0.033 V                              ; 4.04e-10 s                  ; 3.29e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 5.74e-07 V                  ; 2.36 V             ; -0.0201 V          ; 0.072 V                             ; 0.033 V                             ; 4.04e-10 s                 ; 3.29e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.32 V                       ; 9.45e-07 V                   ; 2.35 V              ; -0.00643 V          ; 0.081 V                              ; 0.031 V                              ; 5.31e-10 s                  ; 7.59e-10 s                  ; Yes                        ; Yes                        ; 2.32 V                      ; 9.45e-07 V                  ; 2.35 V             ; -0.00643 V         ; 0.081 V                             ; 0.031 V                             ; 5.31e-10 s                 ; 7.59e-10 s                 ; Yes                       ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Signal Integrity Metrics (Fast 1200mv 0c Model)                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Pin           ; I/O Standard ; Board Delay on Rise ; Board Delay on Fall ; Steady State Voh at FPGA Pin ; Steady State Vol at FPGA Pin ; Voh Max at FPGA Pin ; Vol Min at FPGA Pin ; Ringback Voltage on Rise at FPGA Pin ; Ringback Voltage on Fall at FPGA Pin ; 10-90 Rise Time at FPGA Pin ; 90-10 Fall Time at FPGA Pin ; Monotonic Rise at FPGA Pin ; Monotonic Fall at FPGA Pin ; Steady State Voh at Far-end ; Steady State Vol at Far-end ; Voh Max at Far-end ; Vol Min at Far-end ; Ringback Voltage on Rise at Far-end ; Ringback Voltage on Fall at Far-end ; 10-90 Rise Time at Far-end ; 90-10 Fall Time at Far-end ; Monotonic Rise at Far-end ; Monotonic Fall at Far-end ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+; Y[0]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[1]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[2]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[3]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[4]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[5]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.64 V              ; -0.0113 V           ; 0.208 V                              ; 0.179 V                              ; 2.38e-09 s                  ; 2.23e-09 s                  ; No                         ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.64 V             ; -0.0113 V          ; 0.208 V                             ; 0.179 V                             ; 2.38e-09 s                 ; 2.23e-09 s                 ; No                        ; Yes                       ;
+; Y[6]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; Y[7]          ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; valid_out     ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 4.05e-08 V                   ; 2.72 V              ; -0.0349 V           ; 0.173 V                              ; 0.1 V                                ; 2.72e-10 s                  ; 2.69e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 4.05e-08 V                  ; 2.72 V             ; -0.0349 V          ; 0.173 V                             ; 0.1 V                               ; 2.72e-10 s                 ; 2.69e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_DCLK~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 2.22e-08 V                   ; 2.74 V              ; -0.06 V             ; 0.158 V                              ; 0.08 V                               ; 2.68e-10 s                  ; 2.19e-10 s                  ; Yes                        ; Yes                        ; 2.62 V                      ; 2.22e-08 V                  ; 2.74 V             ; -0.06 V            ; 0.158 V                             ; 0.08 V                              ; 2.68e-10 s                 ; 2.19e-10 s                 ; Yes                       ; Yes                       ;
+; ~ALTERA_nCEO~ ; 2.5 V        ; 0 s                 ; 0 s                 ; 2.62 V                       ; 3.54e-08 V                   ; 2.7 V               ; -0.00943 V          ; 0.276 V                              ; 0.035 V                              ; 3.19e-10 s                  ; 4.99e-10 s                  ; No                         ; Yes                        ; 2.62 V                      ; 3.54e-08 V                  ; 2.7 V              ; -0.00943 V         ; 0.276 V                             ; 0.035 V                             ; 3.19e-10 s                 ; 4.99e-10 s                 ; No                        ; Yes                       ;
++---------------+--------------+---------------------+---------------------+------------------------------+------------------------------+---------------------+---------------------+--------------------------------------+--------------------------------------+-----------------------------+-----------------------------+----------------------------+----------------------------+-----------------------------+-----------------------------+--------------------+--------------------+-------------------------------------+-------------------------------------+----------------------------+----------------------------+---------------------------+---------------------------+
+
+
++--------------------------------------------------------------------+
+; Setup Transfers                                                    ;
++------------+----------+-----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths  ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+-----------+----------+----------+----------+
+; clk        ; clk      ; 107422006 ; 0        ; 0        ; 0        ;
++------------+----------+-----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
++--------------------------------------------------------------------+
+; Hold Transfers                                                     ;
++------------+----------+-----------+----------+----------+----------+
+; From Clock ; To Clock ; RR Paths  ; FR Paths ; RF Paths ; FF Paths ;
++------------+----------+-----------+----------+----------+----------+
+; clk        ; clk      ; 107422006 ; 0        ; 0        ; 0        ;
++------------+----------+-----------+----------+----------+----------+
+Entries labeled "false path" only account for clock-to-clock false paths and not path-based false paths. As a result, actual path counts may be lower than reported.
+
+
+---------------
+; Report TCCS ;
+---------------
+No dedicated SERDES Transmitter circuitry present in device or used in design
+
+
+---------------
+; Report RSKM ;
+---------------
+No non-DPA dedicated SERDES Receiver circuitry present in device or used in design
+
+
++------------------------------------------------+
+; Unconstrained Paths Summary                    ;
++---------------------------------+-------+------+
+; Property                        ; Setup ; Hold ;
++---------------------------------+-------+------+
+; Illegal Clocks                  ; 0     ; 0    ;
+; Unconstrained Clocks            ; 0     ; 0    ;
+; Unconstrained Input Ports       ; 0     ; 0    ;
+; Unconstrained Input Port Paths  ; 0     ; 0    ;
+; Unconstrained Output Ports      ; 0     ; 0    ;
+; Unconstrained Output Port Paths ; 0     ; 0    ;
++---------------------------------+-------+------+
+
+
++-------------------------------------+
+; Clock Status Summary                ;
++--------+-------+------+-------------+
+; Target ; Clock ; Type ; Status      ;
++--------+-------+------+-------------+
+; clk    ; clk   ; Base ; Constrained ;
++--------+-------+------+-------------+
+
+
++--------------------------+
+; Timing Analyzer Messages ;
++--------------------------+
+Info: *******************************************************************
+Info: Running Quartus Prime Timing Analyzer
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Fri Dec  4 16:04:10 2026
+Info: Command: quartus_sta P2_C5 --rev=P2_C5
+Info: qsta_default_script.tcl version: #1
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (332104): Reading SDC File: 'mac.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info: Found TIMING_ANALYZER_REPORT_SCRIPT_INCLUDE_DEFAULT_ANALYSIS = ON
+Info: Analyzing Slow 1200mV 85C Model
+Info (332146): Worst-case setup slack is 4.319
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     4.319               0.000 clk 
+Info (332146): Worst-case hold slack is 0.359
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.359               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.495
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.495               0.000 clk 
+Info: Analyzing Slow 1200mV 0C Model
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 6.102
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     6.102               0.000 clk 
+Info (332146): Worst-case hold slack is 0.312
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.312               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.539
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.539               0.000 clk 
+Info: Analyzing Fast 1200mV 0C Model
+Info (332123): Deriving Clock Uncertainty. Please refer to report_sdc in the Timing Analyzer to see clock uncertainties.
+Info (332146): Worst-case setup slack is 10.939
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):    10.939               0.000 clk 
+Info (332146): Worst-case hold slack is 0.187
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     0.187               0.000 clk 
+Info (332140): No Recovery paths to report
+Info (332140): No Removal paths to report
+Info (332146): Worst-case minimum pulse width slack is 9.418
+    Info (332119):     Slack       End Point TNS Clock 
+    Info (332119): ========= =================== =====================
+    Info (332119):     9.418               0.000 clk 
+Info (332101): Design is fully constrained for setup requirements
+Info (332101): Design is fully constrained for hold requirements
+Info: Quartus Prime Timing Analyzer was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4835 megabytes
+    Info: Processing ended: Fri Dec  4 16:04:11 2026
+    Info: Elapsed time: 00:00:01
+    Info: Total CPU time (on all processors): 00:00:02
+
+

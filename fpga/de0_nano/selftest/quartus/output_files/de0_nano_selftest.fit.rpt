@@ -1,0 +1,1219 @@
+Fitter report for de0_nano_selftest
+Mon Dec  7 14:28:28 2026
+Quartus Prime Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+
+
+---------------------
+; Table of Contents ;
+---------------------
+  1. Legal Notice
+  2. Fitter Summary
+  3. Fitter Settings
+  4. Parallel Compilation
+  5. Incremental Compilation Preservation Summary
+  6. Incremental Compilation Partition Settings
+  7. Incremental Compilation Placement Preservation
+  8. Pin-Out File
+  9. Fitter Resource Usage Summary
+ 10. Fitter Partition Statistics
+ 11. Input Pins
+ 12. Output Pins
+ 13. Dual Purpose and Dedicated Pins
+ 14. I/O Bank Usage
+ 15. All Package Pins
+ 16. I/O Assignment Warnings
+ 17. Fitter Resource Utilization by Entity
+ 18. Delay Chain Summary
+ 19. Pad To Core Delay Chain Fanout
+ 20. Control Signals
+ 21. Global & Other Fast Signals
+ 22. Fitter RAM Summary
+ 23. |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_vector_rom:u_rom|altsyncram:memory_rtl_0|altsyncram_6bb1:auto_generated|ALTSYNCRAM
+ 24. Fitter DSP Block Usage Summary
+ 25. DSP Block Details
+ 26. Routing Usage Summary
+ 27. LAB Logic Elements
+ 28. LAB-wide Signals
+ 29. LAB Signals Sourced
+ 30. LAB Signals Sourced Out
+ 31. LAB Distinct Inputs
+ 32. I/O Rules Summary
+ 33. I/O Rules Details
+ 34. I/O Rules Matrix
+ 35. Fitter Device Options
+ 36. Operating Settings and Conditions
+ 37. Fitter Messages
+ 38. Fitter Suppressed Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Fitter Summary                                                                       ;
++------------------------------------+-------------------------------------------------+
+; Fitter Status                      ; Successful - Mon Dec  7 14:28:28 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; de0_nano_selftest                               ;
+; Top-level Entity Name              ; de0_nano_selftest_top                           ;
+; Family                             ; Cyclone IV E                                    ;
+; Device                             ; EP4CE22F17C6                                    ;
+; Timing Models                      ; Final                                           ;
+; Total logic elements               ; 296 / 22,320 ( 1 % )                            ;
+;     Total combinational functions  ; 295 / 22,320 ( 1 % )                            ;
+;     Dedicated logic registers      ; 114 / 22,320 ( < 1 % )                          ;
+; Total registers                    ; 114                                             ;
+; Total pins                         ; 11 / 154 ( 7 % )                                ;
+; Total virtual pins                 ; 0                                               ;
+; Total memory bits                  ; 18,995 / 608,256 ( 3 % )                        ;
+; Embedded Multiplier 9-bit elements ; 2 / 132 ( 2 % )                                 ;
+; Total PLLs                         ; 0 / 4 ( 0 % )                                   ;
++------------------------------------+-------------------------------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter Settings                                                                                                                                    ;
++--------------------------------------------------------------------+---------------------------------------+---------------------------------------+
+; Option                                                             ; Setting                               ; Default Value                         ;
++--------------------------------------------------------------------+---------------------------------------+---------------------------------------+
+; Device                                                             ; EP4CE22F17C6                          ;                                       ;
+; Maximum processors allowed for parallel compilation                ; 4                                     ;                                       ;
+; Fit Attempts to Skip                                               ; 0                                     ; 0.0                                   ;
+; Use smart compilation                                              ; Off                                   ; Off                                   ;
+; Enable parallel Assembler and Timing Analyzer during compilation   ; On                                    ; On                                    ;
+; Enable compact report table                                        ; Off                                   ; Off                                   ;
+; Auto Merge PLLs                                                    ; On                                    ; On                                    ;
+; Router Timing Optimization Level                                   ; Normal                                ; Normal                                ;
+; Perform Clocking Topology Analysis During Routing                  ; Off                                   ; Off                                   ;
+; Placement Effort Multiplier                                        ; 1.0                                   ; 1.0                                   ;
+; Router Effort Multiplier                                           ; 1.0                                   ; 1.0                                   ;
+; Optimize Hold Timing                                               ; All Paths                             ; All Paths                             ;
+; Optimize Multi-Corner Timing                                       ; On                                    ; On                                    ;
+; Power Optimization During Fitting                                  ; Normal compilation                    ; Normal compilation                    ;
+; SSN Optimization                                                   ; Off                                   ; Off                                   ;
+; Optimize Timing                                                    ; Normal compilation                    ; Normal compilation                    ;
+; Optimize Timing for ECOs                                           ; Off                                   ; Off                                   ;
+; Regenerate Full Fit Report During ECO Compiles                     ; Off                                   ; Off                                   ;
+; Optimize IOC Register Placement for Timing                         ; Normal                                ; Normal                                ;
+; Limit to One Fitting Attempt                                       ; Off                                   ; Off                                   ;
+; Final Placement Optimizations                                      ; Automatically                         ; Automatically                         ;
+; Fitter Aggressive Routability Optimizations                        ; Automatically                         ; Automatically                         ;
+; Fitter Initial Placement Seed                                      ; 1                                     ; 1                                     ;
+; Periphery to Core Placement and Routing Optimization               ; Off                                   ; Off                                   ;
+; PCI I/O                                                            ; Off                                   ; Off                                   ;
+; Weak Pull-Up Resistor                                              ; Off                                   ; Off                                   ;
+; Enable Bus-Hold Circuitry                                          ; Off                                   ; Off                                   ;
+; Auto Packed Registers                                              ; Auto                                  ; Auto                                  ;
+; Auto Delay Chains                                                  ; On                                    ; On                                    ;
+; Auto Delay Chains for High Fanout Input Pins                       ; Off                                   ; Off                                   ;
+; Allow Single-ended Buffer for Differential-XSTL Input              ; Off                                   ; Off                                   ;
+; Treat Bidirectional Pin as Output Pin                              ; Off                                   ; Off                                   ;
+; Perform Physical Synthesis for Combinational Logic for Fitting     ; Off                                   ; Off                                   ;
+; Perform Physical Synthesis for Combinational Logic for Performance ; Off                                   ; Off                                   ;
+; Perform Register Duplication for Performance                       ; Off                                   ; Off                                   ;
+; Perform Logic to Memory Mapping for Fitting                        ; Off                                   ; Off                                   ;
+; Perform Register Retiming for Performance                          ; Off                                   ; Off                                   ;
+; Perform Asynchronous Signal Pipelining                             ; Off                                   ; Off                                   ;
+; Fitter Effort                                                      ; Auto Fit                              ; Auto Fit                              ;
+; Physical Synthesis Effort Level                                    ; Normal                                ; Normal                                ;
+; Logic Cell Insertion - Logic Duplication                           ; Auto                                  ; Auto                                  ;
+; Auto Register Duplication                                          ; Auto                                  ; Auto                                  ;
+; Auto Global Clock                                                  ; On                                    ; On                                    ;
+; Auto Global Register Control Signals                               ; On                                    ; On                                    ;
+; Reserve all unused pins                                            ; As input tri-stated with weak pull-up ; As input tri-stated with weak pull-up ;
+; Synchronizer Identification                                        ; Auto                                  ; Auto                                  ;
+; Enable Beneficial Skew Optimization                                ; On                                    ; On                                    ;
+; Optimize Design for Metastability                                  ; On                                    ; On                                    ;
+; Force Fitter to Avoid Periphery Placement Warnings                 ; Off                                   ; Off                                   ;
+; Enable input tri-state on active configuration pins in user mode   ; Off                                   ; Off                                   ;
++--------------------------------------------------------------------+---------------------------------------+---------------------------------------+
+
+
++------------------------------------------+
+; Parallel Compilation                     ;
++----------------------------+-------------+
+; Processors                 ; Number      ;
++----------------------------+-------------+
+; Number detected on machine ; 8           ;
+; Maximum allowed            ; 4           ;
+;                            ;             ;
+; Average used               ; 1.02        ;
+; Maximum used               ; 4           ;
+;                            ;             ;
+; Usage by Processor         ; % Time Used ;
+;     Processor 1            ; 100.0%      ;
+;     Processor 2            ;   0.7%      ;
+;     Processor 3            ;   0.7%      ;
+;     Processor 4            ;   0.7%      ;
++----------------------------+-------------+
+
+
++--------------------------------------------------------------------------------------------------+
+; Incremental Compilation Preservation Summary                                                     ;
++---------------------+--------------------+----------------------------+--------------------------+
+; Type                ; Total [A + B]      ; From Design Partitions [A] ; From Rapid Recompile [B] ;
++---------------------+--------------------+----------------------------+--------------------------+
+; Placement (by node) ;                    ;                            ;                          ;
+;     -- Requested    ; 0.00 % ( 0 / 473 ) ; 0.00 % ( 0 / 473 )         ; 0.00 % ( 0 / 473 )       ;
+;     -- Achieved     ; 0.00 % ( 0 / 473 ) ; 0.00 % ( 0 / 473 )         ; 0.00 % ( 0 / 473 )       ;
+;                     ;                    ;                            ;                          ;
+; Routing (by net)    ;                    ;                            ;                          ;
+;     -- Requested    ; 0.00 % ( 0 / 0 )   ; 0.00 % ( 0 / 0 )           ; 0.00 % ( 0 / 0 )         ;
+;     -- Achieved     ; 0.00 % ( 0 / 0 )   ; 0.00 % ( 0 / 0 )           ; 0.00 % ( 0 / 0 )         ;
++---------------------+--------------------+----------------------------+--------------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Incremental Compilation Partition Settings                                                                                                                                             ;
++--------------------------------+----------------+-------------------+-------------------------+------------------------+------------------------------+--------------------------------+
+; Partition Name                 ; Partition Type ; Netlist Type Used ; Preservation Level Used ; Netlist Type Requested ; Preservation Level Requested ; Contents                       ;
++--------------------------------+----------------+-------------------+-------------------------+------------------------+------------------------------+--------------------------------+
+; Top                            ; User-created   ; Source File       ; N/A                     ; Source File            ; N/A                          ;                                ;
+; hard_block:auto_generated_inst ; Auto-generated ; Source File       ; N/A                     ; Source File            ; N/A                          ; hard_block:auto_generated_inst ;
++--------------------------------+----------------+-------------------+-------------------------+------------------------+------------------------------+--------------------------------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------+
+; Incremental Compilation Placement Preservation                                                                                     ;
++--------------------------------+-----------------------+-------------------------+-------------------+---------------------+-------+
+; Partition Name                 ; Preservation Achieved ; Preservation Level Used ; Netlist Type Used ; Preservation Method ; Notes ;
++--------------------------------+-----------------------+-------------------------+-------------------+---------------------+-------+
+; Top                            ; 0.00 % ( 0 / 463 )    ; N/A                     ; Source File       ; N/A                 ;       ;
+; hard_block:auto_generated_inst ; 0.00 % ( 0 / 10 )     ; N/A                     ; Source File       ; N/A                 ;       ;
++--------------------------------+-----------------------+-------------------------+-------------------+---------------------+-------+
+
+
++--------------+
+; Pin-Out File ;
++--------------+
+The pin-out file can be found in C:/A9_Quartus/hardware/de0_nano/selftest/quartus/output_files/de0_nano_selftest.pin.
+
+
++------------------------------------------------------------------------+
+; Fitter Resource Usage Summary                                          ;
++---------------------------------------------+--------------------------+
+; Resource                                    ; Usage                    ;
++---------------------------------------------+--------------------------+
+; Total logic elements                        ; 296 / 22,320 ( 1 % )     ;
+;     -- Combinational with no register       ; 182                      ;
+;     -- Register only                        ; 1                        ;
+;     -- Combinational with a register        ; 113                      ;
+;                                             ;                          ;
+; Logic element usage by number of LUT inputs ;                          ;
+;     -- 4 input functions                    ; 69                       ;
+;     -- 3 input functions                    ; 69                       ;
+;     -- <=2 input functions                  ; 157                      ;
+;     -- Register only                        ; 1                        ;
+;                                             ;                          ;
+; Logic elements by mode                      ;                          ;
+;     -- normal mode                          ; 157                      ;
+;     -- arithmetic mode                      ; 138                      ;
+;                                             ;                          ;
+; Total registers*                            ; 114 / 23,018 ( < 1 % )   ;
+;     -- Dedicated logic registers            ; 114 / 22,320 ( < 1 % )   ;
+;     -- I/O registers                        ; 0 / 698 ( 0 % )          ;
+;                                             ;                          ;
+; Total LABs:  partially or completely used   ; 27 / 1,395 ( 2 % )       ;
+; Virtual pins                                ; 0                        ;
+; I/O pins                                    ; 11 / 154 ( 7 % )         ;
+;     -- Clock pins                           ; 2 / 7 ( 29 % )           ;
+;     -- Dedicated input pins                 ; 0 / 9 ( 0 % )            ;
+;                                             ;                          ;
+; M9Ks                                        ; 4 / 66 ( 6 % )           ;
+; Total block memory bits                     ; 18,995 / 608,256 ( 3 % ) ;
+; Total block memory implementation bits      ; 36,864 / 608,256 ( 6 % ) ;
+; Embedded Multiplier 9-bit elements          ; 2 / 132 ( 2 % )          ;
+; PLLs                                        ; 0 / 4 ( 0 % )            ;
+; Global signals                              ; 1                        ;
+;     -- Global clocks                        ; 1 / 20 ( 5 % )           ;
+; JTAGs                                       ; 0 / 1 ( 0 % )            ;
+; CRC blocks                                  ; 0 / 1 ( 0 % )            ;
+; ASMI blocks                                 ; 0 / 1 ( 0 % )            ;
+; Oscillator blocks                           ; 0 / 1 ( 0 % )            ;
+; Impedance control blocks                    ; 0 / 4 ( 0 % )            ;
+; Average interconnect usage (total/H/V)      ; 0.4% / 0.4% / 0.4%       ;
+; Peak interconnect usage (total/H/V)         ; 3.9% / 3.8% / 4.1%       ;
+; Maximum fan-out                             ; 118                      ;
+; Highest non-global fan-out                  ; 69                       ;
+; Total fan-out                               ; 1222                     ;
+; Average fan-out                             ; 2.72                     ;
++---------------------------------------------+--------------------------+
+*  Register count does not include registers inside RAM blocks or DSP blocks.
+
+
+
++------------------------------------------------------------------------------------------------------+
+; Fitter Partition Statistics                                                                          ;
++---------------------------------------------+-----------------------+--------------------------------+
+; Statistic                                   ; Top                   ; hard_block:auto_generated_inst ;
++---------------------------------------------+-----------------------+--------------------------------+
+; Difficulty Clustering Region                ; Low                   ; Low                            ;
+;                                             ;                       ;                                ;
+; Total logic elements                        ; 296 / 22320 ( 1 % )   ; 0 / 22320 ( 0 % )              ;
+;     -- Combinational with no register       ; 182                   ; 0                              ;
+;     -- Register only                        ; 1                     ; 0                              ;
+;     -- Combinational with a register        ; 113                   ; 0                              ;
+;                                             ;                       ;                                ;
+; Logic element usage by number of LUT inputs ;                       ;                                ;
+;     -- 4 input functions                    ; 69                    ; 0                              ;
+;     -- 3 input functions                    ; 69                    ; 0                              ;
+;     -- <=2 input functions                  ; 157                   ; 0                              ;
+;     -- Register only                        ; 1                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Logic elements by mode                      ;                       ;                                ;
+;     -- normal mode                          ; 157                   ; 0                              ;
+;     -- arithmetic mode                      ; 138                   ; 0                              ;
+;                                             ;                       ;                                ;
+; Total registers                             ; 114                   ; 0                              ;
+;     -- Dedicated logic registers            ; 114 / 22320 ( < 1 % ) ; 0 / 22320 ( 0 % )              ;
+;     -- I/O registers                        ; 0                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Total LABs:  partially or completely used   ; 27 / 1395 ( 2 % )     ; 0 / 1395 ( 0 % )               ;
+;                                             ;                       ;                                ;
+; Virtual pins                                ; 0                     ; 0                              ;
+; I/O pins                                    ; 11                    ; 0                              ;
+; Embedded Multiplier 9-bit elements          ; 2 / 132 ( 2 % )       ; 0 / 132 ( 0 % )                ;
+; Total memory bits                           ; 18995                 ; 0                              ;
+; Total RAM block bits                        ; 36864                 ; 0                              ;
+; M9K                                         ; 4 / 66 ( 6 % )        ; 0 / 66 ( 0 % )                 ;
+; Clock control block                         ; 1 / 24 ( 4 % )        ; 0 / 24 ( 0 % )                 ;
+;                                             ;                       ;                                ;
+; Connections                                 ;                       ;                                ;
+;     -- Input Connections                    ; 0                     ; 0                              ;
+;     -- Registered Input Connections         ; 0                     ; 0                              ;
+;     -- Output Connections                   ; 0                     ; 0                              ;
+;     -- Registered Output Connections        ; 0                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Internal Connections                        ;                       ;                                ;
+;     -- Total Connections                    ; 1273                  ; 5                              ;
+;     -- Registered Connections               ; 401                   ; 0                              ;
+;                                             ;                       ;                                ;
+; External Connections                        ;                       ;                                ;
+;     -- Top                                  ; 0                     ; 0                              ;
+;     -- hard_block:auto_generated_inst       ; 0                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Partition Interface                         ;                       ;                                ;
+;     -- Input Ports                          ; 3                     ; 0                              ;
+;     -- Output Ports                         ; 8                     ; 0                              ;
+;     -- Bidir Ports                          ; 0                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Registered Ports                            ;                       ;                                ;
+;     -- Registered Input Ports               ; 0                     ; 0                              ;
+;     -- Registered Output Ports              ; 0                     ; 0                              ;
+;                                             ;                       ;                                ;
+; Port Connectivity                           ;                       ;                                ;
+;     -- Input Ports driven by GND            ; 0                     ; 0                              ;
+;     -- Output Ports driven by GND           ; 0                     ; 0                              ;
+;     -- Input Ports driven by VCC            ; 0                     ; 0                              ;
+;     -- Output Ports driven by VCC           ; 0                     ; 0                              ;
+;     -- Input Ports with no Source           ; 0                     ; 0                              ;
+;     -- Output Ports with no Source          ; 0                     ; 0                              ;
+;     -- Input Ports with no Fanout           ; 0                     ; 0                              ;
+;     -- Output Ports with no Fanout          ; 0                     ; 0                              ;
++---------------------------------------------+-----------------------+--------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Input Pins                                                                                                                                                                                                                                                                                ;
++----------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+---------------------------+----------------------+-----------+
+; Name     ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Z coordinate ; Combinational Fan-Out ; Registered Fan-Out ; Global ; Input Register ; Power Up High ; PCI I/O Enabled ; Bus Hold ; Weak Pull Up ; I/O Standard ; Termination Control Block ; Location assigned by ; Slew Rate ;
++----------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+---------------------------+----------------------+-----------+
+; CLOCK_50 ; R8    ; 3        ; 27           ; 0            ; 21           ; 118                   ; 0                  ; yes    ; no             ; no            ; yes             ; no       ; Off          ; 3.3-V LVTTL  ; --                        ; User                 ; no        ;
+; KEY[0]   ; J15   ; 5        ; 53           ; 14           ; 0            ; 2                     ; 0                  ; no     ; no             ; no            ; yes             ; no       ; Off          ; 3.3-V LVTTL  ; --                        ; User                 ; no        ;
+; KEY[1]   ; E1    ; 1        ; 0            ; 16           ; 7            ; 1                     ; 0                  ; no     ; no             ; no            ; yes             ; no       ; Off          ; 3.3-V LVTTL  ; --                        ; User                 ; no        ;
++----------+-------+----------+--------------+--------------+--------------+-----------------------+--------------------+--------+----------------+---------------+-----------------+----------+--------------+--------------+---------------------------+----------------------+-----------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Output Pins                                                                                                                                                                                                                                                                                                                                                                                                                       ;
++--------+-------+----------+--------------+--------------+--------------+-----------------+------------------------+---------------+-----------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+---------------------------+----------------------------+-----------------------------+----------------------+----------------------+---------------------+
+; Name   ; Pin # ; I/O Bank ; X coordinate ; Y coordinate ; Z coordinate ; Output Register ; Output Enable Register ; Power Up High ; Slew Rate ; PCI I/O Enabled ; Open Drain ; TRI Primitive ; Bus Hold ; Weak Pull Up ; I/O Standard ; Current Strength ; Termination ; Termination Control Block ; Output Buffer Pre-emphasis ; Voltage Output Differential ; Location assigned by ; Output Enable Source ; Output Enable Group ;
++--------+-------+----------+--------------+--------------+--------------+-----------------+------------------------+---------------+-----------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+---------------------------+----------------------------+-----------------------------+----------------------+----------------------+---------------------+
+; LED[0] ; A15   ; 7        ; 38           ; 34           ; 14           ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[1] ; A13   ; 7        ; 49           ; 34           ; 0            ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[2] ; B13   ; 7        ; 49           ; 34           ; 7            ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[3] ; A11   ; 7        ; 40           ; 34           ; 0            ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[4] ; D1    ; 1        ; 0            ; 25           ; 7            ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[5] ; F3    ; 1        ; 0            ; 26           ; 14           ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[6] ; B1    ; 1        ; 0            ; 28           ; 7            ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
+; LED[7] ; L3    ; 2        ; 0            ; 10           ; 21           ; no              ; no                     ; no            ; 2         ; no              ; no         ; no            ; no       ; Off          ; 3.3-V LVTTL  ; 8mA              ; Off         ; --                        ; no                         ; no                          ; User                 ; -                    ; -                   ;
++--------+-------+----------+--------------+--------------+--------------+-----------------+------------------------+---------------+-----------+-----------------+------------+---------------+----------+--------------+--------------+------------------+-------------+---------------------------+----------------------------+-----------------------------+----------------------+----------------------+---------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------+
+; Dual Purpose and Dedicated Pins                                                                                         ;
++----------+-----------------------------+--------------------------+-------------------------+---------------------------+
+; Location ; Pin Name                    ; Reserved As              ; User Signal Name        ; Pin Type                  ;
++----------+-----------------------------+--------------------------+-------------------------+---------------------------+
+; C1       ; DIFFIO_L3n, DATA1, ASDO     ; As input tri-stated      ; ~ALTERA_ASDO_DATA1~     ; Dual Purpose Pin          ;
+; D2       ; DIFFIO_L4p, FLASH_nCE, nCSO ; As input tri-stated      ; ~ALTERA_FLASH_nCE_nCSO~ ; Dual Purpose Pin          ;
+; F4       ; nSTATUS                     ; -                        ; -                       ; Dedicated Programming Pin ;
+; H1       ; DCLK                        ; As output driving ground ; ~ALTERA_DCLK~           ; Dual Purpose Pin          ;
+; H2       ; DATA0                       ; As input tri-stated      ; ~ALTERA_DATA0~          ; Dual Purpose Pin          ;
+; H5       ; nCONFIG                     ; -                        ; -                       ; Dedicated Programming Pin ;
+; J3       ; nCE                         ; -                        ; -                       ; Dedicated Programming Pin ;
+; J15      ; DIFFIO_R9p, DEV_CLRn        ; Use as regular IO        ; KEY[0]                  ; Dual Purpose Pin          ;
+; H14      ; CONF_DONE                   ; -                        ; -                       ; Dedicated Programming Pin ;
+; H13      ; MSEL0                       ; -                        ; -                       ; Dedicated Programming Pin ;
+; H12      ; MSEL1                       ; -                        ; -                       ; Dedicated Programming Pin ;
+; G12      ; MSEL2                       ; -                        ; -                       ; Dedicated Programming Pin ;
+; G12      ; MSEL3                       ; -                        ; -                       ; Dedicated Programming Pin ;
+; F16      ; DIFFIO_R4n, nCEO            ; Use as programming pin   ; ~ALTERA_nCEO~           ; Dual Purpose Pin          ;
+; A15      ; DIFFIO_T19n, PADD1          ; Use as regular IO        ; LED[0]                  ; Dual Purpose Pin          ;
++----------+-----------------------------+--------------------------+-------------------------+---------------------------+
+
+
++-----------------------------------------------------------+
+; I/O Bank Usage                                            ;
++----------+-----------------+---------------+--------------+
+; I/O Bank ; Usage           ; VCCIO Voltage ; VREF Voltage ;
++----------+-----------------+---------------+--------------+
+; 1        ; 8 / 14 ( 57 % ) ; 3.3V          ; --           ;
+; 2        ; 1 / 16 ( 6 % )  ; 3.3V          ; --           ;
+; 3        ; 1 / 25 ( 4 % )  ; 3.3V          ; --           ;
+; 4        ; 0 / 20 ( 0 % )  ; 2.5V          ; --           ;
+; 5        ; 1 / 18 ( 6 % )  ; 3.3V          ; --           ;
+; 6        ; 1 / 13 ( 8 % )  ; 2.5V          ; --           ;
+; 7        ; 4 / 24 ( 17 % ) ; 3.3V          ; --           ;
+; 8        ; 0 / 24 ( 0 % )  ; 2.5V          ; --           ;
++----------+-----------------+---------------+--------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; All Package Pins                                                                                                                                                                        ;
++----------+------------+----------+-----------------------------------------------------------+--------+--------------+---------+------------+-----------------+----------+--------------+
+; Location ; Pad Number ; I/O Bank ; Pin Name/Usage                                            ; Dir.   ; I/O Standard ; Voltage ; I/O Type   ; User Assignment ; Bus Hold ; Weak Pull Up ;
++----------+------------+----------+-----------------------------------------------------------+--------+--------------+---------+------------+-----------------+----------+--------------+
+; A1       ;            ; 8        ; VCCIO8                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; A2       ; 238        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A3       ; 239        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A4       ; 236        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A5       ; 232        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A6       ; 225        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A7       ; 220        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A8       ; 211        ; 8        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; A9       ; 209        ; 7        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; A10      ; 198        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A11      ; 188        ; 7        ; LED[3]                                                    ; output ; 3.3-V LVTTL  ;         ; Column I/O ; Y               ; no       ; Off          ;
+; A12      ; 186        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A13      ; 179        ; 7        ; LED[1]                                                    ; output ; 3.3-V LVTTL  ;         ; Column I/O ; Y               ; no       ; Off          ;
+; A14      ; 181        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; A15      ; 191        ; 7        ; LED[0]                                                    ; output ; 3.3-V LVTTL  ;         ; Column I/O ; Y               ; no       ; Off          ;
+; A16      ;            ; 7        ; VCCIO7                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; B1       ; 5          ; 1        ; LED[6]                                                    ; output ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; B2       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; B3       ; 242        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B4       ; 237        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B5       ; 233        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B6       ; 226        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B7       ; 221        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B8       ; 212        ; 8        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; B9       ; 210        ; 7        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; B10      ; 199        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B11      ; 189        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B12      ; 187        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B13      ; 180        ; 7        ; LED[2]                                                    ; output ; 3.3-V LVTTL  ;         ; Column I/O ; Y               ; no       ; Off          ;
+; B14      ; 182        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; B15      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; B16      ; 164        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; C1       ; 7          ; 1        ; ~ALTERA_ASDO_DATA1~ / RESERVED_INPUT_WITH_WEAK_PULLUP     ; input  ; 3.3-V LVTTL  ;         ; Row I/O    ; N               ; no       ; On           ;
+; C2       ; 6          ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; C3       ; 245        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; C4       ;            ; 8        ; VCCIO8                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; C5       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; C6       ; 224        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; C7       ;            ; 8        ; VCCIO8                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; C8       ; 215        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; C9       ; 200        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; C10      ;            ; 7        ; VCCIO7                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; C11      ; 190        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; C12      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; C13      ;            ; 7        ; VCCIO7                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; C14      ; 175        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; C15      ; 174        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; C16      ; 173        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; D1       ; 10         ; 1        ; LED[4]                                                    ; output ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; D2       ; 9          ; 1        ; ~ALTERA_FLASH_nCE_nCSO~ / RESERVED_INPUT_WITH_WEAK_PULLUP ; input  ; 3.3-V LVTTL  ;         ; Row I/O    ; N               ; no       ; On           ;
+; D3       ; 246        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D4       ;            ;          ; VCCD_PLL3                                                 ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; D5       ; 241        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D6       ; 234        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D7       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; D8       ; 216        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D9       ; 201        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; D11      ; 177        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D12      ; 178        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D13      ;            ;          ; VCCD_PLL2                                                 ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; D14      ; 176        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; D15      ; 170        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; D16      ; 169        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; E1       ; 26         ; 1        ; KEY[1]                                                    ; input  ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; E2       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; E3       ;            ; 1        ; VCCIO1                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; E4       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; E5       ;            ;          ; GNDA3                                                     ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; E6       ; 231        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E7       ; 227        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E8       ; 218        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E9       ; 205        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E10      ; 184        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E11      ; 183        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; E12      ;            ;          ; GNDA2                                                     ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; E13      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; E14      ;            ; 6        ; VCCIO6                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; E15      ; 151        ; 6        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; E16      ; 150        ; 6        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; F1       ; 14         ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; F2       ; 13         ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; F3       ; 8          ; 1        ; LED[5]                                                    ; output ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; F4       ; 11         ; 1        ; ^nSTATUS                                                  ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; F5       ;            ; --       ; VCCA3                                                     ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; F6       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; F7       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; F8       ; 219        ; 8        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; F9       ; 197        ; 7        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; F10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; F11      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; F12      ;            ; --       ; VCCA2                                                     ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; F13      ; 161        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; F14      ; 167        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; F15      ; 163        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; F16      ; 162        ; 6        ; ~ALTERA_nCEO~ / RESERVED_OUTPUT_OPEN_DRAIN                ; output ; 2.5 V        ;         ; Row I/O    ; N               ; no       ; Off          ;
+; G1       ; 16         ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; G2       ; 15         ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; G3       ;            ; 1        ; VCCIO1                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; G4       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; G5       ; 12         ; 1        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; G6       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; G7       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; G8       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; G9       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; G10      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; G11      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; G12      ; 155        ; 6        ; ^MSEL2                                                    ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; G12      ; 156        ; 6        ; ^MSEL3                                                    ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; G13      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; G14      ;            ; 6        ; VCCIO6                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; G15      ; 160        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; G16      ; 159        ; 6        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; H1       ; 17         ; 1        ; ~ALTERA_DCLK~                                             ; output ; 3.3-V LVTTL  ;         ; Row I/O    ; N               ; no       ; On           ;
+; H2       ; 18         ; 1        ; ~ALTERA_DATA0~ / RESERVED_INPUT_WITH_WEAK_PULLUP          ; input  ; 3.3-V LVTTL  ;         ; Row I/O    ; N               ; no       ; On           ;
+; H3       ; 21         ; 1        ; #TCK                                                      ; input  ;              ;         ; --         ;                 ; --       ; --           ;
+; H4       ; 20         ; 1        ; #TDI                                                      ; input  ;              ;         ; --         ;                 ; --       ; --           ;
+; H5       ; 19         ; 1        ; ^nCONFIG                                                  ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; H6       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; H7       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; H8       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; H9       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; H10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; H11      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; H12      ; 154        ; 6        ; ^MSEL1                                                    ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; H13      ; 153        ; 6        ; ^MSEL0                                                    ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; H14      ; 152        ; 6        ; ^CONF_DONE                                                ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; H15      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; H16      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J1       ; 30         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; J2       ; 29         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; J3       ; 24         ; 1        ; ^nCE                                                      ;        ;              ;         ; --         ;                 ; --       ; --           ;
+; J4       ; 23         ; 1        ; #TDO                                                      ; output ;              ;         ; --         ;                 ; --       ; --           ;
+; J5       ; 22         ; 1        ; #TMS                                                      ; input  ;              ;         ; --         ;                 ; --       ; --           ;
+; J6       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; J7       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J8       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J9       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J11      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; J12      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; J13      ; 146        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; J14      ; 144        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; J15      ; 143        ; 5        ; KEY[0]                                                    ; input  ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; J16      ; 142        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; K1       ; 37         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; K2       ; 36         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; K3       ;            ; 2        ; VCCIO2                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; K4       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; K5       ; 45         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; K6       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; K7       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; K8       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; K9       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; K10      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; K11      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; K12      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; K13      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; K14      ;            ; 5        ; VCCIO5                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; K15      ; 141        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; K16      ; 140        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L1       ; 39         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L2       ; 38         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L3       ; 40         ; 2        ; LED[7]                                                    ; output ; 3.3-V LVTTL  ;         ; Row I/O    ; Y               ; no       ; Off          ;
+; L4       ; 46         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L5       ;            ; --       ; VCCA1                                                     ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; L6       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; L7       ; 75         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; L8       ; 79         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; L9       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; L10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; L11      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; L12      ;            ; --       ; VCCA4                                                     ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; L13      ; 136        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L14      ; 134        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; L15      ; 138        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; L16      ; 137        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; M1       ; 28         ; 2        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; M2       ; 27         ; 2        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; M3       ;            ; 2        ; VCCIO2                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; M4       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; M5       ;            ;          ; GNDA1                                                     ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; M6       ; 64         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; M7       ; 68         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; M8       ; 81         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; M9       ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; M10      ; 111        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; M11      ;            ;          ; VCCINT                                                    ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; M12      ;            ;          ; GNDA4                                                     ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; M13      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; M14      ;            ; 5        ; VCCIO5                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; M15      ; 149        ; 5        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; M16      ; 148        ; 5        ; GND+                                                      ;        ;              ;         ; Row I/O    ;                 ; --       ; --           ;
+; N1       ; 44         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; N2       ; 43         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; N3       ; 52         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N4       ;            ;          ; VCCD_PLL1                                                 ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; N5       ; 62         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N6       ; 63         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N7       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; N8       ; 82         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N9       ; 93         ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N10      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; N11      ; 112        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N12      ; 117        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; N13      ;            ;          ; VCCD_PLL4                                                 ; power  ;              ; 1.2V    ; --         ;                 ; --       ; --           ;
+; N14      ; 126        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; N15      ; 133        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; N16      ; 132        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; P1       ; 51         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; P2       ; 50         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; P3       ; 53         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; P4       ;            ; 3        ; VCCIO3                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; P5       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; P6       ; 67         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; P7       ;            ; 3        ; VCCIO3                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; P8       ; 85         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; P9       ; 105        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; P10      ;            ; 4        ; VCCIO4                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; P11      ; 106        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; P12      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; P13      ;            ; 4        ; VCCIO4                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
+; P14      ; 119        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; P15      ; 127        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; P16      ; 128        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; R1       ; 49         ; 2        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; R2       ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; R3       ; 54         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R4       ; 60         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R5       ; 71         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R6       ; 73         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R7       ; 76         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R8       ; 86         ; 3        ; CLOCK_50                                                  ; input  ; 3.3-V LVTTL  ;         ; Column I/O ; Y               ; no       ; Off          ;
+; R9       ; 88         ; 4        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; R10      ; 96         ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R11      ; 98         ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R12      ; 100        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R13      ; 107        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R14      ; 120        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; R15      ;            ;          ; GND                                                       ; gnd    ;              ;         ; --         ;                 ; --       ; --           ;
+; R16      ; 129        ; 5        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Row I/O    ;                 ; no       ; On           ;
+; T1       ;            ; 3        ; VCCIO3                                                    ; power  ;              ; 3.3V    ; --         ;                 ; --       ; --           ;
+; T2       ; 59         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T3       ; 55         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T4       ; 61         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T5       ; 72         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T6       ; 74         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T7       ; 77         ; 3        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T8       ; 87         ; 3        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; T9       ; 89         ; 4        ; GND+                                                      ;        ;              ;         ; Column I/O ;                 ; --       ; --           ;
+; T10      ; 97         ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T11      ; 99         ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T12      ; 101        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T13      ; 108        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T14      ; 115        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T15      ; 116        ; 4        ; RESERVED_INPUT_WITH_WEAK_PULLUP                           ;        ;              ;         ; Column I/O ;                 ; no       ; On           ;
+; T16      ;            ; 4        ; VCCIO4                                                    ; power  ;              ; 2.5V    ; --         ;                 ; --       ; --           ;
++----------+------------+----------+-----------------------------------------------------------+--------+--------------+---------+------------+-----------------+----------+--------------+
+Note: Pin directions (input, output or bidir) are based on device operating in user mode.
+
+
++-----------------------------------+
+; I/O Assignment Warnings           ;
++----------+------------------------+
+; Pin Name ; Reason                 ;
++----------+------------------------+
+; LED[0]   ; Missing drive strength ;
+; LED[1]   ; Missing drive strength ;
+; LED[2]   ; Missing drive strength ;
+; LED[3]   ; Missing drive strength ;
+; LED[4]   ; Missing drive strength ;
+; LED[5]   ; Missing drive strength ;
+; LED[6]   ; Missing drive strength ;
+; LED[7]   ; Missing drive strength ;
++----------+------------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter Resource Utilization by Entity                                                                                                                                                                                                                                                                                                                                                                                 ;
++----------------------------------------------+-------------+---------------------------+---------------+-------------+------+--------------+---------+-----------+------+--------------+--------------+-------------------+------------------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------+--------------+
+; Compilation Hierarchy Node                   ; Logic Cells ; Dedicated Logic Registers ; I/O Registers ; Memory Bits ; M9Ks ; DSP Elements ; DSP 9x9 ; DSP 18x18 ; Pins ; Virtual Pins ; LUT-Only LCs ; Register-Only LCs ; LUT/Register LCs ; Full Hierarchy Name                                                                                                             ; Entity Name           ; Library Name ;
++----------------------------------------------+-------------+---------------------------+---------------+-------------+------+--------------+---------+-----------+------+--------------+--------------+-------------------+------------------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------+--------------+
+; |de0_nano_selftest_top                       ; 296 (32)    ; 114 (25)                  ; 0 (0)         ; 18995       ; 4    ; 2            ; 0       ; 1         ; 11   ; 0            ; 182 (7)      ; 1 (1)             ; 113 (24)         ; |de0_nano_selftest_top                                                                                                          ; de0_nano_selftest_top ; work         ;
+;    |mac_selftest_core:u_selftest|            ; 264 (63)    ; 89 (35)                   ; 0 (0)         ; 18995       ; 4    ; 2            ; 0       ; 1         ; 0    ; 0            ; 175 (27)     ; 0 (0)             ; 89 (37)          ; |de0_nano_selftest_top|mac_selftest_core:u_selftest                                                                             ; mac_selftest_core     ; work         ;
+;       |mac_pipeline:u_mac|                   ; 202 (202)   ; 54 (54)                   ; 0 (0)         ; 0           ; 0    ; 2            ; 0       ; 1         ; 0    ; 0            ; 148 (148)    ; 0 (0)             ; 54 (54)          ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_pipeline:u_mac                                                          ; mac_pipeline          ; work         ;
+;          |lpm_mult:Mult0|                    ; 0 (0)       ; 0 (0)                     ; 0 (0)         ; 0           ; 0    ; 2            ; 0       ; 1         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_pipeline:u_mac|lpm_mult:Mult0                                           ; lpm_mult              ; work         ;
+;             |mult_l5t:auto_generated|        ; 0 (0)       ; 0 (0)                     ; 0 (0)         ; 0           ; 0    ; 2            ; 0       ; 1         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_pipeline:u_mac|lpm_mult:Mult0|mult_l5t:auto_generated                   ; mult_l5t              ; work         ;
+;       |mac_vector_rom:u_rom|                 ; 0 (0)       ; 0 (0)                     ; 0 (0)         ; 18995       ; 4    ; 0            ; 0       ; 0         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_vector_rom:u_rom                                                        ; mac_vector_rom        ; work         ;
+;          |altsyncram:memory_rtl_0|           ; 0 (0)       ; 0 (0)                     ; 0 (0)         ; 18995       ; 4    ; 0            ; 0       ; 0         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_vector_rom:u_rom|altsyncram:memory_rtl_0                                ; altsyncram            ; work         ;
+;             |altsyncram_6bb1:auto_generated| ; 0 (0)       ; 0 (0)                     ; 0 (0)         ; 18995       ; 4    ; 0            ; 0       ; 0         ; 0    ; 0            ; 0 (0)        ; 0 (0)             ; 0 (0)            ; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_vector_rom:u_rom|altsyncram:memory_rtl_0|altsyncram_6bb1:auto_generated ; altsyncram_6bb1       ; work         ;
++----------------------------------------------+-------------+---------------------------+---------------+-------------+------+--------------+---------+-----------+------+--------------+--------------+-------------------+------------------+---------------------------------------------------------------------------------------------------------------------------------+-----------------------+--------------+
+Note: For table entries with two numbers listed, the numbers in parentheses indicate the number of resources of the given type used by the specific entity alone. The numbers listed outside of parentheses indicate the total resources of the given type used by the specific entity and all of its sub-entities in the hierarchy.
+
+
++------------------------------------------------------------------------------------------+
+; Delay Chain Summary                                                                      ;
++----------+----------+---------------+---------------+-----------------------+-----+------+
+; Name     ; Pin Type ; Pad to Core 0 ; Pad to Core 1 ; Pad to Input Register ; TCO ; TCOE ;
++----------+----------+---------------+---------------+-----------------------+-----+------+
+; LED[0]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[1]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[2]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[3]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[4]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[5]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[6]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; LED[7]   ; Output   ; --            ; --            ; --                    ; --  ; --   ;
+; CLOCK_50 ; Input    ; (0) 0 ps      ; --            ; --                    ; --  ; --   ;
+; KEY[0]   ; Input    ; (6) 1314 ps   ; --            ; --                    ; --  ; --   ;
+; KEY[1]   ; Input    ; (0) 0 ps      ; --            ; --                    ; --  ; --   ;
++----------+----------+---------------+---------------+-----------------------+-----+------+
+
+
++----------------------------------------------------+
+; Pad To Core Delay Chain Fanout                     ;
++----------------------+-------------------+---------+
+; Source Pin / Fanout  ; Pad To Core Index ; Setting ;
++----------------------+-------------------+---------+
+; CLOCK_50             ;                   ;         ;
+; KEY[0]               ;                   ;         ;
+;      - reset_sync[1] ; 0                 ; 6       ;
+;      - reset_sync[0] ; 0                 ; 6       ;
+; KEY[1]               ;                   ;         ;
++----------------------+-------------------+---------+
+
+
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Control Signals                                                                                                                                                                                ;
++--------------------------------------------------------+--------------------+---------+-------------------------+--------+----------------------+------------------+---------------------------+
+; Name                                                   ; Location           ; Fan-Out ; Usage                   ; Global ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++--------------------------------------------------------+--------------------+---------+-------------------------+--------+----------------------+------------------+---------------------------+
+; CLOCK_50                                               ; PIN_R8             ; 118     ; Clock                   ; yes    ; Global Clock         ; GCLK18           ; --                        ;
+; KEY[0]                                                 ; PIN_J15            ; 2       ; Async. clear            ; no     ; --                   ; --               ; --                        ;
+; debounce_count[13]~21                                  ; LCCOMB_X20_Y23_N4  ; 19      ; Sync. clear             ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|address[7]~34             ; LCCOMB_X21_Y29_N12 ; 10      ; Clock enable            ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|checks[0]~33              ; LCCOMB_X21_Y29_N24 ; 10      ; Clock enable            ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|errors[8]~14              ; LCCOMB_X20_Y27_N4  ; 31      ; Sync. clear             ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|errors[8]~41              ; LCCOMB_X21_Y29_N10 ; 10      ; Clock enable            ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|mac_pipeline:u_mac|Y[7]~4 ; LCCOMB_X19_Y28_N20 ; 8       ; Clock enable            ; no     ; --                   ; --               ; --                        ;
+; mac_selftest_core:u_selftest|state.READ_ROM            ; FF_X21_Y29_N9      ; 8       ; Clock enable            ; no     ; --                   ; --               ; --                        ;
+; reset_sync[1]                                          ; FF_X20_Y27_N3      ; 69      ; Sync. clear, Sync. load ; no     ; --                   ; --               ; --                        ;
++--------------------------------------------------------+--------------------+---------+-------------------------+--------+----------------------+------------------+---------------------------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------+
+; Global & Other Fast Signals                                                                                                                ;
++----------+----------+---------+--------------------------------------+----------------------+------------------+---------------------------+
+; Name     ; Location ; Fan-Out ; Fan-Out Using Intentional Clock Skew ; Global Resource Used ; Global Line Name ; Enable Signal Source Name ;
++----------+----------+---------+--------------------------------------+----------------------+------------------+---------------------------+
+; CLOCK_50 ; PIN_R8   ; 118     ; 0                                    ; Global Clock         ; GCLK18           ; --                        ;
++----------+----------+---------+--------------------------------------+----------------------+------------------+---------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; Fitter RAM Summary                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                        ;
++---------------------------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+-------+-----------------------------+-----------------------------+-----------------------------+-----------------------------+---------------------+------+-----------------------------------------------------------+----------------------------------------------------------------+----------------------+------------------------+------------------------+----------+------------------------+---------------+
+; Name                                                                                                                ; Type ; Mode ; Clock Mode   ; Port A Depth ; Port A Width ; Port B Depth ; Port B Width ; Port A Input Registers ; Port A Output Registers ; Port B Input Registers ; Port B Output Registers ; Size  ; Implementation Port A Depth ; Implementation Port A Width ; Implementation Port B Depth ; Implementation Port B Width ; Implementation Bits ; M9Ks ; MIF                                                       ; Location                                                       ; Mixed Width RDW Mode ; Port A RDW Mode        ; Port B RDW Mode        ; ECC Mode ; ECC Pipeline Registers ; Fits in MLABs ;
++---------------------------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+-------+-----------------------------+-----------------------------+-----------------------------+-----------------------------+---------------------+------+-----------------------------------------------------------+----------------------------------------------------------------+----------------------+------------------------+------------------------+----------+------------------------+---------------+
+; mac_selftest_core:u_selftest|mac_vector_rom:u_rom|altsyncram:memory_rtl_0|altsyncram_6bb1:auto_generated|ALTSYNCRAM ; M9K  ; ROM  ; Single Clock ; 655          ; 29           ; --           ; --           ; yes                    ; no                      ; --                     ; --                      ; 18995 ; 655                         ; 29                          ; --                          ; --                          ; 18995               ; 4    ; db/de0_nano_selftest.ram0_mac_vector_rom_30623bd4.hdl.mif ; M9K_X22_Y28_N0, M9K_X22_Y24_N0, M9K_X22_Y25_N0, M9K_X22_Y27_N0 ; Don't care           ; New data with NBE Read ; New data with NBE Read ; Off      ; No                     ; No - Unknown  ;
++---------------------------------------------------------------------------------------------------------------------+------+------+--------------+--------------+--------------+--------------+--------------+------------------------+-------------------------+------------------------+-------------------------+-------+-----------------------------+-----------------------------+-----------------------------+-----------------------------+---------------------+------+-----------------------------------------------------------+----------------------------------------------------------------+----------------------+------------------------+------------------------+----------+------------------------+---------------+
+Note: Fitter may spread logical memories into multiple blocks to improve timing. The actual required RAM blocks can be found in the Fitter Resource Usage section.
+
+
+RAM content values are presented in the following format: (Binary) (Octal) (Decimal) (Hexadecimal) 
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; |de0_nano_selftest_top|mac_selftest_core:u_selftest|mac_vector_rom:u_rom|altsyncram:memory_rtl_0|altsyncram_6bb1:auto_generated|ALTSYNCRAM                                                                                                                       ;
++------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+;   Addr   ;              +0              ;              +1              ;              +2              ;              +3              ;              +4              ;              +5              ;              +6              ;              +7              ;
++----------+------------------------------+------------------------------+------------------------------+------------------------------+------------------------------+------------------------------+------------------------------+------------------------------+
+;0;(11011100100100011001101111111) (-950535719) (462566271) (1B92337F)    ;(00000110011111111010101111111) (63772577) (13628799) (CFF57F)   ;(01111001001110001110101111111) (1711616577) (254221695) (F271D7F)   ;(01011010001101011001001111111) (1321531177) (189182591) (B46B27F)   ;(00101100000100100000101111111) (540440577) (92422527) (582417F)   ;(01000111101101011111101111111) (1075537577) (150388607) (8F6BF7F)   ;(01110111111111101110001111111) (1677756177) (251649151) (EFFDC7F)   ;(01000110110111001011101111111) (1066713577) (148608895) (8DB977F)   ;
+;8;(00101011011111100001101111111) (533741577) (91210623) (56FC37F)    ;(00110010111000011100101111111) (627034577) (106707327) (65C397F)   ;(01000001101110100011001111111) (1015643177) (137840255) (837467F)   ;(10101100001001011100001111111) (-1753833119) (361019519) (1584B87F)   ;(00000111001110011111001111111) (71637177) (15154815) (E73E7F)   ;(01110111000001011000101111111) (1670130577) (249606527) (EE0B17F)   ;(01011010001101011110101111111) (1321536577) (189185407) (B46BD7F)   ;(00100001010101100011001111111) (412543177) (69912191) (42AC67F)   ;
+;16;(00011011111001100000001111111) (337140177) (58507391) (37CC07F)    ;(00000011101100101100001111111) (35454177) (7755903) (76587F)   ;(00110101100101111111110100010) (654577642) (112394146) (6B2FFA2)   ;(00100000111101010000110000000) (407520600) (69116288) (41EA180)   ;(00001011000001110010010000000) (130162200) (23127168) (160E480)   ;(01110001001101000111010000000) (1611507200) (237407872) (E268E80)   ;(01001011101111101001010000000) (1135751200) (158847616) (977D280)   ;(11010100011111101110000110001) (-1051211235) (445635633) (1A8FDC31)   ;
+;24;(01011001110010000101010000000) (1316205200) (188287616) (B390A80)    ;(00000111001011010000010000000) (71320200) (15048832) (E5A080)   ;(00011101011110100110110000000) (353646600) (61820288) (3AF4D80)   ;(00011110110001101011110000000) (366153600) (64542592) (3D8D780)   ;(10000100010101001001011001111) (2042511317) (277517007) (108A92CF)   ;(01101011110111111010111010110) (1536772726) (226227670) (D7BF5D6)   ;(01101001110011011001010000000) (1516331200) (221885056) (D39B280)   ;(00100001001000010100010000000) (411024200) (69478528) (4242880)   ;
+;32;(11111000001001001100011011011) (-593852963) (520394971) (1F0498DB)    ;(01001110010111101010100011101) (1162752435) (164353309) (9CBD51D)   ;(01001000001001000011010000000) (1101103200) (151291520) (9048680)   ;(00100110101000010010010000000) (465022200) (81011840) (4D42480)   ;(01010000111111011000011010101) (1207730325) (169849045) (A1FB0D5)   ;(00010000100111011001110101101) (204731655) (34845613) (213B3AD)   ;(00111111110010010101001111111) (776225177) (133769855) (7F92A7F)   ;(00110101011110010010001111111) (653622177) (112141439) (6AF247F)   ;
+;40;(00000011110110001110101110101) (36616565) (8068469) (7B1D75)    ;(01111111001000001101001110100) (1771015164) (266607220) (FE41A74)   ;(00101101101010011000101111111) (555230577) (95760767) (5B5317F)   ;(11111000001110001101100111000) (-593351826) (520559416) (1F071B38)   ;(00111110010101011101010000000) (762535200) (130726528) (7CABA80)   ;(01001100000101110000010010010) (1140560222) (159572114) (982E092)   ;(01100111001110100011100100010) (1471643442) (216483618) (CE74722)   ;(00101100000101000001010000000) (540501200) (92439168) (5828280)   ;
+;48;(00100010100010000110110000000) (424206600) (72420736) (4510D80)    ;(10110111110000000001000000011) (-1618966293) (385352195) (16F80203)   ;(01000010111101110101001111111) (1027565177) (140438143) (85EEA7F)   ;(00000100010001011100001111111) (42134177) (8960127) (88B87F)   ;(01011100100000101100101111111) (1344054577) (194009471) (B90597F)   ;(00101111010110100001101111111) (572641577) (99304319) (5EB437F)   ;(00110100001100000011010000000) (641403200) (109446784) (6860680)   ;(00000011011110110110110000000) (33666600) (7302528) (6F6D80)   ;
+;56;(01011011001000110001110000000) (1331061600) (191128448) (B646380)    ;(01110010111110011100110000000) (1627634600) (241121664) (E5F3980)   ;(00011111101110100101010000000) (375645200) (66538112) (3F74A80)   ;(11000000001001001011110000000) (-1293853696) (402954112) (18049780)   ;(00111101000100010011110000000) (750423600) (128067456) (7A22780)   ;(01011100101001110011110000000) (1345163600) (194307968) (B94E780)   ;(00001110101111110101010000000) (165765200) (30927488) (1D7EA80)   ;(01001110110111110110110000000) (1166766600) (165408128) (9DBED80)   ;
+;64;(01010100001101010111110000000) (1241527600) (176598912) (A86AF80)    ;(00111100011101000110110000000) (743506600) (126782848) (78E8D80)   ;(01100000001110000011010000000) (1401603200) (201787008) (C070680)   ;(00111001101110101001010000000) (715651200) (121066112) (7375280)   ;(10101100010111011000110010011) (-1752236673) (361476499) (158BB193)   ;(01110011011000111111010000000) (1633077200) (241991296) (E6C7E80)   ;(00100110001001111110001111111) (461176177) (80018559) (4C4FC7F)   ;(00110000001011001110001111111) (601316177) (101031039) (6059C7F)   ;
+;72;(01011110111111111101101111111) (1367775577) (199228287) (BDFFB7F)    ;(11010000011001011010010000000) (-1091835096) (437040256) (1A0CB480)   ;(01000101011111101011110000000) (1053753600) (145741696) (8AFD780)   ;(01111000011100000111010110110) (1703407266) (252579510) (F0E0EB6)   ;(01010010001100111100001111111) (1221474177) (172390527) (A46787F)   ;(11010001010100100000001111111) (-1082527119) (438976639) (1A2A407F)   ;(00010100100101001000101111111) (244510577) (43159935) (292917F)   ;(01111100111000011101001111111) (1747035177) (261896831) (F9C3A7F)   ;
+;80;(00111100010111011011001111111) (742733177) (126596735) (78BB67F)    ;(11100001110011100100010000000) (-878623096) (473548928) (1C39C880)   ;(01111110001011100100010000000) (1761344200) (264620160) (FC5C880)   ;(00101000001111000010110000000) (501702600) (84379008) (5078580)   ;(01011000001101100011010000000) (1301543200) (184993408) (B06C680)   ;(00101110010001101010101010111) (562152527) (97047895) (5C8D557)   ;(00101100011010100100101111111) (543244577) (93145471) (58D497F)   ;(00110111100100110111010000000) (674467200) (116551296) (6F26E80)   ;
+;88;(01011001001100111110001111111) (1311476177) (187071615) (B267C7F)    ;(00100111000001011011001111111) (470133177) (81835647) (4E0B67F)   ;(11111111101111000100000000001) (-519263295) (536315905) (1FF78801)   ;(01110000101011001011010000000) (1605313200) (236295808) (E159680)   ;(10101100000110111011110000000) (-1754293696) (360937344) (15837780)   ;(00000111010011011001110100110) (72331646) (15315878) (E9B3A6)   ;(01111111111101001101010101000) (1777515250) (268343976) (FFE9AA8)   ;(11011001000100110011101111111) (-984503719) (455239551) (1B22677F)   ;
+;96;(01000011110101011111101111111) (1036537577) (142262143) (87ABF7F)    ;(01111100100110101010001111111) (1744652177) (261313663) (F93547F)   ;(00101000000011110001001111111) (500361177) (84009599) (501E27F)   ;(00111011001111011010101111111) (731732577) (124237183) (767B57F)   ;(00100110101100111100001111111) (465474177) (81164415) (4D6787F)   ;(01101010001010000100001111111) (1521204177) (222627967) (D45087F)   ;(01000000100010001111101111111) (1004217577) (135339903) (8111F7F)   ;(10110100011000100100001110110) (-1651923130) (378292342) (168C4876)   ;
+;104;(00101100010011110010001111111) (542362177) (92923007) (589E47F)    ;(01100111101111000010001111111) (1475702177) (217547903) (CF7847F)   ;(00001011111111011110101111111) (137736577) (25148799) (17FBD7F)   ;(01001110111100111110001111111) (1167476177) (165575807) (9DE7C7F)   ;(10010000010100111010110000000) (-2092494696) (302675328) (120A7580)   ;(01001100110011101000010000000) (1146350200) (161075328) (999D080)   ;(01101000010100111010010000000) (1502472200) (218788992) (D0A7480)   ;(01010100100110111110010000000) (1244676200) (177437824) (A937C80)   ;
+;112;(01010001100101000101101001000) (1214505510) (171084616) (A328B48)    ;(01111100001010011101000100010) (1741235042) (260389410) (F853A22)   ;(01011110101111111100000101010) (1365774052) (198703146) (BD7F82A)   ;(01001010001101010011101111111) (1121523577) (155625343) (946A77F)   ;(00101011010001000011101111111) (532103577) (90736511) (568877F)   ;(00000010110111010001001111111) (26721177) (6005375) (5BA27F)   ;(00010000011111110100001111111) (203764177) (34596991) (20FE87F)   ;(00000011111010010101001111111) (37225177) (8202879) (7D2A7F)   ;
+;120;(10001100110011010100001111111) (2146324177) (295282815) (1199A87F)    ;(00010000111101001010011101001) (207512351) (35558633) (21E94E9)   ;(01000010011011010101010000000) (1023325200) (139307648) (84DAA80)   ;(11011001100101001011001111111) (-980454119) (456300159) (1B32967F)   ;(01110110100000001111101111111) (1664017577) (248520575) (ED01F7F)   ;(01100001111001100101001111111) (1417145177) (205310591) (C3CCA7F)   ;(01010001100111111010001111111) (1214772177) (171177087) (A33F47F)   ;(00011110100000100011101111111) (364043577) (63981439) (3D0477F)   ;
+;128;(01101000011011000000100100101) (1503300445) (218988837) (D0D8125)    ;(00001101011100001000010000000) (153410200) (28184704) (1AE1080)   ;(00001100101101101010010000000) (145552200) (26662016) (196D480)   ;(01100010011000001110110000000) (1423016600) (206314880) (C4C1D80)   ;(01011101100101101101100000000) (1354555400) (196270848) (BB2DB00)   ;(11100111110000010110111011110) (-818940560) (486026718) (1CF82DDE)   ;(00001000001111010111111001001) (101727711) (17280969) (107AFC9)   ;(00010111110111010000010000010) (276720202) (50045058) (2FBA082)   ;
+;136;(00000011100011110100010110111) (34364267) (7465143) (71E8B7)    ;(00000000010100110100010110100) (2464264) (682164) (A68B4)   ;(01010111101010110001110000000) (1275261600) (183853952) (AF56380)   ;(00000110110100101101010000000) (66455200) (14310016) (DA5A80)   ;(01000000111001010101110000000) (1007125600) (136096640) (81CAB80)   ;(01100001011000001100010000000) (1413014200) (204216448) (C2C1880)   ;(01101001010011000100010000000) (1512304200) (220825728) (D298880)   ;(00101101011100001001110000000) (553411600) (95294336) (5AE1380)   ;
+;144;(01011100101101001101010000000) (1345515200) (194419328) (B969A80)    ;(11100110001100100100101111111) (-833522719) (482756991) (1CC6497F)   ;(00011110100110010111101111111) (364627577) (64171903) (3D32F7F)   ;(00101110000110000010110000000) (560602600) (96667008) (5C30580)   ;(01001010101000111011110000000) (1125073600) (156530560) (9547780)   ;(00011101010100101000110000000) (352450600) (61493632) (3AA5180)   ;(00011011100111010111010000000) (334727200) (57912960) (373AE80)   ;(01111111111101101001010000000) (1777551200) (268358272) (FFED280)   ;
+;152;(00011010100010100000010000000) (324240200) (55656576) (3514080)    ;(01100111100111110010010000000) (1474762200) (217310336) (CF3E480)   ;(01101001100110110101010000000) (1514665200) (221473408) (D336A80)   ;(00101001100100011001010000000) (514431200) (87175808) (5323280)   ;(01101101111001010100010000000) (1557124200) (230467712) (DBCA880)   ;(11111111100000010001011111111) (-520945919) (535831295) (1FF022FF)   ;(01101000110101101110101111111) (1506556577) (219864447) (D1ADD7F)   ;(00100001111100100111110000000) (417447600) (71192448) (43E4F80)   ;
+;160;(00111000011111100011110000000) (703743600) (118474624) (70FC780)    ;(01110011000011010111010000000) (1630327200) (241282688) (E61AE80)   ;(00011001100000111000110000000) (314070600) (53506432) (3307180)   ;(01111010010111100100010000000) (1722744200) (256624768) (F4BC880)   ;(11110001011010011000010000000) (-681737096) (506278016) (1E2D3080)   ;(10000111010101000111010101100) (2072507254) (283807404) (10EA8EAC)   ;(00000111011001100111111011100) (73147734) (15519708) (ECCFDC)   ;(00100110010001010011001111111) (462123177) (80258687) (4C8A67F)   ;
+;168;(01000111000101110110001111111) (1070566177) (149089407) (8E2EC7F)    ;(00000010110110110110101111111) (26666577) (5991807) (5B6D7F)   ;(00000011111100100111001111111) (37447177) (8277631) (7E4E7F)   ;(10101111001001100001101111111) (-1723825719) (367313791) (15E4C37F)   ;(00010000010010111110101111111) (202276577) (34176383) (2097D7F)   ;(11011101100010001010010000000) (-940755096) (464589952) (1BB11480)   ;(01110000101000000100110000000) (1605004600) (236194176) (E140980)   ;(01001011010010111110110000000) (1132276600) (157908352) (9697D80)   ;
+;176;(01000000011111001001110000000) (1003711600) (135238528) (80F9380)    ;(00011101001010111001110000000) (351271600) (61174656) (3A57380)   ;(01010001111001010010010000000) (1217122200) (171746432) (A3CA480)   ;(00010000010101111111110000000) (202577600) (34275200) (20AFF80)   ;(00001100111000111100110000000) (147074600) (27031936) (19C7980)   ;(00101000100001001110010000000) (504116200) (84974720) (5109C80)   ;(00100111000000101110110000000) (470056600) (81812864) (4E05D80)   ;(11100000100111000100001110110) (-890263130) (471042166) (1C138876)   ;
+;184;(00101011101010000100001111111) (535204177) (91555967) (575087F)    ;(01101100100000110100001111111) (1544064177) (227567743) (D90687F)   ;(00100111111100000000010000000) (477400200) (83755136) (4FE0080)   ;(00001101110000100101110000000) (156045600) (28855168) (1B84B80)   ;(01110101110010111000010000000) (1656270200) (247033984) (EB97080)   ;(00010010011011011100011001000) (223334310) (38648008) (24DB8C8)   ;(00110001000011000100101111111) (610304577) (102861183) (621897F)   ;(01110110101011100100101111111) (1665344577) (248891775) (ED5C97F)   ;
+;192;(11101011011101010110101111111) (-761440719) (493792639) (1D6EAD7F)    ;(00001000101001010111001111111) (105127177) (18132607) (114AE7F)   ;(01010111111111110000101111111) (1277760577) (184541567) (AFFE17F)   ;(00001111011111100110001111111) (173746177) (32492671) (1EFCC7F)   ;(01110010111110010110101111111) (1627626577) (241118591) (E5F2D7F)   ;(01000110010100101111001111111) (1062457177) (147480191) (8CA5E7F)   ;(01111110101011100110101111111) (1765346577) (265670015) (FD5CD7F)   ;(01010010101011010010001111111) (1225322177) (173384831) (A55A47F)   ;
+;200;(00101010000111000111001111111) (520707177) (88313471) (5438E7F)    ;(00100010010011111010001111111) (422372177) (71955583) (449F47F)   ;(00100110010111111001101111111) (462771577) (80475007) (4CBF37F)   ;(01100101110100000101101111111) (1456405577) (213519231) (CBA0B7F)   ;(10101100110111100000010100110) (-1748227050) (362528934) (159BC0A6)   ;(01101101000011011011110000000) (1550333600) (228702080) (DA1B780)   ;(11111111110101111100000000010) (-518393294) (536541186) (1FFAF802)   ;(11100010001011011011110000000) (-873633696) (474331008) (1C45B780)   ;
+;208;(00010001001011000101010000000) (211305200) (36014720) (2258A80)    ;(00101101001011001000101111111) (551310577) (94736767) (5A5917F)   ;(01101000101011100110000011110) (1505346036) (219532318) (D15CC1E)   ;(00110011001000001001000111011) (631011073) (107221563) (664123B)   ;(01111111010000011011100111010) (1772033472) (266876730) (FE8373A)   ;(00111100000111110100100001111) (740764417) (126085391) (783E90F)   ;(00000110010011000010001011011) (62302133) (13206619) (C9845B)   ;(10001001001111110000011110111) (2111760367) (287826167) (1127E0F7)   ;
+;216;(00000101100001010111100010101) (54127425) (11579157) (B0AF15)    ;(11010100101110001101101111111) (-1049351719) (446110591) (1A971B7F)   ;(01100110100111101100101111111) (1464754577) (215210367) (CD3D97F)   ;(00100010000110011100001111111) (420634177) (71514239) (443387F)   ;(01110110110101000001101111111) (1666501577) (249201535) (EDA837F)   ;(00101010001010100001001111111) (521241177) (88425087) (545427F)   ;(00010100101011011101001111111) (245335177) (43367039) (295BA7F)   ;(11001111111111010011101111111) (-1117243719) (436184959) (19FFA77F)   ;
+;224;(00101011100010001110101111111) (534216577) (91299199) (5711D7F)    ;(01000101000010000101100011101) (1050205435) (144771869) (8A10B1D)   ;(00111010000100000110010000000) (720406200) (121769088) (7420C80)   ;(00011010000000110001110000000) (320061600) (54551424) (3406380)   ;(00100011110010101101010000000) (436255200) (75061888) (4795A80)   ;(01111000011011110011110000000) (1703363600) (252569472) (F0DE780)   ;(10000101110010111110001000100) (2056276104) (280591428) (10B97C44)   ;(00111100010100011101110000000) (742435600) (126499712) (78A3B80)   ;
+;232;(00100011100001011000010000000) (434130200) (74494080) (470B080)    ;(00100111100110101001010000000) (474651200) (83055232) (4F35280)   ;(11100000101100011011101111111) (-889533719) (471218047) (1C16377F)   ;(00100100110100011011110110011) (446433663) (77215667) (49A37B3)   ;(01010101011010110110110000000) (1253266600) (179137920) (AAD6D80)   ;(01100010101011011000110000000) (1425330600) (206942592) (C55B180)   ;(01101110100100110011010000000) (1564463200) (231892608) (DD26680)   ;(00000010100010000100010000000) (24204200) (5310592) (510880)   ;
+;240;(00010011110111011000110000000) (236730600) (41660800) (27BB180)    ;(00110100011001001110110000000) (643116600) (109878656) (68C9D80)   ;(10100001000000011100100111011) (-1884932823) (337656123) (1420393B)   ;(00101011111000000010001000000) (537002100) (92013632) (57C0440)   ;(01010100111011100001110000000) (1247341600) (178111360) (A9DC380)   ;(01000100111100110101001111111) (1047465177) (144599679) (89E6A7F)   ;(00011001100111100101101111111) (314745577) (53726079) (333CB7F)   ;(01010001100100101001001111111) (1214451177) (171070079) (A32527F)   ;
+;248;(11111111010111001100000000010) (-522253294) (535533570) (1FEB9802)    ;(11100111000111110100000010011) (-824203273) (484698131) (1CE3E813)   ;(10111001001101110101010000000) (-1583402096) (388426368) (1726EA80)   ;(01110111110011011100010000000) (1676334200) (251246720) (EF9B880)   ;(00000001100001111001110000000) (14171600) (3208064) (30F380)   ;(11011101010110100111101111111) (-942319719) (464211839) (1BAB4F7F)   ;(00001111101101101110100110010) (175556462) (32955698) (1F6DD32)   ;(01000110100000111111010000000) (1064077200) (147881600) (8D07E80)   ;
+;256;(10100000000010010110001111111) (-1894741119) (335621247) (14012C7F)    ;(01110010110101001101101111111) (1626515577) (240819071) (E5A9B7F)   ;(01111110001101101000001111111) (1761550177) (264687743) (FC6D07F)   ;(00001101001101111011101111111) (151573577) (27719551) (1A6F77F)   ;(01001010100001100011100011000) (1124143430) (156288792) (950C718)   ;(00101101101001111011001111111) (555173177) (95745663) (5B4F67F)   ;(01010001101001011101001101001) (1215135151) (171227753) (A34BA69)   ;(01000011001010101110010000000) (1031256200) (140860544) (8655C80)   ;
+;264;(00111101011101101100010000000) (753554200) (128899200) (7AED880)    ;(00101110111001110010110000000) (567162600) (98362752) (5DCE580)   ;(10110101101110011100110000000) (-1639332696) (381106560) (16B73980)   ;(00101111011110110100010000000) (573664200) (99575936) (5EF6880)   ;(00000101001011101111010000000) (51357200) (10870400) (A5DE80)   ;(00110111000010111110001111111) (670276177) (115440767) (6E17C7F)   ;(00000100101001001010001111111) (45112177) (9737343) (94947F)   ;(01111110110101011000101111111) (1766530577) (265990527) (FDAB17F)   ;
+;272;(00000111011011001101101111111) (73315577) (15571839) (ED9B7F)    ;(01111110011011011011101111111) (1763333577) (265140095) (FCDB77F)   ;(00100001000001011000001111111) (410130177) (69251199) (420B07F)   ;(01000111010011111010010000000) (1072372200) (149550208) (8E9F480)   ;(00010011001110111010010000000) (231672200) (40334464) (2677480)   ;(11110110010001101011010111111) (-632814019) (516478655) (1EC8D6BF)   ;(00000010001001011100111001011) (21134713) (4504011) (44B9CB)   ;(00000111100000011010111011000) (74032730) (15742424) (F035D8)   ;
+;280;(01000010100111000011101111111) (1024703577) (139691903) (853877F)    ;(01010101111111110111001111111) (1257767177) (180350591) (ABFEE7F)   ;(00101000000011110100001111111) (500364177) (84011135) (501E87F)   ;(01111101100011100111101111111) (1754347577) (263311231) (FB1CF7F)   ;(00111101101011001010101111111) (755312577) (129340799) (7B5957F)   ;(11010111110000101101010001111) (-1018912079) (452483727) (1AF85A8F)   ;(10100111100111111001011101111) (-1820195939) (351531759) (14F3F2EF)   ;(00001110011001111001101011100) (163171534) (30208860) (1CCF35C)   ;
+;288;(00111001001001100000001111111) (711140177) (119849087) (724C07F)    ;(00101100111001010010101111111) (547122577) (94152063) (59CA57F)   ;(10110100001000010101001000100) (-1653942192) (377760324) (16842A44)   ;(00001110011000000001001000101) (163001105) (30147141) (1CC0245)   ;(01111011000101111011101101111) (1730573557) (258144111) (F62F76F)   ;(01110001010001000011000110001) (1612103061) (237536817) (E288631)   ;(01011110100110111101101111111) (1364675577) (198409087) (BD37B7F)   ;(01110001000111011101101111111) (1610735577) (237222783) (E23BB7F)   ;
+;296;(10111011111000011011001100101) (-1557934151) (394016357) (177C3665)    ;(00001000011101100110100010101) (103546425) (17747221) (10ECD15)   ;(01110001101000101111011101010) (1615057352) (238313194) (E345EEA)   ;(01111010001001110001111000001) (1721161701) (256172993) (F44E3C1)   ;(01101101111000110101110000100) (1557065604) (230452100) (DBC6B84)   ;(01000011100110000001101111111) (1034601577) (141755263) (873037F)   ;(00000110001100101110101111111) (61456577) (13000063) (C65D7F)   ;(01001101111000101011001111111) (1157053177) (163337855) (9BC567F)   ;
+;304;(01100000010011110110110000000) (1402366600) (201977216) (C09ED80)    ;(01011010010100001100101111111) (1322414577) (189405567) (B4A197F)   ;(00001000110011100000101111111) (106340577) (18465151) (119C17F)   ;(00111010100011000011001111111) (724303177) (122783359) (751867F)   ;(11101111001100110100101111111) (-723502719) (501639551) (1DE6697F)   ;(00000000101011101001001111111) (5351177) (1430143) (15D27F)   ;(01011101001101000010101111111) (1351502577) (195462527) (BA6857F)   ;(00100110100011110111101111111) (464367577) (80867199) (4D1EF7F)   ;
+;312;(01010010111100110110101111111) (1227466577) (173960575) (A5E6D7F)    ;(01100110110110011000101111111) (1466630577) (215691647) (CDB317F)   ;(10001101110101010111010000000) (-2138440096) (297447040) (11BAAE80)   ;(01111111100101111001010000000) (1774571200) (267580032) (FF2F280)   ;(00101010100111100111010000000) (524747200) (89378432) (553CE80)   ;(00100001011011001101001111111) (413315177) (70097535) (42D9A7F)   ;(00110001010000110000001111111) (612060177) (103309439) (628607F)   ;(00101101110000111000101111111) (556070577) (95973759) (5B8717F)   ;
+;320;(01001111011101100101101111111) (1173545577) (166644607) (9EECB7F)    ;(01110101001111011000001111111) (1651730177) (245870719) (EA7B07F)   ;(00000011101101010011001111111) (35523177) (7775871) (76A67F)   ;(01101000001111110101101111111) (1501765577) (218622847) (D07EB7F)   ;(11010011001110100000001111111) (-1063327119) (442974335) (1A67407F)   ;(01000000101010100010010000000) (1005242200) (135611520) (8154480)   ;(00110011010011100001001111111) (632341177) (107594367) (669C27F)   ;(11001000010111101101001000010) (-1192212194) (420207170) (190BDA42)   ;
+;328;(00001001110000100001101010111) (116041527) (20464471) (1384357)    ;(00110100001101001000110000000) (641510600) (109482368) (6869180)   ;(01111011110000001110110000000) (1736016600) (259530112) (F781D80)   ;(01110010101010110011010000000) (1625263200) (240477824) (E556680)   ;(11111001100110011000100101010) (-580336844) (523448618) (1F33312A)   ;(00000100000110010001100001110) (40621416) (8594190) (83230E)   ;(11001111010110101001101111111) (-1122315719) (434852735) (19EB537F)   ;(00001110101000100111101111111) (165047577) (30691199) (1D44F7F)   ;
+;336;(11011111110011011111110000000) (-918629696) (469352320) (1BF9BF80)    ;(00001101110010011100010000000) (156234200) (28915840) (1B93880)   ;(00000101101011111001110000000) (55371600) (11924352) (B5F380)   ;(00110000000101010010010000000) (600522200) (100836480) (602A480)   ;(01001010001010111010010000000) (1121272200) (155546752) (9457480)   ;(00010010100000000000010000000) (224000200) (38797440) (2500080)   ;(01000110100101011101110000000) (1064535600) (148028288) (8D2BB80)   ;(01111010100100010101010000000) (1724425200) (257043072) (F522A80)   ;
+;344;(10000100111100101001010111110) (2047451276) (278811326) (109E52BE)    ;(01101100110011100001110000000) (1546341600) (228180864) (D99C380)   ;(00110001001000011100110000000) (611034600) (103037312) (6243980)   ;(01101110011010111110010000000) (1563276200) (231570560) (DCD7C80)   ;(00111101111101011101010000000) (757535200) (129940096) (7BEBA80)   ;(00111000010001100100010000000) (702144200) (118016128) (708C880)   ;(00101000100001010101010000000) (504125200) (84978304) (510AA80)   ;(00010010001101101011010000000) (221553200) (38196864) (246D680)   ;
+;352;(01101001001001010001110000000) (1511121600) (220504960) (D24A380)    ;(00101001011011111011010000000) (513373200) (86898304) (52DF680)   ;(00001001110010011010010111111) (116232277) (20526271) (13934BF)   ;(11001001011011010001110000000) (-1181645696) (422421376) (192DA380)   ;(01010110100001000010010000000) (1264102200) (181437568) (AD08480)   ;(00000000100001001011010000000) (4113200) (1087104) (109680)   ;(01011101101010011101110000000) (1355235600) (196426624) (BB53B80)   ;(01000000010011011001010000000) (1002331200) (134853248) (809B280)   ;
+;360;(00101001110100110111110000000) (516467600) (87715712) (53A6F80)    ;(01110000000001110010010000000) (1600162200) (234939520) (E00E480)   ;(00111111100011000100110000000) (774304600) (133269888) (7F18980)   ;(01001101001111010000010000000) (1151720200) (161980544) (9A7A080)   ;(11100001100000100110110110111) (-880920629) (472927671) (1C304DB7)   ;(00110000001011110000001111111) (601360177) (101048447) (605E07F)   ;(01011111000100011101101111111) (1370435577) (199375743) (BE23B7F)   ;(01111101010110100010001111111) (1752642177) (262882431) (FAB447F)   ;
+;368;(00001111100100001110001111111) (174416177) (32644223) (1F21C7F)    ;(10101000011101011111010000000) (-1791430096) (353287808) (150EBE80)   ;(01111001100101110100010000000) (1714564200) (254994560) (F32E880)   ;(00110110001101111000010000000) (661570200) (113700992) (6C6F080)   ;(01100111011011111110010000000) (1473376200) (216923264) (CEDFC80)   ;(00001010101000010111110000000) (125027600) (22294400) (1542F80)   ;(00101010010011101110010000000) (522356200) (88726656) (549DC80)   ;(00111000111111111001110000000) (707771600) (119534464) (71FF380)   ;
+;376;(00110100111110010100010000000) (647624200) (111093888) (69F2880)    ;(00100010001111000011010000000) (421703200) (71796352) (4478680)   ;(11100010111101000111001111111) (-867460119) (475958911) (1C5E8E7F)   ;(00000110101010101000101111111) (65250577) (13980031) (D5517F)   ;(00010111000000010001101111111) (270021577) (48243583) (2E0237F)   ;(01000000101000100001101111111) (1005041577) (135545727) (814437F)   ;(00001100011011110101001111111) (143365177) (26077823) (18DEA7F)   ;(01100110000011001001001111111) (1460311177) (214012543) (CC1927F)   ;
+;384;(00111011111001100001001111111) (737141177) (125616767) (77CC27F)    ;(00010101000010000010001111111) (250202177) (44106879) (2A1047F)   ;(00110100100001001001101111111) (644111577) (110138239) (690937F)   ;(01110000010111110100101111111) (1602764577) (235661695) (E0BE97F)   ;(10100010000111101111011011100) (-1874209962) (339992284) (1443DEDC)   ;(00101001001100101100110000000) (511454600) (86399360) (5265980)   ;(00010001011011100100010000000) (213344200) (36554880) (22DC880)   ;(00100001100010001011011010111) (414213327) (70325975) (43116D7)   ;
+;392;(01100110111011111011010000000) (1467373200) (215873152) (CDDF680)    ;(01001001011110000001011111110) (1113601376) (154075902) (92F02FE)   ;(00010100111101100110110000000) (247546600) (43961728) (29ECD80)   ;(00110000101101100110010000000) (605546200) (102157440) (616CC80)   ;(00110100111100001111110000000) (647417600) (111026048) (69E1F80)   ;(01100100111010100011110000000) (1447243600) (211634048) (C9D4780)   ;(11100111100101001100101111111) (-820452719) (485661055) (1CF2997F)   ;(00111000001000001111001111111) (701017177) (117710463) (7041E7F)   ;
+;400;(00010110101010010111001111111) (265227177) (47525503) (2D52E7F)    ;(01010100100001010000001111111) (1244120177) (177250431) (A90A07F)   ;(00100001010001000100001111111) (412104177) (69765247) (428887F)   ;(00111100111100100100110000000) (747444600) (127814016) (79E4980)   ;(01010001100111110000010000000) (1214760200) (171171968) (A33E080)   ;(00001001100111101000110000000) (114750600) (20173184) (133D180)   ;(01010111001010111100010000000) (1271274200) (182810752) (AE57880)   ;(01011001001101100110110000000) (1311546600) (187092352) (B26CD80)   ;
+;408;(00110001100110101010010000000) (614652200) (104027264) (6335480)    ;(10001100101100011101110000000) (2145435600) (295058304) (11963B80)   ;(01001011110001001100010000000) (1136114200) (158898304) (9789880)   ;(01001110010000101100010000000) (1162054200) (164124800) (9C85880)   ;(00011011110001111111110000000) (336177600) (58261376) (378FF80)   ;(00101110010110010101010000000) (562625200) (97200768) (5CB2A80)   ;(01111110100010100101110000000) (1764245600) (265374592) (FD14B80)   ;(01101110000110101110010000000) (1560656200) (230907008) (DC35C80)   ;
+;416;(01101100110101010000110000000) (1546520600) (228237696) (D9AA180)    ;(00100001111111110110110000000) (417766600) (71298432) (43FED80)   ;(00111111011110010010110000000) (773622600) (133113216) (7EF2580)   ;(01111011011011011000010000000) (1733330200) (258846848) (F6DB080)   ;(00000001000011010110110000000) (10326600) (2207104) (21AD80)   ;(11000010011011011100010000000) (-1271633096) (407746688) (184DB880)   ;(00001001101110100001110000000) (115641600) (20398976) (1374380)   ;(01010010111011000100010000000) (1227304200) (173901952) (A5D8880)   ;
+;424;(00011000011000110010010000000) (303062200) (51143808) (30C6480)    ;(00101100100000000000010000000) (544000200) (93323392) (5900080)   ;(10001101010111001011111010101) (-2142253571) (296458197) (11AB97D5)   ;(00100010011011101110101111111) (423356577) (72211839) (44DDD7F)   ;(01011011010111110010101111111) (1332762577) (191620479) (B6BE57F)   ;(00100001101001101111101111111) (415157577) (70573951) (434DF7F)   ;(00001011101000101110001111111) (135056177) (24403071) (1745C7F)   ;(01000101100010010101001111111) (1054225177) (145828479) (8B12A7F)   ;
+;432;(00000110010100001000001111110) (62410176) (13242494) (CA107E)    ;(01001100100011111100110000000) (1144374600) (160561536) (991F980)   ;(11111010111001101000111011111) (-567816559) (526176735) (1F5CD1DF)   ;(01111000000111000010111111101) (1700702775) (251889149) (F0385FD)   ;(00000000001110001100011111100) (1614374) (465148) (718FC)   ;(01011000110100101000001111111) (1306450177) (186273919) (B1A507F)   ;(00001111000011000011001111111) (170303177) (31557247) (1E1867F)   ;(10011101011110000110110000000) (-1941360696) (330239360) (13AF0D80)   ;
+;440;(10001011100001001110100111000) (2134116470) (292592952) (11709D38)    ;(00101010010110110011110000000) (522663600) (88827776) (54B6780)   ;(11100001110001110110110000000) (-878800696) (473492864) (1C38ED80)   ;(00000101110110101000010000000) (56650200) (12275840) (BB5080)   ;(00000001110011101101010000000) (16355200) (3791488) (39DA80)   ;(00001011100001011010110000000) (134132600) (24163712) (170B580)   ;(10110111111101001101010000000) (-1617452096) (385784448) (16FE9A80)   ;(01100100000111100111010000000) (1440747200) (209964672) (C83CE80)   ;
+;448;(10100101101001110110101111111) (-1839800719) (347401599) (14B4ED7F)    ;(01010111000010010100010011011) (1270224233) (182528155) (AE1289B)   ;(01000011100000001110110000000) (1034016600) (141565312) (8701D80)   ;(01011111101011010001110000000) (1375321600) (200647552) (BF5A380)   ;(00011110010000001100010000000) (362014200) (63445120) (3C81880)   ;(00100001100001111100010000000) (414174200) (70318208) (430F880)   ;(01011011101111101111010000000) (1335757200) (192405120) (B77DE80)   ;(00111000101100011001110000000) (705431600) (118895488) (7163380)   ;
+;456;(00010011111111100010110000000) (237742600) (41928064) (27FC580)    ;(01010000001011011011010000000) (1201333200) (168146560) (A05B680)   ;(00001101010010100010010000000) (152242200) (27870336) (1A94480)   ;(11100011110100101110001111111) (-858511119) (477781119) (1C7A5C7F)   ;(01001001100000110111101111111) (1114067577) (154169215) (9306F7F)   ;(11011101101101100011101111111) (-939423719) (464963455) (1BB6C77F)   ;(01111100000110001010101111111) (1740612577) (260248959) (F83157F)   ;(00100011011011010000101111111) (433320577) (74293631) (46DA17F)   ;
+;464;(00011110111010101101001111111) (367255177) (64838271) (3DD5A7F)    ;(01100111100010101000101111111) (1474250577) (217141631) (CF1517F)   ;(01011001010011110101001111111) (1312365177) (187296383) (B29EA7F)   ;(00101000011000011110001111111) (503036177) (84687999) (50C3C7F)   ;(01001000011001111011011010101) (1103173325) (151844565) (90CF6D5)   ;(10110001100011000111001111111) (-1680660119) (372346495) (16318E7F)   ;(01111100011001110011001111111) (1743163177) (260892287) (F8CE67F)   ;(01011001011001111000001111111) (1313170177) (187494527) (B2CF07F)   ;
+;472;(00011011110100111110011011011) (336476333) (58359003) (37A7CDB)    ;(10000110101111000010011100110) (2065702346) (282559718) (10D784E6)   ;(01011111010011010001110000000) (1372321600) (199861120) (BE9A380)   ;(01010111011111011001010000000) (1273731200) (183480960) (AEFB280)   ;(01000101011100110011101111111) (1053463577) (145647487) (8AE677F)   ;(00010101011111111001001111111) (253771177) (45085311) (2AFF27F)   ;(01100000001111010010001111111) (1401722177) (201827455) (C07A47F)   ;(01010001100111010100001111111) (1214724177) (171157631) (A33A87F)   ;
+;480;(11110111010111101110100001010) (-622210884) (518774026) (1EEBDD0A)    ;(00010100000110010111010000110) (240627206) (42151558) (2832E86)   ;(01000000101000011011110000000) (1005033600) (135542656) (8143780)   ;(01100101000110000101011101001) (1450605351) (212011753) (CA30AE9)   ;(00000000001110110010111101000) (1662750) (484840) (765E8)   ;(01011100001100011010001111111) (1341432177) (193344639) (B86347F)   ;(01100001101100001111001111111) (1415417177) (204873343) (C361E7F)   ;(00011011101111110011101111111) (335763577) (58189695) (377E77F)   ;
+;488;(00010010111100010000001111111) (227420177) (39723135) (25E207F)    ;(01101100100000001111101111111) (1544017577) (227549055) (D901F7F)   ;(11100000011010101111010000000) (-891710096) (470638208) (1C0D5E80)   ;(11011101000101000001001111111) (-944466119) (463635071) (1BA2827F)   ;(00111001111011001011001111111) (717313177) (121476735) (73D967F)   ;(00011100101101101111101111111) (345557577) (60219263) (396DF7F)   ;(00110011101111100010101111111) (635742577) (108512639) (677C57F)   ;(01001011000000110100101111111) (1130064577) (157313407) (960697F)   ;
+;496;(00110101010100011111110000101) (652437605) (111820677) (6AA3F85)    ;(01001111100011101010010000000) (1174352200) (166843520) (9F1D480)   ;(00100110110010110100110000000) (466264600) (81357184) (4D96980)   ;(01011011101011110110010000000) (1335366200) (192277632) (B75EC80)   ;(10110001100101001011010000000) (-1680454096) (372414080) (16329680)   ;(01010100101001001001110000000) (1245111600) (177509248) (A949380)   ;(01100101111101000011010000000) (1457503200) (213812864) (CBE8680)   ;(01100000010000011001110000000) (1402031600) (201864064) (C083380)   ;
+;504;(00010011001010000110010000000) (231206200) (40176768) (2650C80)    ;(00001011011011010000110000000) (133320600) (23961984) (16DA180)   ;(00101110001101100101110000000) (561545600) (96914304) (5C6CB80)   ;(01011101010111011100010000000) (1352734200) (195803264) (BABB880)   ;(00101110000011001110000100000) (560316040) (96574496) (5C19C20)   ;(01111010011010100111111100101) (1723247745) (256724965) (F4D4FE5)   ;(00010110110011010000001111111) (266320177) (47816831) (2D9A07F)   ;(00100110000010101001101111111) (460251577) (79778687) (4C1537F)   ;
+;512;(11011000010001000000010000000) (-992867096) (453542016) (1B088080)    ;(00101101010001000000000010110) (552100026) (94928918) (5A88016)   ;(00000001010001111111000100000) (12177040) (2686496) (28FE20)   ;(01100111000011100101110000000) (1470345600) (216124288) (CE1CB80)   ;(01010001001101011101001111111) (1211535177) (170310271) (A26BA7F)   ;(01010101110101011111001111111) (1256537177) (180010623) (ABABE7F)   ;(00101110100101100010101110110) (564542566) (97699190) (5D2C576)   ;(00011111011110000101010000101) (373605205) (65997445) (3EF0A85)   ;
+;520;(01001111010001010001110000000) (1172121600) (166241152) (9E8A380)    ;(01011111010010100100110000000) (1372244600) (199838080) (BE94980)   ;(00011010100010110001010000000) (324261200) (55665280) (3516280)   ;(01001101001000100110110000000) (1151046600) (161762688) (9A44D80)   ;(10001111111001101000001100111) (-2117817149) (301781095) (11FCD067)   ;(01011010100111011001101111111) (1324731577) (190034815) (B53B37F)   ;(01100111100011101101110000000) (1474355600) (217176960) (CF1DB80)   ;(01111001011101101110110010010) (1713556622) (254729618) (F2EDD92)   ;
+;528;(00011001101001111000001010010) (315170122) (53801042) (334F052)    ;(01011101011000011101000010011) (1353035023) (195836435) (BAC3A13)   ;(01111001111010110111011001101) (1717267315) (255684301) (F3D6ECD)   ;(01000110101000010001110001111) (1065021617) (148120463) (8D4238F)   ;(01000111011110111000101111111) (1073670577) (149909887) (8EF717F)   ;(00000101111000111100001111111) (57074177) (12351615) (BC787F)   ;(10011001110100000110010000000) (-1978561096) (322571392) (133A0C80)   ;(01101110011110010010110000000) (1563622600) (231679360) (DCF2580)   ;
+;536;(00100110100101000111010000000) (464507200) (80907904) (4D28E80)    ;(01100100010100011111010000000) (1442437200) (210386560) (C8A3E80)   ;(01010111011111011100010000000) (1273734200) (183482496) (AEFB880)   ;(00100000010010101101101101000) (402255550) (67722088) (4095B68)   ;(10010111010110100001010000000) (-2022326096) (317407872) (12EB4280)   ;(00011110101000111111011101111) (365077357) (64257775) (3D47EEF)   ;(00010011000101010110110000000) (230526600) (40021376) (262AD80)   ;(01001101011110011111001011000) (1153637130) (162479704) (9AF3E58)   ;
+;544;(01101000010100110010101111111) (1502462577) (218785151) (D0A657F)    ;(01010100111000010110101111111) (1247026577) (178007423) (A9C2D7F)   ;(00110001011010110010001111111) (613262177) (103638143) (62D647F)   ;(00111100010011000100101111111) (742304577) (126454143) (789897F)   ;(10000101111111011100111110011) (2057734763) (281000435) (10BFB9F3)   ;(01011101001001100001010000000) (1351141200) (195347072) (BA4C280)   ;(00101110000101110001110000000) (560561600) (96658304) (5C2E380)   ;(00001000100011110010010000000) (104362200) (17949824) (111E480)   ;
+;552;(00001110111100101110110000000) (167456600) (31350144) (1DE5D80)    ;(01111000011010010100110000000) (1703224600) (252520832) (F0D2980)   ;(01001110000100000111100000101) (1160407405) (163712773) (9C20F05)   ;(10001101001111011000011011111) (-2143236959) (296202463) (11A7B0DF)   ;(01100011001000000101111010101) (1431005725) (207883221) (C640BD5)   ;(00001010000001001111100000111) (120117407) (21012231) (1409F07)   ;(01011110101100000111101111111) (1365407577) (198578047) (BD60F7F)   ;(10101110001110110011110000000) (-1733303696) (365389696) (15C76780)   ;
+;560;(01100001000010000101010000000) (1410205200) (203491968) (C210A80)    ;(01111010111001101010110000000) (1727152600) (257742208) (F5CD580)   ;(01010010011010010110110000000) (1223226600) (172830080) (A4D2D80)   ;(01001010110010111110110000000) (1126276600) (156859776) (9597D80)   ;(01000100110011010110110000000) (1046326600) (144289152) (899AD80)   ;(01010011111001000000110000000) (1237100600) (175931776) (A7C8180)   ;(00101101111010011110010000000) (557236200) (96287872) (5BD3C80)   ;(10101010111000101000001101011) (-1767917143) (358371435) (155C506B)   ;
+;568;(01011101011010011110110000000) (1353236600) (195902848) (BAD3D80)    ;(01000101010001001100110000000) (1052114600) (145267072) (8A89980)   ;(01101011111011010111010000000) (1537327200) (226340480) (D7DAE80)   ;(00011100101101011010010000000) (345532200) (60208256) (396B480)   ;(00101111110101101100010000000) (576554200) (100325504) (5FAD880)   ;(01111110010010111110010000000) (1762276200) (264862848) (FC97C80)   ;(00100110100101010000110000000) (464520600) (80912768) (4D2A180)   ;(00100101010000111101110000000) (452075600) (78150528) (4A87B80)   ;
+;576;(00010110111111100010110000000) (267742600) (48219520) (2DFC580)    ;(00010101010110101100010000000) (252654200) (44783744) (2AB5880)   ;(01010011100101110100110000000) (1234564600) (175303040) (A72E980)   ;(11110001101001100101110100101) (-679821651) (506776485) (1E34CBA5)   ;(00011001111110010111010000000) (317627200) (54472320) (33F2E80)   ;(01111100011101101001010000000) (1743551200) (261018240) (F8ED280)   ;(01100101011000000110010000000) (1453006200) (212601984) (CAC0C80)   ;(01110010100110110001110000000) (1624661600) (240345984) (E536380)   ;
+;584;(01100111001101001101001101100) (1471515154) (216439404) (CE69A6C)    ;(01101101010011111001110000000) (1552371600) (229241728) (DA9F380)   ;(00110110110011001011101111111) (666313577) (114923391) (6D9977F)   ;(00010010101001000011101111111) (225103577) (39094143) (254877F)   ;(10110000100101000101110000000) (-1690461696) (370314112) (16128B80)   ;(00111000000011000100101111010) (700304572) (117541242) (701897A)   ;(00001101100000011001001111111) (154031177) (28324479) (1B0327F)   ;(11001110011001101000010000000) (-1131817096) (432853120) (19CCD080)   ;
+;592;(01010010111000111101110000000) (1227075600) (173833088) (A5C7B80)    ;(00110110001011001110101111111) (661316577) (113614207) (6C59D7F)   ;(01001001101100111010001111111) (1115472177) (154563711) (936747F)   ;(00011110011000100101101111111) (363045577) (63720319) (3CC4B7F)   ;(01010011101101011100001111111) (1235534177) (175552639) (A76B87F)   ;(00100010011011011001101111111) (423331577) (72201087) (44DB37F)   ;(01001010100011001100101111111) (1124314577) (156342655) (951997F)   ;(01110000001001001001001111111) (1601111177) (235180671) (E04927F)   ;
+;600;(00111001110110011010001111111) (716632177) (121320575) (73B347F)    ;(10110011010101101001110000000) (-1662415696) (376099712) (166AD380)   ;(11010101100110110000101111111) (-1040306719) (447963519) (1AB3617F)   ;(01001010000111111101101111111) (1120775577) (155450239) (943FB7F)   ;(00110000000011000001101111111) (600301577) (100762495) (601837F)   ;(01101000101001110100101111111) (1505164577) (219474303) (D14E97F)   ;(00011111011000100001101111111) (373041577) (65815423) (3EC437F)   ;(00100011001010100010101111111) (431242577) (73745791) (465457F)   ;
+;608;(11001101011001010110110000000) (-1141840696) (430747008) (19ACAD80)    ;(01010000110001010001110000000) (1206121600) (169386880) (A18A380)   ;(01011000001010001011110000000) (1301213600) (184883072) (B051780)   ;(00001000101000000010010000000) (105002200) (18089088) (1140480)   ;(01100110011001010101010000000) (1463125200) (214739584) (CCCAA80)   ;(01010100110110010000110000000) (1246620600) (177938816) (A9B2180)   ;(10001111011010010001001111111) (-2121746119) (300753535) (11ED227F)   ;(01100001000101010110101111111) (1410526577) (203599231) (C22AD7F)   ;
+;616;(00001111010010000001101111111) (172201577) (32047999) (1E9037F)    ;(00010100000110000010101111111) (240602577) (42141055) (283057F)   ;(01010111111010110001111110101) (1277261765) (184378357) (AFD63F5)   ;(00011100101100010010110000000) (345422600) (60171648) (3962580)   ;(10001111000110111000110111101) (-2124296621) (300118461) (11E371BD)   ;(01110110110001011101110000111) (1666135607) (249084807) (ED8BB87)   ;(00111100011111000100110000000) (743704600) (126847360) (78F8980)   ;(01111001111110001100110000000) (1717614600) (255793536) (F3F1980)   ;
+;624;(01100111101101001111011100000) (1475517340) (217489120) (CF69EE0)    ;(00001011101101100111110000000) (135547600) (24563584) (176CF80)   ;(11001001101001011000110000000) (-1179836696) (422883712) (1934B180)   ;(01100001100010000001110000000) (1414201600) (204538752) (C310380)   ;(01100111011110100110010000000) (1473646200) (217009280) (CEF4C80)   ;(01101110010110101001110000000) (1562651600) (231428992) (DCB5380)   ;(00110000000100101100110000000) (600454600) (100817280) (6025980)   ;(00101001001001110101010000000) (511165200) (86305408) (524EA80)   ;
+;632;(01111100110011000110110000000) (1746306600) (261721472) (F998D80)    ;(00001000111011001011110000000) (107313600) (18716544) (11D9780)   ;(01111011111111110100110000000) (1737764600) (260041088) (F7FE980)   ;(10111000000111000110110000000) (-1594260696) (386108800) (17038D80)   ;(00011110001011000011001111111) (361303177) (63276671) (3C5867F)   ;(00110110001000100000101111111) (661040577) (113525119) (6C4417F)   ;(00100001110010101100101111111) (416254577) (70867327) (439597F)   ;(01101001011111001100001111111) (1513714177) (221223039) (D2F987F)   ;
+;640;(11100011011000000000000000000) (-861967296) (476839936) (1C6C0000)    ;(01001101010011101100010000000) (1152354200) (162125952) (9A9D880)   ;(00011111000101101001010000000) (370551200) (65196672) (3E2D280)   ;(01011111111000100011110000000) (1377043600) (201082752) (BFC4780)   ;(01010101011110100100010000000) (1253644200) (179259520) (AAF4880)   ;(00000101110011001100010000000) (56314200) (12163200) (B99880)   ;(01100101101010111111110000000) (1455277600) (213221248) (CB57F80)   ;(01010111011111100011010000000) (1273743200) (183486080) (AEFC680)   ;
+;648;(00110011011001100101110000000) (633145600) (107793280) (66CCB80)    ;(01000110110010101000110000000) (1066250600) (148459904) (8D95180)   ;(10100101011001111110101111111) (-1841790719) (346881407) (14ACFD7F)   ;(10100010110101010011110000000) (-1868443696) (341485440) (145AA780)   ;(00011111111111100101110000000) (377745600) (67095424) (3FFCB80)   ;(01000111001001000110010000000) (1071106200) (149195904) (8E48C80)   ;(01011001010001010111010000000) (1312127200) (187215488) (B28AE80)   ;
+
+
++-----------------------------------------------------------------------------------------------+
+; Fitter DSP Block Usage Summary                                                                ;
++---------------------------------------+-------------+---------------------+-------------------+
+; Statistic                             ; Number Used ; Available per Block ; Maximum Available ;
++---------------------------------------+-------------+---------------------+-------------------+
+; Simple Multipliers (9-bit)            ; 0           ; 2                   ; 132               ;
+; Simple Multipliers (18-bit)           ; 1           ; 1                   ; 66                ;
+; Embedded Multiplier Blocks            ; 1           ; --                  ; 66                ;
+; Embedded Multiplier 9-bit elements    ; 2           ; 2                   ; 132               ;
+; Signed Embedded Multipliers           ; 1           ; --                  ; --                ;
+; Unsigned Embedded Multipliers         ; 0           ; --                  ; --                ;
+; Mixed Sign Embedded Multipliers       ; 0           ; --                  ; --                ;
+; Variable Sign Embedded Multipliers    ; 0           ; --                  ; --                ;
+; Dedicated Input Shift Register Chains ; 0           ; --                  ; --                ;
++---------------------------------------+-------------+---------------------+-------------------+
+
+
++----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; DSP Block Details                                                                                                                                                                                                                                                                                  ;
++-----------------------------------------------------------------------------------------------------+----------------------------+--------------------+---------------------+--------------------------------+-----------------------+-----------------------+-------------------+-----------------+
+; Name                                                                                                ; Mode                       ; Location           ; Sign Representation ; Has Input Shift Register Chain ; Data A Input Register ; Data B Input Register ; Pipeline Register ; Output Register ;
++-----------------------------------------------------------------------------------------------------+----------------------------+--------------------+---------------------+--------------------------------+-----------------------+-----------------------+-------------------+-----------------+
+; mac_selftest_core:u_selftest|mac_pipeline:u_mac|lpm_mult:Mult0|mult_l5t:auto_generated|mac_out2     ; Simple Multiplier (18-bit) ; DSPOUT_X13_Y25_N2  ;                     ; No                             ;                       ;                       ;                   ; no              ;
+;    mac_selftest_core:u_selftest|mac_pipeline:u_mac|lpm_mult:Mult0|mult_l5t:auto_generated|mac_mult1 ;                            ; DSPMULT_X13_Y25_N0 ; Signed              ;                                ; no                    ; no                    ; no                ;                 ;
++-----------------------------------------------------------------------------------------------------+----------------------------+--------------------+---------------------+--------------------------------+-----------------------+-----------------------+-------------------+-----------------+
+
+
++------------------------------------------------+
+; Routing Usage Summary                          ;
++-----------------------+------------------------+
+; Routing Resource Type ; Usage                  ;
++-----------------------+------------------------+
+; Block interconnects   ; 358 / 71,559 ( < 1 % ) ;
+; C16 interconnects     ; 2 / 2,597 ( < 1 % )    ;
+; C4 interconnects      ; 180 / 46,848 ( < 1 % ) ;
+; Direct links          ; 62 / 71,559 ( < 1 % )  ;
+; Global clocks         ; 1 / 20 ( 5 % )         ;
+; Local interconnects   ; 149 / 24,624 ( < 1 % ) ;
+; R24 interconnects     ; 8 / 2,496 ( < 1 % )    ;
+; R4 interconnects      ; 226 / 62,424 ( < 1 % ) ;
++-----------------------+------------------------+
+
+
++----------------------------------------------------------------------------+
+; LAB Logic Elements                                                         ;
++---------------------------------------------+------------------------------+
+; Number of Logic Elements  (Average = 10.96) ; Number of LABs  (Total = 27) ;
++---------------------------------------------+------------------------------+
+; 1                                           ; 3                            ;
+; 2                                           ; 2                            ;
+; 3                                           ; 1                            ;
+; 4                                           ; 0                            ;
+; 5                                           ; 0                            ;
+; 6                                           ; 1                            ;
+; 7                                           ; 0                            ;
+; 8                                           ; 1                            ;
+; 9                                           ; 1                            ;
+; 10                                          ; 1                            ;
+; 11                                          ; 1                            ;
+; 12                                          ; 2                            ;
+; 13                                          ; 0                            ;
+; 14                                          ; 2                            ;
+; 15                                          ; 2                            ;
+; 16                                          ; 10                           ;
++---------------------------------------------+------------------------------+
+
+
++-------------------------------------------------------------------+
+; LAB-wide Signals                                                  ;
++------------------------------------+------------------------------+
+; LAB-wide Signals  (Average = 1.19) ; Number of LABs  (Total = 27) ;
++------------------------------------+------------------------------+
+; 1 Async. clear                     ; 1                            ;
+; 1 Clock                            ; 15                           ;
+; 1 Clock enable                     ; 4                            ;
+; 1 Sync. clear                      ; 11                           ;
+; 1 Sync. load                       ; 1                            ;
++------------------------------------+------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; LAB Signals Sourced                                                         ;
++----------------------------------------------+------------------------------+
+; Number of Signals Sourced  (Average = 14.93) ; Number of LABs  (Total = 27) ;
++----------------------------------------------+------------------------------+
+; 0                                            ; 0                            ;
+; 1                                            ; 3                            ;
+; 2                                            ; 2                            ;
+; 3                                            ; 0                            ;
+; 4                                            ; 0                            ;
+; 5                                            ; 1                            ;
+; 6                                            ; 0                            ;
+; 7                                            ; 0                            ;
+; 8                                            ; 1                            ;
+; 9                                            ; 2                            ;
+; 10                                           ; 1                            ;
+; 11                                           ; 0                            ;
+; 12                                           ; 1                            ;
+; 13                                           ; 0                            ;
+; 14                                           ; 0                            ;
+; 15                                           ; 1                            ;
+; 16                                           ; 3                            ;
+; 17                                           ; 0                            ;
+; 18                                           ; 1                            ;
+; 19                                           ; 0                            ;
+; 20                                           ; 1                            ;
+; 21                                           ; 1                            ;
+; 22                                           ; 2                            ;
+; 23                                           ; 1                            ;
+; 24                                           ; 3                            ;
+; 25                                           ; 0                            ;
+; 26                                           ; 1                            ;
+; 27                                           ; 0                            ;
+; 28                                           ; 2                            ;
++----------------------------------------------+------------------------------+
+
+
++--------------------------------------------------------------------------------+
+; LAB Signals Sourced Out                                                        ;
++-------------------------------------------------+------------------------------+
+; Number of Signals Sourced Out  (Average = 6.85) ; Number of LABs  (Total = 27) ;
++-------------------------------------------------+------------------------------+
+; 0                                               ; 0                            ;
+; 1                                               ; 5                            ;
+; 2                                               ; 2                            ;
+; 3                                               ; 1                            ;
+; 4                                               ; 1                            ;
+; 5                                               ; 1                            ;
+; 6                                               ; 2                            ;
+; 7                                               ; 1                            ;
+; 8                                               ; 5                            ;
+; 9                                               ; 3                            ;
+; 10                                              ; 1                            ;
+; 11                                              ; 1                            ;
+; 12                                              ; 1                            ;
+; 13                                              ; 1                            ;
+; 14                                              ; 0                            ;
+; 15                                              ; 0                            ;
+; 16                                              ; 2                            ;
++-------------------------------------------------+------------------------------+
+
+
++-----------------------------------------------------------------------------+
+; LAB Distinct Inputs                                                         ;
++----------------------------------------------+------------------------------+
+; Number of Distinct Inputs  (Average = 10.85) ; Number of LABs  (Total = 27) ;
++----------------------------------------------+------------------------------+
+; 0                                            ; 0                            ;
+; 1                                            ; 0                            ;
+; 2                                            ; 0                            ;
+; 3                                            ; 3                            ;
+; 4                                            ; 4                            ;
+; 5                                            ; 0                            ;
+; 6                                            ; 2                            ;
+; 7                                            ; 1                            ;
+; 8                                            ; 0                            ;
+; 9                                            ; 2                            ;
+; 10                                           ; 3                            ;
+; 11                                           ; 0                            ;
+; 12                                           ; 3                            ;
+; 13                                           ; 1                            ;
+; 14                                           ; 1                            ;
+; 15                                           ; 2                            ;
+; 16                                           ; 1                            ;
+; 17                                           ; 1                            ;
+; 18                                           ; 0                            ;
+; 19                                           ; 0                            ;
+; 20                                           ; 0                            ;
+; 21                                           ; 0                            ;
+; 22                                           ; 0                            ;
+; 23                                           ; 2                            ;
+; 24                                           ; 0                            ;
+; 25                                           ; 0                            ;
+; 26                                           ; 0                            ;
+; 27                                           ; 0                            ;
+; 28                                           ; 0                            ;
+; 29                                           ; 1                            ;
++----------------------------------------------+------------------------------+
+
+
++------------------------------------------+
+; I/O Rules Summary                        ;
++----------------------------------+-------+
+; I/O Rules Statistic              ; Total ;
++----------------------------------+-------+
+; Total I/O Rules                  ; 30    ;
+; Number of I/O Rules Passed       ; 9     ;
+; Number of I/O Rules Failed       ; 0     ;
+; Number of I/O Rules Unchecked    ; 0     ;
+; Number of I/O Rules Inapplicable ; 21    ;
++----------------------------------+-------+
+
+
++--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; I/O Rules Details                                                                                                                                                                                                                                                                    ;
++--------------+-----------+-----------------------------------+------------------------------------------------------------------------------------------------------+----------+--------------------------------------------------------------------------+------+-------------------+
+; Status       ; ID        ; Category                          ; Rule Description                                                                                     ; Severity ; Information                                                              ; Area ; Extra Information ;
++--------------+-----------+-----------------------------------+------------------------------------------------------------------------------------------------------+----------+--------------------------------------------------------------------------+------+-------------------+
+; Pass         ; IO_000001 ; Capacity Checks                   ; Number of pins in an I/O bank should not exceed the number of locations available.                   ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000002 ; Capacity Checks                   ; Number of clocks in an I/O bank should not exceed the number of clocks available.                    ; Critical ; No Global Signal assignments found.                                      ; I/O  ;                   ;
+; Pass         ; IO_000003 ; Capacity Checks                   ; Number of pins in a Vrefgroup should not exceed the number of locations available.                   ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000004 ; Voltage Compatibility Checks      ; The I/O bank should support the requested VCCIO.                                                     ; Critical ; No IOBANK_VCCIO assignments found.                                       ; I/O  ;                   ;
+; Inapplicable ; IO_000005 ; Voltage Compatibility Checks      ; The I/O bank should not have competing VREF values.                                                  ; Critical ; No VREF I/O Standard assignments found.                                  ; I/O  ;                   ;
+; Pass         ; IO_000006 ; Voltage Compatibility Checks      ; The I/O bank should not have competing VCCIO values.                                                 ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Pass         ; IO_000007 ; Valid Location Checks             ; Checks for unavailable locations.                                                                    ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000008 ; Valid Location Checks             ; Checks for reserved locations.                                                                       ; Critical ; No reserved LogicLock region found.                                      ; I/O  ;                   ;
+; Pass         ; IO_000009 ; I/O Properties Checks for One I/O ; The location should support the requested I/O standard.                                              ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Pass         ; IO_000010 ; I/O Properties Checks for One I/O ; The location should support the requested I/O direction.                                             ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000011 ; I/O Properties Checks for One I/O ; The location should support the requested Current Strength.                                          ; Critical ; No Current Strength assignments found.                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000012 ; I/O Properties Checks for One I/O ; The location should support the requested On Chip Termination value.                                 ; Critical ; No Termination assignments found.                                        ; I/O  ;                   ;
+; Inapplicable ; IO_000013 ; I/O Properties Checks for One I/O ; The location should support the requested Bus Hold value.                                            ; Critical ; No Enable Bus-Hold Circuitry assignments found.                          ; I/O  ;                   ;
+; Inapplicable ; IO_000014 ; I/O Properties Checks for One I/O ; The location should support the requested Weak Pull Up value.                                        ; Critical ; No Weak Pull-Up Resistor assignments found.                              ; I/O  ;                   ;
+; Pass         ; IO_000015 ; I/O Properties Checks for One I/O ; The location should support the requested PCI Clamp Diode.                                           ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000018 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested Current Strength.                                      ; Critical ; No Current Strength assignments found.                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000019 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested On Chip Termination value.                             ; Critical ; No Termination assignments found.                                        ; I/O  ;                   ;
+; Pass         ; IO_000020 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested PCI Clamp Diode.                                       ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000021 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested Weak Pull Up value.                                    ; Critical ; No Weak Pull-Up Resistor assignments found.                              ; I/O  ;                   ;
+; Inapplicable ; IO_000022 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested Bus Hold value.                                        ; Critical ; No Enable Bus-Hold Circuitry assignments found.                          ; I/O  ;                   ;
+; Inapplicable ; IO_000023 ; I/O Properties Checks for One I/O ; The I/O standard should support the Open Drain value.                                                ; Critical ; No open drain assignments found.                                         ; I/O  ;                   ;
+; Inapplicable ; IO_000024 ; I/O Properties Checks for One I/O ; The I/O direction should support the On Chip Termination value.                                      ; Critical ; No Termination assignments found.                                        ; I/O  ;                   ;
+; Inapplicable ; IO_000026 ; I/O Properties Checks for One I/O ; On Chip Termination and Current Strength should not be used at the same time.                        ; Critical ; No Current Strength or Termination assignments found.                    ; I/O  ;                   ;
+; Inapplicable ; IO_000027 ; I/O Properties Checks for One I/O ; Weak Pull Up and Bus Hold should not be used at the same time.                                       ; Critical ; No Enable Bus-Hold Circuitry or Weak Pull-Up Resistor assignments found. ; I/O  ;                   ;
+; Inapplicable ; IO_000045 ; I/O Properties Checks for One I/O ; The I/O standard should support the requested Slew Rate value.                                       ; Critical ; No Slew Rate assignments found.                                          ; I/O  ;                   ;
+; Inapplicable ; IO_000046 ; I/O Properties Checks for One I/O ; The location should support the requested Slew Rate value.                                           ; Critical ; No Slew Rate assignments found.                                          ; I/O  ;                   ;
+; Inapplicable ; IO_000047 ; I/O Properties Checks for One I/O ; On Chip Termination and Slew Rate should not be used at the same time.                               ; Critical ; No Slew Rate assignments found.                                          ; I/O  ;                   ;
+; Pass         ; IO_000033 ; Electromigration Checks           ; Current density for consecutive I/Os should not exceed 240mA for row I/Os and 240mA for column I/Os. ; Critical ; 0 such failures found.                                                   ; I/O  ;                   ;
+; Inapplicable ; IO_000034 ; SI Related Distance Checks        ; Single-ended outputs should be 5 LAB row(s) away from a differential I/O.                            ; High     ; No Differential I/O Standard assignments found.                          ; I/O  ;                   ;
+; Inapplicable ; IO_000042 ; SI Related SSO Limit Checks       ; No more than 20 outputs are allowed in a VREF group when VREF is being read from.                    ; High     ; No VREF I/O Standard assignments found.                                  ; I/O  ;                   ;
++--------------+-----------+-----------------------------------+------------------------------------------------------------------------------------------------------+----------+--------------------------------------------------------------------------+------+-------------------+
+
+
++-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; I/O Rules Matrix                                                                                                                                                                                                                                                                                                                                                                                                                                                ;
++--------------------+-----------+--------------+-----------+--------------+--------------+-----------+-----------+--------------+-----------+-----------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+-----------+--------------+--------------+
+; Pin/Rules          ; IO_000001 ; IO_000002    ; IO_000003 ; IO_000004    ; IO_000005    ; IO_000006 ; IO_000007 ; IO_000008    ; IO_000009 ; IO_000010 ; IO_000011    ; IO_000012    ; IO_000013    ; IO_000014    ; IO_000015    ; IO_000018    ; IO_000019    ; IO_000020    ; IO_000021    ; IO_000022    ; IO_000023    ; IO_000024    ; IO_000026    ; IO_000027    ; IO_000045    ; IO_000046    ; IO_000047    ; IO_000033 ; IO_000034    ; IO_000042    ;
++--------------------+-----------+--------------+-----------+--------------+--------------+-----------+-----------+--------------+-----------+-----------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+-----------+--------------+--------------+
+; Total Pass         ; 11        ; 0            ; 11        ; 0            ; 0            ; 11        ; 11        ; 0            ; 11        ; 11        ; 0            ; 0            ; 0            ; 0            ; 3            ; 0            ; 0            ; 3            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 11        ; 0            ; 0            ;
+; Total Unchecked    ; 0         ; 0            ; 0         ; 0            ; 0            ; 0         ; 0         ; 0            ; 0         ; 0         ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0         ; 0            ; 0            ;
+; Total Inapplicable ; 0         ; 11           ; 0         ; 11           ; 11           ; 0         ; 0         ; 11           ; 0         ; 0         ; 11           ; 11           ; 11           ; 11           ; 8            ; 11           ; 11           ; 8            ; 11           ; 11           ; 11           ; 11           ; 11           ; 11           ; 11           ; 11           ; 11           ; 0         ; 11           ; 11           ;
+; Total Fail         ; 0         ; 0            ; 0         ; 0            ; 0            ; 0         ; 0         ; 0            ; 0         ; 0         ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0            ; 0         ; 0            ; 0            ;
+; LED[0]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[1]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[2]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[3]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[4]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[5]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[6]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; LED[7]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; CLOCK_50           ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; KEY[0]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
+; KEY[1]             ; Pass      ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Pass      ; Pass      ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Pass         ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Inapplicable ; Pass      ; Inapplicable ; Inapplicable ;
++--------------------+-----------+--------------+-----------+--------------+--------------+-----------+-----------+--------------+-----------+-----------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+--------------+-----------+--------------+--------------+
+
+
++---------------------------------------------------------------------------------------------+
+; Fitter Device Options                                                                       ;
++------------------------------------------------------------------+--------------------------+
+; Option                                                           ; Setting                  ;
++------------------------------------------------------------------+--------------------------+
+; Enable user-supplied start-up clock (CLKUSR)                     ; Off                      ;
+; Enable device-wide reset (DEV_CLRn)                              ; Off                      ;
+; Enable device-wide output enable (DEV_OE)                        ; Off                      ;
+; Enable INIT_DONE output                                          ; Off                      ;
+; Configuration scheme                                             ; Active Serial            ;
+; Error detection CRC                                              ; Off                      ;
+; Enable open drain on CRC_ERROR pin                               ; Off                      ;
+; Enable input tri-state on active configuration pins in user mode ; Off                      ;
+; Configuration Voltage Level                                      ; Auto                     ;
+; Force Configuration Voltage Level                                ; Off                      ;
+; nCEO                                                             ; As output driving ground ;
+; Data[0]                                                          ; As input tri-stated      ;
+; Data[1]/ASDO                                                     ; As input tri-stated      ;
+; Data[7..2]                                                       ; Unreserved               ;
+; FLASH_nCE/nCSO                                                   ; As input tri-stated      ;
+; Other Active Parallel pins                                       ; Unreserved               ;
+; DCLK                                                             ; As output driving ground ;
++------------------------------------------------------------------+--------------------------+
+
+
++------------------------------------+
+; Operating Settings and Conditions  ;
++---------------------------+--------+
+; Setting                   ; Value  ;
++---------------------------+--------+
+; Nominal Core Voltage      ; 1.20 V ;
+; Low Junction Temperature  ; 0 °C   ;
+; High Junction Temperature ; 85 °C  ;
++---------------------------+--------+
+
+
++-----------------+
+; Fitter Messages ;
++-----------------+
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (119006): Selected device EP4CE22F17C6 for design "de0_nano_selftest"
+Info (21076): High junction temperature operating condition is not set. Assuming a default value of '85'.
+Info (21076): Low junction temperature operating condition is not set. Assuming a default value of '0'.
+Info (171003): Fitter is performing an Auto Fit compilation, which may decrease Fitter effort to reduce compilation time
+Warning (292013): Feature LogicLock is only available with a valid subscription license. You can purchase a software subscription to gain full access to this feature.
+Info (176444): Device migration not selected. If you intend to use device migration later, you may need to change the pin assignments as they may be incompatible with other devices
+    Info (176445): Device EP4CE10F17C6 is compatible
+    Info (176445): Device EP4CE6F17C6 is compatible
+    Info (176445): Device EP4CE15F17C6 is compatible
+Info (169124): Fitter converted 5 user pins into dedicated programming pins
+    Info (169125): Pin ~ALTERA_ASDO_DATA1~ is reserved at location C1
+    Info (169125): Pin ~ALTERA_FLASH_nCE_nCSO~ is reserved at location D2
+    Info (169125): Pin ~ALTERA_DCLK~ is reserved at location H1
+    Info (169125): Pin ~ALTERA_DATA0~ is reserved at location H2
+    Info (169125): Pin ~ALTERA_nCEO~ is reserved at location F16
+Warning (15714): Some pins have incomplete I/O assignments. Refer to the I/O Assignment Warnings report for details
+Info (176045): Design uses memory blocks. Violating setup or hold times of memory block address registers for either read or write operations could cause memory contents to be corrupted. Make sure that all memory block address registers meet the setup and hold time requirements.
+Info (332104): Reading SDC File: 'de0_nano_selftest.sdc'
+Info (332151): Clock uncertainty is not calculated until you update the timing netlist.
+Info (332154): The derive_clock_uncertainty command did not apply clock uncertainty to any clock-to-clock transfers.
+Info (332129): Detected timing requirements -- optimizing circuit to achieve only the specified requirements
+Info (332111): Found 1 clocks
+    Info (332111):   Period   Clock Name
+    Info (332111): ======== ============
+    Info (332111):   20.000     CLOCK_50
+Info (176353): Automatically promoted node CLOCK_50~input (placed in PIN R8 (CLK15, DIFFCLK_6p)) File: C:/A9_Quartus/hardware/de0_nano/selftest/rtl/de0_nano_selftest_top.sv Line: 5
+    Info (176355): Automatically promoted destinations to use location or clock signal Global Clock CLKCTRL_G18
+Info (176233): Starting register packing
+Info (176235): Finished register packing
+    Extra Info (176219): No registers were packed into other blocks
+Info (171121): Fitter preparation operations ending: elapsed time is 00:00:01
+Info (14896): Fitter has disabled Advanced Physical Optimization because it is not supported for the current family.
+Info (170189): Fitter placement preparation operations beginning
+Info (170190): Fitter placement preparation operations ending: elapsed time is 00:00:00
+Info (170191): Fitter placement operations beginning
+Info (170137): Fitter placement was successful
+Info (170192): Fitter placement operations ending: elapsed time is 00:00:00
+Info (170193): Fitter routing operations beginning
+Info (170195): Router estimated average interconnect usage is 0% of the available device resources
+    Info (170196): Router estimated peak interconnect usage is 3% of the available device resources in the region that extends from location X10_Y23 to location X20_Y34
+Info (170199): The Fitter performed an Auto Fit compilation.  Optimizations were skipped to reduce compilation time.
+    Info (170201): Optimizations that may affect the design's routability were skipped
+    Info (170200): Optimizations that may affect the design's timing were skipped
+Info (170194): Fitter routing operations ending: elapsed time is 00:00:00
+Info (11888): Total time spent on timing analysis during the Fitter is 0.11 seconds.
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (334003): Started post-fitting delay annotation
+Info (334004): Delay annotation completed successfully
+Info (11218): Fitter post-fit operations ending: elapsed time is 00:00:01
+Warning (169177): 3 pins must meet Intel FPGA requirements for 3.3-, 3.0-, and 2.5-V interfaces. For more information, refer to AN 447: Interfacing Cyclone IV E Devices with 3.3/3.0/2.5-V LVTTL/LVCMOS I/O Systems.
+    Info (169178): Pin CLOCK_50 uses I/O standard 3.3-V LVTTL at R8 File: C:/A9_Quartus/hardware/de0_nano/selftest/rtl/de0_nano_selftest_top.sv Line: 5
+    Info (169178): Pin KEY[0] uses I/O standard 3.3-V LVTTL at J15 File: C:/A9_Quartus/hardware/de0_nano/selftest/rtl/de0_nano_selftest_top.sv Line: 6
+    Info (169178): Pin KEY[1] uses I/O standard 3.3-V LVTTL at E1 File: C:/A9_Quartus/hardware/de0_nano/selftest/rtl/de0_nano_selftest_top.sv Line: 6
+Info (144001): Generated suppressed messages file C:/A9_Quartus/hardware/de0_nano/selftest/quartus/output_files/de0_nano_selftest.fit.smsg
+Info: Quartus Prime Fitter was successful. 0 errors, 3 warnings
+    Info: Peak virtual memory: 5535 megabytes
+    Info: Processing ended: Mon Dec  7 14:28:28 2026
+    Info: Elapsed time: 00:00:04
+    Info: Total CPU time (on all processors): 00:00:05
+
+
++----------------------------+
+; Fitter Suppressed Messages ;
++----------------------------+
+The suppressed messages can be found in C:/A9_Quartus/hardware/de0_nano/selftest/quartus/output_files/de0_nano_selftest.fit.smsg.
+
+

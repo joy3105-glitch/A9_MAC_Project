@@ -1,0 +1,7 @@
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module mac_pipeline
+-- Compiling module de0_nano_mac_top
+-- Compiling module de0_nano_mac_tb
+
+Top level modules:
+	de0_nano_mac_tb

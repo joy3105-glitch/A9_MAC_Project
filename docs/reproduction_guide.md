@@ -1,0 +1,86 @@
+# Hướng dẫn tái lập thực nghiệm
+
+## 1. Môi trường thực nghiệm
+
+- Ubuntu WSL.
+- Python 3.
+- Icarus Verilog.
+- Yosys.
+- ModelSim Altera.
+- Quartus Prime Lite 25.1.
+- OpenLane và SKY130 PDK.
+
+## 2. Mã nguồn chính
+
+Các thư mục python/, rtl/ và tb/ chứa mô hình số học,
+thiết kế MAC và testbench chính thức.
+
+Dữ liệu kiểm thử theo cấu hình C1-C5 nằm trong results/.
+File vectors/rtl_vectors.csv là file đầu vào làm việc
+của testbench, cần được chọn đúng theo cấu hình khảo sát.
+
+## 3. FPGA
+
+Các script FPGA được lưu tại:
+
+- fpga/modelsim/scripts/
+- fpga/quartus/scripts/
+
+Các script được bảo toàn theo môi trường thực nghiệm gốc:
+
+- Windows project: C:/A9_Quartus
+- WSL project: /mnt/c/A9_Quartus
+- ModelSim: /mnt/c/altera/13.1/modelsim_ase/win32aloem
+- Quartus: /mnt/c/altera_lite/25.1std/quartus/bin64
+
+Để tái lập thực nghiệm, chuẩn bị thư mục A9_Quartus
+với cấu trúc:
+
+    A9_Quartus/
+    ├── rtl/
+    ├── tb/
+    ├── vectors/
+    ├── scripts/
+    └── results/
+        ├── reference/
+        └── quartus/
+            └── P0_C2_constrained/
+                └── mac.sdc
+
+Sao chép RTL và testbench từ repository chính.
+Sao chép các vector C1-C5 từ results/ vào vectors/.
+Chọn một bộ vector phù hợp làm vectors/rtl_vectors.csv.
+
+Sao chép các script ModelSim và Quartus vào scripts/.
+Sao chép fpga/reference/ vào results/reference/.
+Sao chép fpga/quartus/constraints/mac.sdc vào
+results/quartus/P0_C2_constrained/mac.sdc.
+
+Điều chỉnh đường dẫn công cụ nếu môi trường cài đặt khác.
+
+Các script lưu trữ chưa được chạy lại từ một môi trường
+clone mới sau khi tổ chức repository.
+
+## 4. ASIC
+
+Physical design sử dụng OpenLane và SKY130.
+
+- Design configurations: asic_physical/designs/
+- Automation scripts: asic_physical/scripts/
+- Official evidence: asic_physical/evidence/
+
+Cần chuẩn bị OpenLane, Docker, PDK và các đường dẫn
+phù hợp với môi trường thực nghiệm trước khi chạy.
+
+Các thư mục runs và database trung gian không được
+lưu trên GitHub.
+
+## 5. Kết quả chính thức
+
+Các bảng kết quả, report, verification log, GDSII,
+gate-level netlist và FPGA programming file được
+liên kết trực tiếp từ README chính.
+
+Không cần chạy lại toàn bộ thực nghiệm để xem
+hoặc phân tích các kết quả đã lưu.
+

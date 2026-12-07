@@ -1,0 +1,62 @@
+Reading C:/altera/13.1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# vsim -do {log -r /*; run -all; quit -f} -c -voptargs=+acc -onfinish exit -wlf de0_nano_selftest.wlf work.de0_nano_selftest_tb 
+# Loading sv_std.std
+# Loading work.de0_nano_selftest_tb
+# Loading work.de0_nano_selftest_top
+# Loading work.mac_selftest_core
+# Loading work.mac_vector_rom
+# Loading work.mac_pipeline
+# log -r /* 
+#  run -all 
+# ================================
+# DE0-NANO MAC P1-C3 SELF-TEST
+# ================================
+# PASS: Reset LED status
+# PASS: Counters cleared after reset
+# ========== RUN 1 ==========
+# PASS: Self-test running
+# PASS: Self-test completed before timeout
+# PASS: 655 output checks
+# FAIL: Zero MAC errors
+# PASS: Correct MAC input count
+# PASS: Correct MAC output count
+# FAIL: PASS status asserted
+# PASS: RUN status cleared
+# FAIL: LED indicates DONE + PASS
+# --------------------------------
+# Vector checks : 655
+# MAC errors    : 171
+# MAC inputs    : 655
+# MAC outputs   : 655
+# LED           : 00001100
+# --------------------------------
+# FAIL: Completion status remains stable
+# ========== RUN 2 ==========
+# PASS: Restart without reset
+# PASS: Self-test completed before timeout
+# PASS: 655 output checks
+# FAIL: Zero MAC errors
+# PASS: Correct MAC input count
+# PASS: Correct MAC output count
+# FAIL: PASS status asserted
+# PASS: RUN status cleared
+# FAIL: LED indicates DONE + PASS
+# --------------------------------
+# Vector checks : 655
+# MAC errors    : 171
+# MAC inputs    : 1310
+# MAC outputs   : 1310
+# LED           : 00001100
+# --------------------------------
+# PASS: Final reset LED status
+# PASS: Final reset clears counters
+# ================================
+# Testbench checks : 23
+# Testbench errors : 7
+# DE0-NANO SELF-TEST: FAIL
+# ================================
+# ** Note: $finish    : ../tb/de0_nano_selftest_tb.sv(252)
+#    Time: 106560 ns  Iteration: 1  Instance: /de0_nano_selftest_tb

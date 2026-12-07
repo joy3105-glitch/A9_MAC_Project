@@ -1,0 +1,16 @@
+Fitter Status : Successful - Mon Dec  7 14:02:24 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : de0_nano_mac
+Top-level Entity Name : de0_nano_mac_top
+Family : Cyclone IV E
+Device : EP4CE22F17C6
+Timing Models : Final
+Total logic elements : 182 / 22,320 ( < 1 % )
+    Total combinational functions : 180 / 22,320 ( < 1 % )
+    Dedicated logic registers : 65 / 22,320 ( < 1 % )
+Total registers : 65
+Total pins : 11 / 154 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 0 / 608,256 ( 0 % )
+Embedded Multiplier 9-bit elements : 1 / 132 ( < 1 % )
+Total PLLs : 0 / 4 ( 0 % )

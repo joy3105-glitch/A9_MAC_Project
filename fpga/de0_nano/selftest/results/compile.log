@@ -1,0 +1,9 @@
+Model Technology ModelSim ALTERA vlog 10.1d Compiler 2012.11 Nov  2 2012
+-- Compiling module mac_pipeline
+-- Compiling module mac_vector_rom
+-- Compiling module mac_selftest_core
+-- Compiling module de0_nano_selftest_top
+-- Compiling module de0_nano_selftest_tb
+
+Top level modules:
+	de0_nano_selftest_tb

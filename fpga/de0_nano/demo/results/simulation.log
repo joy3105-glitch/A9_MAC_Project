@@ -1,0 +1,45 @@
+Reading C:/altera/13.1/modelsim_ase/tcl/vsim/pref.tcl 
+
+# 10.1d
+
+# vsim -do {log -r /*; run -all; quit -f} -c -voptargs=+acc -onfinish exit -wlf de0_nano_mac.wlf work.de0_nano_mac_tb 
+# Loading sv_std.std
+# Loading work.de0_nano_mac_tb
+# Loading work.de0_nano_mac_top
+# Loading work.mac_pipeline
+# log -r /* 
+#  run -all 
+# ==============================
+# DE0-NANO MAC P1-C3 TEST
+# ==============================
+# PASS: LED=0 binary=00000000
+# PASS: LED=0 binary=00000000
+# PASS: button glitch rejected
+# PASS: LED=4 binary=00000100
+# PASS: LED=4 binary=00000100
+# PASS: one operation per press
+# PASS: LED=12 binary=00001100
+# PASS: LED=12 binary=00001100
+# PASS: one operation per press
+# PASS: LED=16 binary=00010000
+# PASS: LED=16 binary=00010000
+# PASS: one operation per press
+# PASS: LED=8 binary=00001000
+# PASS: LED=8 binary=00001000
+# PASS: one operation per press
+# PASS: LED=4 binary=00000100
+# PASS: LED=4 binary=00000100
+# PASS: one operation per press
+# MAC inputs  : 5
+# MAC outputs : 5
+# PASS: LED=0 binary=00000000
+# PASS: LED=4 binary=00000100
+# PASS: LED=4 binary=00000100
+# PASS: one operation per press
+# ==============================
+# Total checks : 22
+# Errors       : 0
+# DE0-NANO TOP-LEVEL TEST: PASS
+# ==============================
+# ** Note: $finish    : ../tb/de0_nano_mac_tb.sv(176)
+#    Time: 9940 ns  Iteration: 1  Instance: /de0_nano_mac_tb

@@ -1,0 +1,23 @@
+=============================================
+C3 VERIFICATION ROM GENERATION
+=============================================
+Vectors       : 655
+ROM depth     : 655
+ROM width     : 29 bits
+Address width : 10 bits
+Memory bits   : 18995
+Clear events  : 100
+A range       : -511 to 510
+B range       : -512 to 508
+Output range  : -128 to 127
+Errors        : 0
+
+FIRST 5 ROM WORDS
+  0: 1B92337F -> (1, -284, -461, 127)
+  1: 00CFF57F -> (0, 51, -11, 127)
+  2: 0F271D7F -> (0, -55, -227, 127)
+  3: 0B46B27F -> (0, -303, -334, 127)
+  4: 0582417F -> (0, 352, -447, 127)
+
+ROM VERIFICATION: PASS
+Output file: /mnt/c/A9_Quartus/hardware/de0_nano/selftest/rom/mac_vectors_C3.hex

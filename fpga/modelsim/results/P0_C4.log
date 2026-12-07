@@ -1,0 +1,21 @@
+# vsim -do {log -r /*; run -all; quit -f} -l results/modelsim_batch/P0_C4.log -c -onfinish exit -wlf results/modelsim_batch/P0_C4.wlf -gOUTPUT_FRAC=4 -gOUTPUT_WIDTH=8 -gACC_FRAC=16 -gACC_WIDTH=27 -gINPUT_FRAC=8 -gINPUT_WIDTH=12 work.mac_python_equivalence_tb 
+# Loading sv_std.std
+# Loading work.mac_python_equivalence_tb
+# Loading work.mac_parameterized
+# log -r /* 
+#  run -all 
+# 
+# ======================================
+# RTL - PYTHON EQUIVALENCE VERIFICATION
+# ======================================
+# INPUT_WIDTH : 12
+# INPUT_FRAC  : 8
+# ACC_WIDTH   : 27
+# ACC_FRAC    : 16
+# OUTPUT_WIDTH: 8
+# OUTPUT_FRAC : 4
+# Total vectors : 655
+# Errors        : 0
+# EQUIVALENCE RESULT: PASS
+# ** Note: $finish    : tb/mac_python_equivalence_tb.sv(166)
+#    Time: 13120 ns  Iteration: 1  Instance: /mac_python_equivalence_tb
