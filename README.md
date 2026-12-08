@@ -265,3 +265,30 @@ All five candidates have antenna violations.
 - [Hướng dẫn tái lập thực nghiệm](docs/reproduction_guide.md)
 
 - [Experimental history](docs/experimental_history.md)
+
+## Final experimental figures
+
+The final figures are generated from
+`results/final_summary.csv`.
+
+All figures are exported as PNG images at 300 DPI.
+
+| Figure group | Directory | Figures |
+|---|---|---:|
+| FPGA Quartus | [FPGA figures](results/final_figures/fpga/) | 5 |
+| ASIC post-layout | [ASIC figures](results/final_figures/asic/) | 5 |
+| Pareto analysis | [Pareto figures](results/final_figures/pareto/) | 5 |
+
+The final Pareto analysis identifies:
+
+- FPGA: 10 Pareto-optimal configurations out of 15.
+- ASIC: 9 Pareto-optimal configurations out of 10
+  multicorner timing-feasible configurations.
+- Cross-platform eligible configurations: 5.
+- Recommended configuration: P1-C3.
+
+Pareto results:
+[pareto_summary.csv](results/final_figures/pareto/pareto_summary.csv).
+
+The ASIC recommendation is for research evaluation,
+not tape-out readiness, due to remaining antenna violations.

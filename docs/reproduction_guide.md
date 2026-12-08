@@ -146,3 +146,26 @@ Questa Altera FPGA Edition:
 
 Configure this path in Quartus EDA Tool Options.
 A valid Questa license is required.
+
+## Final figure generation
+
+Run from the repository root:
+
+```sh
+.venv/bin/python python/build_final_summary.py
+.venv/bin/python python/plot_final_fpga.py
+.venv/bin/python python/plot_final_asic.py
+.venv/bin/python python/plot_final_pareto.py
+
+```
+
+Expected outputs:
+
+- 5 FPGA figures.
+- 5 ASIC post-layout figures.
+- 5 Pareto figures.
+- 1 Pareto summary CSV.
+
+All 15 figures use PNG format at 300 DPI.
+
+Output directory: `results/final_figures/`.
