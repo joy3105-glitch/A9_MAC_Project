@@ -1,4 +1,4 @@
-> Tài liệu lưu trữ quá trình thực nghiệm. Một số bảng và nhận xét phản ánh các giai đoạn sơ bộ. Kết quả chính thức xem tại [README](../README.md).
+> Kết quả FPGA chính: Quartus Cyclone IV E. Kết quả ASIC chính: SKY130 post-layout 15 cấu hình. Tài liệu lịch sử: [experimental_history.md](experimental_history.md).
 
 # A9 – Thiết kế và tối ưu datapath Multiply-Accumulate fixed-point cho FPGA và ASIC
 
@@ -34,10 +34,10 @@ Xây MAC datapath và khảo sát ảnh hưởng của bit-width/pipeline đến
 | Kiến trúc | P0, P1, P2 |
 | Ma trận tổng hợp | 5 cấu hình bit-width × 3 kiến trúc = 15 cấu hình |
 | Xử lý số học | Rounding, truncation, saturation, wrap-around; so sánh sai số bằng Python |
-| FPGA | iCE40 HX8K, tổng hợp và place-and-route |
-| ASIC | SKY130 HD: 15 cấu hình pre-layout và 6 cấu hình physical design, GDSII |
+| FPGA | iCE40 HX8K (tham chiếu); Cyclone IV E EP4CE22F17C6 (chính) |
+| ASIC | SKY130 HD: 15 cấu hình pre-layout và 15 cấu hình physical design, GDSII |
 | Độ chính xác | MAE, MSE, RMSE, Max Error |
-| Chi phí và hiệu năng | LUT4, FF, Carry, cell area, estimated power, Fmax, latency, II |
+| Chi phí và hiệu năng | LE, FF, embedded multiplier, core area, estimated power, Fmax, latency, II; LUT4 và cell area cho khảo sát tham chiếu |
 
 Phạm vi hiện tại không bao gồm MAC array, bộ gia tốc hoàn chỉnh, chế tạo chip hoặc đo công suất thực tế. Các tham số được lựa chọn phục vụ khảo sát, không phải ràng buộc bắt buộc của đề tài.
 
@@ -54,10 +54,15 @@ flowchart TD
     R --> T[RTL verification]
     V --> T
     T --> FPGA[FPGA synthesis and place-and-route]
-    T --> ASIC[ASIC mapping, gate-level verification, STA and power]
+    T --> ASIC[ASIC synthesis and physical design]
+    ASIC --> GDS[GDSII and physical verification]
+    ASIC --> STA[Post-layout STA and power]
+    ASIC --> GLS[Gate-level functional verification]
     E --> P[Accuracy and hardware cost comparison]
     FPGA --> P
-    ASIC --> P
+    GDS --> P
+    STA --> P
+    GLS --> P
     P --> O[Pareto analysis and recommendation]
 ```
 
@@ -72,7 +77,9 @@ Floating-point reference cung cấp kết quả tham chiếu số học; fixed-p
 | SystemVerilog | Thiết kế RTL MAC và testbench |
 | Icarus Verilog | RTL và gate-level simulation |
 | Yosys | Logic synthesis và technology mapping |
-| nextpnr | FPGA place-and-route và timing analysis |
+| nextpnr | FPGA iCE40 place-and-route và timing analysis |
+| Quartus Prime Lite 25.1 | Cyclone IV E synthesis, fitting, STA |
+| ModelSim / Questa | RTL simulation |
 | OpenSTA | ASIC static timing analysis và power estimation |
 | SKY130 HD Liberty | ASIC standard-cell library |
 | Ubuntu/WSL | Môi trường phát triển và thực nghiệm |
@@ -362,743 +369,135 @@ Nguồn dữ liệu:
 
 ## 8. FPGA synthesis và timing
 
-- Target: Lattice iCE40 HX8K.
-- Package: CT256.
-- Flow: Yosys + nextpnr.
-- Target clock frequency: 50 MHz.
+### 8.1. Khảo sát tham chiếu iCE40
 
-### Kết quả FPGA
+Lattice iCE40 HX8K CT256, Yosys + nextpnr, clock mục tiêu 50 MHz. Ba cấu hình C1 đạt timing. Kết quả cũ được bảo toàn trong tài liệu lịch sử và [CSV iCE40](../results/fpga_ice40/fpga_ice40_summary.csv). LUT4 không tương đương trực tiếp với LE.
 
-| Architecture | Config | LUT4 | FF | Carry | Fmax (MHz) | Timing 50 MHz |
-|---|---|---:|---:|---:|---:|---|
-| P0 | C1 | 225 | 24 | 51 | 51.95 | PASS |
-| P0 | C2 | 435 | 28 | 141 | 33.77 | FAIL |
-| P0 | C3 | 580 | 32 | 169 | 29.15 | FAIL |
-| P0 | C4 | 777 | 36 | 196 | 27.72 | FAIL |
-| P0 | C5 | 1176 | 44 | 252 | 24.93 | FAIL |
-| P1 | C1 | 189 | 38 | 61 | 66.08 | PASS |
-| P1 | C2 | 388 | 46 | 156 | 40.50 | FAIL |
-| P1 | C3 | 550 | 54 | 187 | 36.75 | FAIL |
-| P1 | C4 | 708 | 62 | 219 | 30.59 | FAIL |
-| P1 | C5 | 1110 | 78 | 282 | 28.72 | FAIL |
-| P2 | C1 | 189 | 52 | 61 | 66.57 | PASS |
-| P2 | C2 | 388 | 64 | 156 | 38.29 | FAIL |
-| P2 | C3 | 541 | 76 | 187 | 34.45 | FAIL |
-| P2 | C4 | 697 | 88 | 219 | 32.39 | FAIL |
-| P2 | C5 | 1104 | 112 | 282 | 29.22 | FAIL |
+### 8.2. Khảo sát chính Cyclone IV E
 
-![FPGA Fmax](../results/report_figures/fpga_fmax_vs_config.png)
+Quartus Prime Lite 25.1, EP4CE22F17C6, clock 50 MHz (20 ns), I/O delay max 1 ns, min 0 ns cho khảo sát lõi. Các ràng buộc này là điều kiện thực nghiệm. Fmax lấy từ STA sau fitting tại Slow 85°C, không phải đo trên board.
 
-P1 và P2 cải thiện Fmax so với P0 tại các cấu hình
-bit-width đã khảo sát.
+| Config | LE | FF | Multiplier 9-bit | Fmax (MHz) | Timing 50 MHz |
+| --- | --- | --- | --- | --- | --- |
+| P0-C1 | 73 | 24 | 1 | 81.79 | PASS |
+| P0-C2 | 183 | 28 | 1 | 58.85 | PASS |
+| P0-C3 | 204 | 32 | 2 | 54.61 | PASS |
+| P0-C4 | 223 | 36 | 2 | 55.21 | PASS |
+| P0-C5 | 263 | 44 | 2 | 53.93 | PASS |
+| P1-C1 | 80 | 38 | 1 | 116.71 | PASS |
+| P1-C2 | 182 | 46 | 1 | 76.95 | PASS |
+| P1-C3 | 202 | 54 | 2 | 72.93 | PASS |
+| P1-C4 | 224 | 62 | 2 | 70.86 | PASS |
+| P1-C5 | 281 | 78 | 2 | 67.49 | PASS |
+| P2-C1 | 94 | 40 | 1 | 120.44 | PASS |
+| P2-C2 | 200 | 48 | 1 | 74.31 | PASS |
+| P2-C3 | 224 | 56 | 2 | 74.48 | PASS |
+| P2-C4 | 249 | 64 | 2 | 66.23 | PASS |
+| P2-C5 | 303 | 80 | 2 | 63.77 | PASS |
 
-Tăng pipeline depth làm tăng số lượng flip-flops,
-trong khi LUT4 và Fmax phụ thuộc vào cấu trúc datapath
-và kết quả technology mapping.
+15/15 compilation và timing PASS. ModelSim: 15/15 PASS, 9825 checks, 0 errors. Pipeline tăng Fmax so với P0 ở cùng bit-width; P2 không luôn nhanh hơn P1.
 
-Timing FAIL biểu thị thiết kế chưa đáp ứng ràng buộc
-50 MHz, không phải lỗi kiểm chứng chức năng.
+Nguồn: [Quartus summary](../fpga/quartus/results/quartus_summary.csv), [reports](../fpga/quartus/reports/), [ModelSim](../fpga/modelsim/results/summary.csv).
 
-Kết quả chi tiết:
-[fpga_ice40_summary.csv](../results/fpga_ice40/fpga_ice40_summary.csv).
+## 9. DE0-Nano
 
-## 9. ASIC synthesis, STA và Power (Pre-layout)
+Hai project sử dụng P1-C3 (input 10/6, product 20/12, accumulator 23/12, output 8/4).
 
-- Technology: SKY130 HD.
-- Liberty corner: TT.
-- Synthesis: Yosys technology mapping.
-- Static timing analysis: OpenSTA.
-- Target clock frequency: 50 MHz.
+Demo: KEY0 reset, KEY1 thực hiện phép MAC tiếp theo. Các cặp (0.5,0.5), (1,0.5), (0.5,0.5), (-0.5,1) cho kết quả tích lũy 0.25, 0.75, 1, 0.5; mã LED 4, 12, 16, 8.
 
-### 9.1. ASIC area và timing
+Self-test: ROM 655 vector, FSM, MAC, comparator, counters và LED. LED0 running, LED1 PASS, LED2 FAIL, LED3 done. PASS dự kiến LED1 và LED3 sáng. FSM kiểm tra tuần tự, không đo throughput streaming.
 
-| Architecture | Config | Cell count | FF | Area (um2) | Estimated Fmax (MHz) |
-|---|---|---:|---:|---:|---:|
-| P0 | C1 | 392 | 24 | 3404.52 | 176.37 |
-| P0 | C2 | 724 | 28 | 5763.03 | 99.30 |
-| P0 | C3 | 951 | 32 | 7647.33 | 82.30 |
-| P0 | C4 | 1273 | 36 | 9964.56 | 76.63 |
-| P0 | C5 | 2035 | 44 | 15172.05 | 72.05 |
-| P1 | C1 | 371 | 38 | 2904.04 | 141.84 |
-| P1 | C2 | 697 | 46 | 5154.94 | 83.68 |
-| P1 | C3 | 947 | 54 | 6877.85 | 70.67 |
-| P1 | C4 | 1255 | 62 | 8845.98 | 62.85 |
-| P1 | C5 | 1955 | 78 | 13857.04 | 52.11 |
-| P2 | C1 | 397 | 52 | 3294.41 | 144.30 |
-| P2 | C2 | 741 | 64 | 5612.88 | 87.11 |
-| P2 | C3 | 994 | 76 | 7483.43 | 74.74 |
-| P2 | C4 | 1291 | 88 | 9519.13 | 66.05 |
-| P2 | C5 | 2007 | 112 | 14742.89 | 50.43 |
+Cả hai đã có mô phỏng chức năng và SOF. Kiểm chứng board vật lý chưa xác nhận. Tài nguyên toàn hệ thống không tương đương tài nguyên lõi MAC.
 
-![ASIC area](../results/report_figures/asic_area_vs_config.png)
+Nguồn: [Demo](../fpga/de0_nano/demo/), [Self-test](../fpga/de0_nano/selftest/).
 
-ASIC mapped-netlist STA tại chu kỳ clock 20 ns:
+### 9.1. Hardware resource và timing
 
-- 15/15 configurations đáp ứng setup timing.
-- Total Negative Slack (TNS) = 0.
-- P1 có standard-cell area nhỏ nhất tại cả năm
-  cấu hình bit-width.
-- P0 có estimated register-to-register Fmax cao hơn
-  P1 và P2 trong các cấu hình khảo sát.
-
-ASIC area là tổng diện tích standard cells,
-không phải diện tích physical core.
-
-ASIC Fmax được ước tính từ register-to-register timing
-trên mapped netlist, không phải signoff Fmax.
-
-Nguồn dữ liệu:
-
-- [ASIC synthesis summary](../results/asic_sky130_filtered/asic_sky130_summary.csv)
-- [ASIC timing reports](../results/asic_sky130_filtered/timing/)
-
-### 9.2. ASIC Power estimation
-
-Công suất được ước tính bằng OpenSTA trên mapped netlist
-với thông tin power từ SKY130 HD Liberty.
-
-Điều kiện thực nghiệm:
-
-| Parameter | Value |
-|---|---|
-| Clock frequency | 50 MHz |
-| Data input activity | 0.1 |
-| Data input duty | 0.5 |
-| valid_in | Active |
-| Reset | Inactive |
-| Method | Vectorless pre-layout |
-
-Các thành phần công suất:
-
-- Internal power.
-- Switching power.
-- Leakage power.
-- Total power.
-
-### Kết quả Total Power
-
-Đơn vị: mW.
-
-| Config | P0 | P1 | P2 |
+| Metric | MAC P1-C3 | Demo | Self-test |
 |---|---:|---:|---:|
-| C1 | 0.387284 | 0.163406 | 0.172210 |
-| C2 | 0.938721 | 0.356497 | 0.281139 |
-| C3 | 1.278021 | 0.548259 | 0.419408 |
-| C4 | 1.813159 | 0.669364 | 0.554990 |
-| C5 | 2.733248 | 1.077934 | 0.836512 |
+| Logic elements | 202 | 182 | 296 |
+| Registers | 54 | 65 | 114 |
+| Multiplier 9-bit elements | 2 | 1 | 2 |
+| Memory bits | 0 | 0 | 18995 |
+| Fmax Slow 85 C (MHz) | 72.93 | 75.10 | 71.61 |
+| Fmax Slow 0 C (MHz) | 82.20 | 83.87 | 80.57 |
+| Fitter status | PASS | PASS | PASS |
+| SOF file | - | 688 KB | 688 KB |
+| Physical board verification | - | Pending | Pending |
 
-![ASIC Power vs bit-width](../results/ppa_plots/asic_power_vs_bitwidth.png)
+Fmax la ket qua STA sau fitting, khong phai
+tan so do truc tiep tren board.
 
-Trong điều kiện switching activity và clock frequency
-đã chọn, P1 và P2 có estimated total power thấp hơn P0.
+## 10. ASIC pre-layout
 
-P1 có công suất thấp nhất tại C1.
-P2 có công suất thấp nhất tại C2–C5.
+Giữ kết quả technology mapping SKY130 HD của 15 cấu hình làm tham chiếu. Standard-cell area không tương đương physical core area. Xem [PPA sơ bộ](../results/ppa_summary.csv) và tài liệu lịch sử.
 
-Kết quả là công suất ước tính trước physical implementation,
-không phải công suất đo thực tế.
+## 11. ASIC physical design và post-layout
 
-Nguồn dữ liệu:
+OpenLane 1.0.2, SKY130A, sky130_fd_sc_hd, clock 20 ns, core utilization target 40%, placement density target 0.45. Flow: synthesis, floorplan, placement, CTS, routing, extraction, GDSII và verification.
 
-- [ASIC Power summary](../results/asic_sky130_filtered/power/asic_power_summary.csv)
-- [ASIC Power reports](../results/asic_sky130_filtered/power/)
+| Config | Core area (um²) | Power at 50 MHz (mW) | Estimated Fmax (MHz) | Multicorner 50 MHz | Antenna pins |
+| --- | --- | --- | --- | --- | --- |
+| P0-C1 | 11861.38 | 0.567 | 103.09 | PASS | 0 |
+| P0-C2 | 21620.74 | 1.540 | 73.10 | FAIL | 1 |
+| P0-C3 | 28547.38 | 2.780 | 68.97 | FAIL | 1 |
+| P0-C4 | 37399.62 | 3.330 | 64.81 | FAIL | 1 |
+| P0-C5 | 58796.39 | 5.580 | 65.49 | FAIL | 1 |
+| P1-C1 | 10887.94 | 0.354 | 124.84 | PASS | 0 |
+| P1-C2 | 18768.00 | 0.641 | 115.21 | PASS | 0 |
+| P1-C3 | 25689.64 | 0.872 | 100.10 | PASS | 1 |
+| P1-C4 | 32618.78 | 1.140 | 96.62 | PASS | 2 |
+| P1-C5 | 53388.70 | 2.040 | 85.25 | FAIL | 3 |
+| P2-C1 | 11861.38 | 0.338 | 185.53 | PASS | 0 |
+| P2-C2 | 20234.41 | 0.597 | 125.00 | PASS | 0 |
+| P2-C3 | 27552.68 | 0.724 | 116.41 | PASS | 1 |
+| P2-C4 | 35223.78 | 0.935 | 121.80 | PASS | 1 |
+| P2-C5 | 56168.87 | 1.610 | 115.07 | PASS | 5 |
 
-## 10. PPA/Fmax/latency comparison (Pre-layout ASIC)
+15/15 GDSII và gate-level functional PASS (9825 checks, 0 errors). Typical timing 15/15 PASS, multicorner 10/15 PASS tại 50 MHz. Routing DRC, Magic DRC và LVS: 0 lỗi theo báo cáo. Antenna-free: 5/15. Fmax ước lượng bằng period sweep tại TT 25°C 1.8 V, I/O delay 4 ns; không phải multicorner signoff. Power ước lượng tại 50 MHz. Không có SDF timing simulation. CVC/ERC và KLayout DRC chưa xác nhận đầy đủ; chưa sẵn sàng tape-out.
 
-Bảng tổng hợp 15 cấu hình bao gồm:
+Nguồn: [ASIC final summary](../asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv), [evidence](../asic_physical/evidence/).
 
-- Numerical error: MAE, MSE, RMSE, Max Error.
-- FPGA resources: LUT4, FF, Carry.
-- FPGA Fmax và timing status.
-- ASIC standard-cell count và area.
-- ASIC estimated internal, switching, leakage và total power.
-- ASIC setup slack và estimated register-to-register Fmax.
-- Latency và initiation interval.
+## 12. Tổng hợp kết quả cuối cùng
 
-Bảng kết quả:
-[ppa_summary.csv](../results/ppa_summary.csv).
+| Config | MAE | FPGA LE | FPGA Fmax (MHz) | ASIC core area (um²) | ASIC power (mW) | ASIC Fmax (MHz) |
+| --- | --- | --- | --- | --- | --- | --- |
+| P0-C1 | 0.099481 | 73 | 81.79 | 11861.38 | 0.567 | 103.09 |
+| P0-C2 | 0.028077 | 183 | 58.85 | 21620.74 | 1.540 | 73.10 |
+| P0-C3 | 0.016526 | 204 | 54.61 | 28547.38 | 2.780 | 68.97 |
+| P0-C4 | 0.015649 | 223 | 55.21 | 37399.62 | 3.330 | 64.81 |
+| P0-C5 | 0.015588 | 263 | 53.93 | 58796.39 | 5.580 | 65.49 |
+| P1-C1 | 0.099481 | 80 | 116.71 | 10887.94 | 0.354 | 124.84 |
+| P1-C2 | 0.028077 | 182 | 76.95 | 18768.00 | 0.641 | 115.21 |
+| P1-C3 | 0.016526 | 202 | 72.93 | 25689.64 | 0.872 | 100.10 |
+| P1-C4 | 0.015649 | 224 | 70.86 | 32618.78 | 1.140 | 96.62 |
+| P1-C5 | 0.015588 | 281 | 67.49 | 53388.70 | 2.040 | 85.25 |
+| P2-C1 | 0.099481 | 94 | 120.44 | 11861.38 | 0.338 | 185.53 |
+| P2-C2 | 0.028077 | 200 | 74.31 | 20234.41 | 0.597 | 125.00 |
+| P2-C3 | 0.016526 | 224 | 74.48 | 27552.68 | 0.724 | 116.41 |
+| P2-C4 | 0.015649 | 249 | 66.23 | 35223.78 | 0.935 | 121.80 |
+| P2-C5 | 0.015588 | 303 | 63.77 | 56168.87 | 1.610 | 115.07 |
 
-### 10.1. Latency và throughput
+Nguồn: [final_summary.csv](../results/final_summary.csv), 15 cấu hình, 50 trường; tái tạo bằng `python3 python/build_final_summary.py`.
 
-| Architecture | Latency (cycles) | II (cycles) |
-|---|---:|---:|
-| P0 | 1 | 1 |
-| P1 | 2 | 1 |
-| P2 | 3 | 1 |
+P0/P1/P2 có latency 1/2/3 chu kỳ (20/40/60 ns tại 50 MHz), II=1, throughput lý thuyết 50 MMAC/s khi timing đáp ứng và dữ liệu liên tục. Tăng bit-width giảm sai số nhưng tăng chi phí; lợi ích độ chính xác giảm dần từ C3 đến C5 với output Q4.4 cố định.
 
-Throughput lý thuyết:
+## 13. Pareto
 
-$$
-Throughput = \frac{F_{clk}}{II}
-$$
+[FPGA Pareto](../fpga/quartus/results/quartus_pareto.csv): 12/15 cấu hình không bị chi phối theo tiêu chí đã chọn. P2-C2, P2-C4, P2-C5 bị chi phối bởi P1 tương ứng. ASIC Pareto post-layout và đồ thị cuối cùng chưa cập nhật; không dùng Pareto pre-layout thay thế.
 
-Latency theo thời gian:
+## 14. Đề xuất cấu hình
 
-$$
-Latency = \frac{Latency_{cycles}}{F_{clk}}
-$$
+Tiêu chí khảo sát: MAE <= 0.02, functional PASS, FPGA và ASIC multicorner timing PASS tại 50 MHz. Ngưỡng MAE không phải yêu cầu bắt buộc của giảng viên.
 
-P1 và P2 tăng latency theo số chu kỳ nhưng vẫn duy trì
-II = 1, cho phép tiếp nhận một bộ toán hạng mỗi chu kỳ
-trong điều kiện streaming liên tục.
+Ứng viên: P1-C3, P1-C4, P2-C3, P2-C4, P2-C5.
 
-### 10.2. FPGA và ASIC comparison
+P1-C3 có LE và core area nhỏ nhất trong nhóm, là phương án cân bằng. P2-C3 ưu tiên power ASIC thấp hơn; P2-C4 ưu tiên Fmax ASIC; P2-C5 ưu tiên MAE. Cả năm còn antenna violations. Đây không phải lựa chọn tối ưu cho mọi ứng dụng hoặc chứng nhận tape-out.
 
-![FPGA vs ASIC Fmax](../results/ppa_plots/fpga_vs_asic_fmax.png)
+## 15. Repository và tái lập
 
-Kết quả khảo sát cho thấy hiệu quả của pipeline phụ thuộc
-vào công nghệ triển khai và cấu trúc datapath.
+Xem [README](../README.md), [reproduction guide](reproduction_guide.md) và [tài liệu lịch sử](experimental_history.md). Không cần chạy lại synthesis để tạo final_summary.csv. Fresh clone reproduction chưa xác nhận đầy đủ.
 
-Pipeline cải thiện Fmax trên FPGA iCE40 trong các cấu hình
-khảo sát, nhưng không làm tăng estimated register-to-register
-Fmax trên ASIC SKY130 HD so với P0.
+## 16. Giới hạn và công việc còn lại
 
-FPGA Fmax và ASIC Fmax được xác định bằng các flow khác nhau,
-do đó cần xem xét điều kiện thực nghiệm khi so sánh.
-
-Cần lưu ý rằng vị trí thanh ghi khác nhau có thể làm đường nhân thuộc nhóm input-to-register ở P0/P1 nhưng thuộc nhóm register-to-register ở P2. Do đó, chỉ tiêu register-to-register Fmax chưa nhất thiết bao phủ cùng các đường dữ liệu giữa các kiến trúc. Cần rà soát các nhóm timing path trước khi kết luận nguyên nhân chênh lệch hoặc hiệu quả pipeline trên ASIC.
-
-### 10.3. Accuracy và hardware cost
-
-![ASIC area vs MAE](../results/ppa_plots/asic_area_vs_mae.png)
-
-![ASIC power vs MAE](../results/ppa_plots/asic_power_vs_mae.png)
-
-Tăng bit-width làm giảm numerical error nhưng đồng thời
-làm tăng tài nguyên FPGA, ASIC area và estimated power.
-
-Mức cải thiện sai số từ C3 đến C5 nhỏ hơn đáng kể
-so với mức cải thiện từ C1 đến C3.
-
-### 10.4. Pareto analysis
-
-ASIC Pareto analysis sử dụng bốn tiêu chí:
-
-- Minimize MAE.
-- Minimize standard-cell area.
-- Minimize estimated total power.
-- Maximize estimated register-to-register Fmax.
-
-Kết quả: 15/15 cấu hình không bị chi phối theo
-bốn tiêu chí đã chọn.
-
-![ASIC Pareto candidates](../results/ppa_plots/asic_pareto_candidates.png)
-
-Biểu đồ biểu diễn hai trục area và Fmax của các ứng viên
-được xác định bằng bốn tiêu chí Pareto.
-
-Việc một cấu hình thuộc Pareto frontier không có nghĩa
-cấu hình đó tối ưu đối với mọi mục tiêu thiết kế.
-
-Với bộ tiêu chí hiện tại, Pareto không loại bỏ cấu hình nào trong 15 cấu hình. Việc chọn cấu hình cuối cùng cần thêm ràng buộc ứng dụng; kết quả cũng phụ thuộc vào phương pháp ước lượng timing và power.
-
-Nguồn dữ liệu:
-[asic_pareto_summary.csv](../results/asic_pareto_summary.csv).
-
-## 11. Preliminary optimization recommendation
-
-Các cấu hình được lựa chọn dựa trên sự đánh đổi giữa
-độ chính xác, tài nguyên phần cứng, diện tích,
-công suất và hiệu năng.
-
-Với điều kiện khảo sát MAE <= 0.02,
-có 9/15 cấu hình đáp ứng ngưỡng sai số.
-
-| Objective | Configuration | Result |
-|---|---|---:|
-| Minimum ASIC area | P1-C3 | 6877.85 um2 |
-| Minimum ASIC power | P2-C3 | 0.419408 mW |
-| Maximum ASIC estimated Fmax | P0-C3 | 82.30 MHz |
-| Maximum FPGA Fmax | P1-C3 | 36.75 MHz |
-| Minimum latency cycles | P0-C3/C4/C5 | 1 cycle |
-| Minimum MAE | P0/P1/P2-C5 | 0.015588 |
-
-### So sánh các kiến trúc tại C3
-
-| Metric | P0-C3 | P1-C3 | P2-C3 |
-|---|---:|---:|---:|
-| Input width (bit) | 10 | 10 | 10 |
-| Input fractional bits | 6 | 6 | 6 |
-| Accumulator width (bit) | 23 | 23 | 23 |
-| MAE | 0.016526 | 0.016526 | 0.016526 |
-| RMSE | 0.019580 | 0.019580 | 0.019580 |
-| FPGA LUT4 | 580 | 550 | 541 |
-| FPGA FF | 32 | 54 | 76 |
-| FPGA Fmax (MHz) | 29.15 | 36.75 | 34.45 |
-| ASIC area (um2) | 7647.33 | 6877.85 | 7483.43 |
-| ASIC power (mW) | 1.278021 | 0.548259 | 0.419408 |
-| ASIC estimated Fmax (MHz) | 82.30 | 70.67 | 74.74 |
-| Latency (cycles) | 1 | 2 | 3 |
-| II (cycles) | 1 | 1 | 1 |
-
-P1-C3 là ứng viên cân bằng giữa độ chính xác,
-ASIC area và FPGA Fmax trong nhóm cấu hình
-đáp ứng MAE <= 0.02.
-
-P2-C3 phù hợp với mục tiêu giảm estimated ASIC power.
-
-P0-C3 phù hợp với mục tiêu giảm latency theo chu kỳ
-và tăng estimated ASIC register-to-register Fmax.
-
-Ngưỡng MAE <= 0.02 được sử dụng làm điều kiện khảo sát
-lựa chọn cấu hình, không phải ràng buộc chính thức
-của đề tài.
-
-Việc lựa chọn kiến trúc phụ thuộc vào các yêu cầu
-và ràng buộc cụ thể của ứng dụng.
-
-P1-C3 đạt FPGA Fmax 36.75 MHz, chưa đáp ứng mục tiêu khảo sát 50 MHz. Nếu đồng thời yêu cầu MAE <= 0.02 và FPGA Fmax >= 50 MHz thì không có cấu hình nào trong ma trận hiện tại đáp ứng cả hai. Các đề xuất trên vì vậy là lựa chọn sơ bộ theo từng tiêu chí, không phải kết luận tối ưu chung.
-
-Kết quả chi tiết:
-[optimization_recommendation.csv](../results/optimization_recommendation.csv).
-
-## 12. Cấu trúc dự án
-
-```text
-A9_MAC_Project/
-├── python/
-│   ├── numeric_spec.py
-│   ├── golden_model.py
-│   ├── verify_results.py
-│   ├── generate_rtl_vectors.py
-│   ├── error_analysis.py
-│   ├── bitwidth_sweep.py
-│   ├── fractional_sweep.py
-│   ├── rounding_sweep.py
-│   ├── overflow_sweep.py
-│   ├── summarize_asic_power.py
-│   ├── build_ppa_summary.py
-│   ├── plot_ppa_pareto.py
-│   └── select_optimal_config.py
-├── rtl/
-│   ├── mac_parameterized.sv
-│   ├── mac_pipeline.sv
-│   └── mac_pipeline2.sv
-├── tb/
-├── vectors/
-├── scripts/
-│   ├── run_fpga_ice40_sweep.sh
-│   ├── run_asic_sky130_sweep.sh
-│   ├── run_asic_p0_equivalence.sh
-│   ├── run_asic_p1_equivalence.sh
-│   ├── run_asic_p2_equivalence.sh
-│   ├── run_asic_sta_sweep.sh
-│   ├── run_asic_power_sweep.sh
-│   └── sta/
-├── asic_physical/
-│   ├── designs/
-│   ├── scripts/
-│   └── evidence/
-│       ├── layouts/
-│       ├── netlists/
-│       ├── reports/
-│       ├── summary/
-│       └── verification/
-├── liberty/
-├── results/
-│   ├── fpga_ice40/
-│   ├── asic_sky130_filtered/
-│   │   ├── timing/
-│   │   └── power/
-│   ├── ppa_plots/
-│   ├── report_figures/
-│   ├── bitwidth_sweep.csv
-│   ├── fractional_sweep.csv
-│   ├── rounding_sweep.csv
-│   ├── overflow_sweep.csv
-│   ├── ppa_summary.csv
-│   ├── asic_pareto_summary.csv
-│   └── optimization_recommendation.csv
-└── README.md
-```
-
-Sơ đồ trên thể hiện các thành phần chính của dự án.
-
-## 13. Hướng dẫn tái lập thực nghiệm
-
-Các lệnh được thực hiện từ thư mục gốc dự án.
-
-### 13.1. Python environment
-
-```bash
-python3 -m venv .venv
-source .venv/bin/activate
-pip install matplotlib
-```
-
-### 13.2. Reference model
-
-```bash
-python3 python/numeric_spec.py
-python3 python/golden_model.py
-python3 python/verify_results.py
-```
-
-### 13.3. Numerical error analysis
-
-```bash
-python3 python/error_analysis.py
-python3 python/bitwidth_sweep.py
-python3 python/fractional_sweep.py
-python3 python/rounding_sweep.py
-python3 python/overflow_sweep.py
-```
-
-### 13.4. FPGA synthesis và timing
-
-Yêu cầu Yosys, nextpnr-ice40 và các công cụ
-hỗ trợ FPGA iCE40.
-
-```bash
-bash scripts/run_fpga_ice40_sweep.sh
-```
-
-### 13.5. ASIC synthesis
-
-Yêu cầu Yosys và SKY130 HD Liberty tương ứng.
-
-```bash
-bash scripts/run_asic_sky130_sweep.sh
-```
-
-### 13.6. ASIC gate-level verification
-
-Yêu cầu mapped netlists, standard-cell simulation models
-và verification vectors tương ứng.
-
-```bash
-bash scripts/run_asic_p0_equivalence.sh
-bash scripts/run_asic_p1_equivalence.sh
-bash scripts/run_asic_p2_equivalence.sh
-```
-
-### 13.7. ASIC static timing analysis
-
-Yêu cầu Docker, OpenSTA, mapped netlists và Liberty.
-
-```bash
-bash scripts/run_asic_sta_sweep.sh
-```
-
-### 13.8. ASIC Power estimation
-
-```bash
-bash scripts/run_asic_power_sweep.sh
-python3 python/summarize_asic_power.py
-```
-
-### 13.9. PPA, Pareto và optimization
-
-```bash
-python3 python/build_ppa_summary.py
-python3 python/plot_ppa_pareto.py
-python3 python/select_optimal_config.py
-```
-
-Các flow synthesis, verification, STA và Power cần
-được cấu hình đúng thư viện công nghệ, công cụ,
-đường dẫn và dữ liệu đầu vào tương ứng.
-
-Các bảng tổng hợp và biểu đồ đã lưu trong `results/`
-có thể được xem trực tiếp mà không cần chạy lại synthesis.
-
-## 14. Giới hạn thực nghiệm
-
-- Numerical error phụ thuộc vào tập dữ liệu,
-  độ dài chuỗi MAC và fixed-point format.
-- Output được giữ cố định ở Q4.4 trong các khảo sát
-  bit-width và fractional bits.
-- Rounding, truncation và saturation được so sánh
-  về numerical error; chưa có đánh giá hardware cost
-  riêng cho từng chế độ.
-- FPGA Fmax được xác định từ kết quả place-and-route
-  trên iCE40 HX8K.
-- ASIC area và timing được đánh giá trên mapped netlist
-  với SKY130 HD TT Liberty.
-- ASIC Fmax là estimated register-to-register Fmax,
-  chưa phải physical signoff Fmax.
-- ASIC Power sử dụng vectorless switching activity
-  giả định tại 50 MHz, chưa bao gồm đầy đủ ảnh hưởng
-  của parasitics và physical implementation.
-- Chưa đánh giá FPGA Power.
-- P1-C3 chưa đáp ứng timing 50 MHz trên FPGA iCE40.
-- Pareto và optimization recommendation phụ thuộc
-  vào tập tiêu chí và ràng buộc thiết kế được lựa chọn.
-
-## 15. Kết quả thực hiện
-
-| Nội dung | Kết quả |
-|---|---|
-| Reference arithmetic model | Floating-point và fixed-point golden model |
-| Parameterized RTL MAC | P0, P1 và P2 |
-| Bit-width configurations | C1–C5 |
-| Fractional-bit configurations | F1–F5 |
-| Truncation, rounding, saturation | Numerical error analysis |
-| Verification vectors | 655 vectors cho mỗi cấu hình kiểm chứng |
-| RTL verification | 15/15 configurations PASS |
-| ASIC gate-level verification | 15/15 configurations PASS |
-| FPGA synthesis và timing | 15 configurations |
-| ASIC synthesis và STA | 15 configurations |
-| ASIC Power estimation | 15 configurations |
-| ASIC Physical Design | 6 representative configurations |
-| GDSII generation | 6/6 configurations |
-| Post-layout functional verification | 3930 checks, 0 errors |
-| Post-layout PPA/Fmax | 6 configurations |
-| PPA/Fmax/latency comparison | Bảng tổng hợp 15 configurations |
-| Pareto analysis | MAE, area, power và estimated Fmax |
-| Optimization recommendation | Lựa chọn theo từng mục tiêu thiết kế |
-
-Mã nguồn, testbench, verification vectors, synthesis reports,
-timing reports, power reports, bảng số liệu và biểu đồ
-được lưu trong các thư mục tương ứng của dự án.
-
-### Đối chiếu tiến độ theo các mốc đề tài
-
-| Mốc | Nội dung | Trạng thái hiện tại |
-|---|---|---|
-| Tuần 2 | Numeric specification | Đã có đặc tả và mô hình số học |
-| Tuần 5 | MAC baseline | Đã có RTL và kiểm chứng |
-| Tuần 8 | Parameter sweep | Đã có kết quả bit-width, fractional bits, pipeline và khảo sát số học |
-| Tuần 11 | FPGA/ASIC metrics | Đã có kết quả tổng hợp, timing và ASIC power ước lượng |
-| Tuần 15 | Optimization recommendation | Đã có đề xuất sơ bộ, cần rà soát và hoàn thiện |
-
-### Nội dung tiếp tục thực hiện
-
-- Rà soát điều kiện thực nghiệm và khả năng tái lập kết quả.
-- Triển khai và kiểm chứng MAC trên board FPGA DE0-Nano.
-- Hoàn thiện tiêu chí lựa chọn cấu hình và kết luận đánh đổi accuracy – hardware cost – performance.
-- Hoàn thiện báo cáo đồ án, cơ sở lý thuyết và tài liệu tham khảo.
-
-## 16. ASIC Physical Design và GDSII
-
-### 16.1. Experimental setup
-
-| Parameter | Value |
-|---|---|
-| Technology | SKY130A |
-| Standard-cell library | sky130_fd_sc_hd |
-| Flow | OpenLane 1.0.2 |
-| Clock period | 20 ns |
-| Clock frequency | 50 MHz |
-| Core utilization target | 40% |
-| Placement density target | 0.45 |
-| Typical corner | TT, 25 C, 1.8 V |
-| Input/output delay | 4 ns |
-
-### 16.2. Experimental scope
-
-ASIC synthesis và pre-layout evaluation được thực hiện
-trên toàn bộ 15 cấu hình.
-
-Physical Design được thực hiện trên 6 cấu hình đại diện:
-
-- Pipeline sweep: P0-C2, P1-C2, P2-C2.
-- Bit-width sweep: P1-C1, P1-C2, P1-C3, P1-C5.
-- P1-C3: ứng viên khuyến nghị tối ưu sơ bộ.
-
-### 16.3. RTL-to-GDSII flow
-
-RTL synthesis, floorplan, placement, clock tree synthesis,
-routing, parasitic extraction, GDSII generation,
-physical verification và post-layout analysis.
-
-### 16.4. GDSII deliverables
-
-| Config | Layout |
-|---|---|
-| P0-C2 | [GDSII](../asic_physical/evidence/layouts/P0_C2/mac_parameterized.gds) |
-| P1-C1 | [GDSII](../asic_physical/evidence/layouts/P1_C1/mac_pipeline.gds) |
-| P1-C2 | [GDSII](../asic_physical/evidence/layouts/P1_C2/mac_pipeline.gds) |
-| P1-C3 | [GDSII](../asic_physical/evidence/layouts/P1_C3/mac_pipeline.gds) |
-| P1-C5 | [GDSII](../asic_physical/evidence/layouts/P1_C5/mac_pipeline.gds) |
-| P2-C2 | [GDSII](../asic_physical/evidence/layouts/P2_C2/mac_pipeline2.gds) |
-
-### 16.5. Post-layout PPA
-
-| Config | MAE | Core area (um2) | Power (mW) | Estimated Fmax (MHz) | Latency (cycles) |
-|---|---:|---:|---:|---:|---:|
-| P0-C2 | 0.028077 | 21620.74 | 1.540 | 73.10 | 1 |
-| P1-C1 | 0.099481 | 10887.94 | 0.354 | 124.84 | 2 |
-| P1-C2 | 0.028077 | 18768.00 | 0.641 | 115.21 | 2 |
-| P1-C3 | 0.016526 | 25689.64 | 0.872 | 100.10 | 2 |
-| P1-C5 | 0.015588 | 53388.70 | 2.040 | 85.25 | 2 |
-| P2-C2 | 0.028077 | 20234.41 | 0.597 | 125.00 | 3 |
-
-Core area là diện tích vùng core vật lý,
-khác với standard-cell area trước layout.
-
-Power được ước tính tại 50 MHz, không phải
-công suất đo thực tế hoặc công suất tại Fmax.
-
-Fmax được ước tính bằng clock-period sweep trên
-final netlist và SPEF tại TT corner, với I/O delay
-cố định 4 ns và setup/hold slack không âm.
-
-
-### 16.6. Latency and throughput
-
-| Config | Minimum tested period (ns) | Latency (ns) | II | Throughput (MMAC/s) |
-|---|---:|---:|---:|---:|
-| P0-C2 | 13.68 | 13.68 | 1 | 73.10 |
-| P1-C1 | 8.01 | 16.02 | 1 | 124.84 |
-| P1-C2 | 8.68 | 17.36 | 1 | 115.21 |
-| P1-C3 | 9.99 | 19.98 | 1 | 100.10 |
-| P1-C5 | 11.73 | 23.46 | 1 | 85.25 |
-| P2-C2 | 8.00 | 24.00 | 1 | 125.00 |
-
-Các giá trị trên được tính tại Fmax ước tính
-trong điều kiện streaming liên tục.
-
-### 16.7. Post-layout functional verification
-
-| Config | Checks | Errors | Result |
-|---|---:|---:|---|
-| P0-C2 | 655 | 0 | PASS |
-| P1-C1 | 655 | 0 | PASS |
-| P1-C2 | 655 | 0 | PASS |
-| P1-C3 | 655 | 0 | PASS |
-| P1-C5 | 655 | 0 | PASS |
-| P2-C2 | 655 | 0 | PASS |
-| Total | 3930 | 0 | PASS |
-
-Kiểm chứng sử dụng final gate-level netlist,
-SKY130 simulation models và golden model vectors.
-
-Đây là functional simulation, không phải
-SDF-annotated timing simulation.
-
-### 16.8. Physical verification
-
-| Config | Magic DRC errors | LVS errors | Antenna pin violations | TT timing 50 MHz | Multi-corner timing 50 MHz |
-|---|---:|---:|---:|---|---|
-| P0-C2 | 0 | 0 | 1 | PASS | FAIL |
-| P1-C1 | 0 | 0 | 0 | PASS | PASS |
-| P1-C2 | 0 | 0 | 0 | PASS | PASS |
-| P1-C3 | 0 | 0 | 1 | PASS | PASS |
-| P1-C5 | 0 | 0 | 3 | PASS | FAIL |
-| P2-C2 | 0 | 0 | 0 | PASS | PASS |
-
-CVC/ERC và KLayout DRC chưa được xác nhận hoàn tất.
-
-Fmax tại TT corner không phải multi-corner signoff Fmax.
-
-Kết quả phục vụ nghiên cứu, không phải chứng nhận
-thiết kế đủ điều kiện tapeout.
-
-### 16.9. Experimental findings
-
-Tại C2, pipeline cải thiện estimated post-layout Fmax
-nhưng làm tăng latency theo số chu kỳ.
-
-Với kiến trúc P1, tăng bit-width giúp giảm numerical
-error nhưng tăng core area và estimated power.
-
-P1-C3 là ứng viên cân bằng giữa accuracy và hardware
-cost trong phạm vi khảo sát.
-
-Chưa thể khẳng định tối ưu toàn cục ở cấp post-layout
-do chỉ triển khai 6 trong tổng số 15 cấu hình.
-
-### 16.10. Experimental evidence
-
-- [Final PPA summary](../asic_physical/evidence/summary/preliminary/asic_postlayout_final_summary.csv)
-- [GDSII layouts](../asic_physical/evidence/layouts/)
-- [Final netlists](../asic_physical/evidence/netlists/)
-- [Physical reports](../asic_physical/evidence/reports/)
-- [Verification logs](../asic_physical/evidence/verification/)
-- [Fmax logs](../asic_physical/evidence/verification/fmax/)
-- [Design configurations](../asic_physical/designs/)
-- [Experiment scripts](../asic_physical/scripts/)
-
-OpenLane runs, PDK và dữ liệu trung gian được lưu
-riêng tại máy thực nghiệm.
-
-Để tái lập flow cần cài đặt OpenLane, SKY130 PDK
-và cấu hình các đường dẫn môi trường tương ứng.
-
-## 17. Final ASIC Physical Design Results (15 Configurations)
-
-The ASIC physical design evaluation covers all 15 MAC
-configurations (P0-P2, C1-C5).
-
-### 17.1. Final verification results
-
-| Metric | Result |
-|---|---:|
-| ASIC physical design | 15/15 |
-| GDSII generation | 15/15 |
-| Post-layout functional verification | 15/15 PASS |
-| Total output checks | 9825 |
-| Functional errors | 0 |
-| Post-layout Fmax evaluation | 15/15 |
-| Typical timing at 50 MHz | 15/15 PASS |
-| Multicorner timing at 50 MHz | 10/15 PASS |
-| Routing DRC errors | 0 for all configurations |
-| Magic DRC errors | 0 for all configurations |
-| LVS errors | 0 for all configurations |
-| Antenna-free configurations | 5/15 |
-
-### 17.2. Final result files
-
-- [Post-layout PPA summary](../asic_physical/evidence/summary/asic_postlayout_summary_all.csv)
-- [Final PPA and Fmax summary](../asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv)
-- [Optimization recommendation](../asic_physical/evidence/summary/asic_postlayout_recommendation.csv)
-- [GDSII layouts](../asic_physical/evidence/layouts/)
-- [Gate-level netlists](../asic_physical/evidence/netlists/)
-- [Physical design reports](../asic_physical/evidence/reports/)
-- [Functional verification logs](../asic_physical/evidence/verification/)
-- [Post-layout Fmax logs](../asic_physical/evidence/verification/fmax/)
-
-### 17.3. Optimization recommendation
-
-The experimental selection criteria are MAE <= 0.02,
-functional verification PASS, and multicorner timing
-PASS at 50 MHz.
-
-Five configurations satisfy these conditions.
-
-| Criterion | Configuration | Result |
-|---|---|---:|
-| Minimum core area | P1_C3 | 25689.64 um2 |
-| Minimum power | P2_C3 | 0.724 mW |
-| Maximum estimated Fmax | P2_C4 | 121.80 MHz |
-| Minimum latency at estimated Fmax | P1_C3 | 19.98 ns |
-| Minimum MAE | P2_C5 | 0.015588 |
-
-P1_C3 is recommended as a balanced configuration,
-prioritizing accuracy, core area, and latency.
-
-P2_C3 is an alternative when power and throughput
-are prioritized at the same numerical accuracy.
-
-### 17.4. Evaluation limitations
-
-- ASIC technology: SKY130.
-- Nominal implementation frequency: 50 MHz.
-- Reported area represents physical core area.
-- Reported power is estimated at 50 MHz.
-- Fmax is estimated using post-layout STA at
-  the TT corner with fixed 4 ns I/O delays.
-- Post-layout functional simulation does not
-  include SDF timing annotation.
-- Five configurations fail multicorner timing
-  at 50 MHz.
-- Ten configurations retain antenna violations.
-- The MAE threshold is an experimental selection criterion.
-- These layouts are academic evaluation products,
-  not tape-out-ready designs.
-
-### 17.5. Complete local deliverables
-
-Archive: A9_ASIC_Deliverables_15Configs.tar.gz
-
-The archive contains all 15 configurations,
-physical design outputs, reports, verification logs,
-and experiment scripts.
-
-The complete archive is stored locally and is not
-included in the Git repository.
-
-SHA256:
-
-de1c9df19376bb4ce6502d4d47203bbfb900b6f5cbfadb23551670ffbd6fa1f7
+Sai số phụ thuộc tập dữ liệu; output Q4.4 cố định. Chưa khảo sát riêng hardware cost theo rounding/overflow. FPGA power và kiểm chứng vật lý chưa xác nhận. ASIC power và Fmax là ước lượng; 5/15 không đạt multicorner timing và 10/15 còn antenna violations. Chưa chế tạo chip. Cần đồng bộ README, reproduction guide, đồ thị, ASIC Pareto, kiểm chứng board và hoàn thiện báo cáo.

@@ -84,3 +84,65 @@ liên kết trực tiếp từ README chính.
 Không cần chạy lại toàn bộ thực nghiệm để xem
 hoặc phân tích các kết quả đã lưu.
 
+
+
+## 6. Regenerate final summary
+
+From the repository root:
+
+    python3 python/build_final_summary.py
+
+Input files:
+
+- results/bitwidth_sweep.csv
+- fpga/quartus/results/quartus_summary.csv
+- asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv
+
+Output:
+
+- results/final_summary.csv
+
+Expected results:
+
+- Configurations: 15
+- Columns: 50
+- FPGA timing PASS: 15
+- ASIC multicorner PASS: 10
+- ASIC functional checks: 9825
+- ASIC functional errors: 0
+
+No new synthesis or physical design run is required.
+
+## 7. DE0-Nano demo and self-test
+
+- Device: EP4CE22F17C6.
+- Clock: 50 MHz.
+- MAC configuration: P1_C3.
+
+Project directories:
+
+- fpga/de0_nano/demo/
+- fpga/de0_nano/selftest/
+
+Open the corresponding Quartus project.
+Check RTL sources, pin assignments and SDC constraints.
+
+Use ModelSim or Questa for RTL simulation.
+Ensure the self-test ROM file is accessible.
+
+Demo expected LED codes: 4, 12, 16, 8.
+
+Self-test expected result:
+655 checks, 0 errors, LED1 and LED3 active.
+
+Programming files are available in output_files/.
+Physical board verification remains pending.
+
+## 8. Questa simulation environment
+
+Questa Altera FPGA Edition:
+
+    C:/altera_lite/25.1std/questa_fse/win64
+
+Configure this path in Quartus EDA Tool Options.
+A valid Questa license is required.

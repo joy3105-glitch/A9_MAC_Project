@@ -96,6 +96,7 @@ Các khảo sát:
 
 - Quartus Prime Lite 25.1.
 - ModelSim Altera.
+- Questa Altera FPGA Edition.
 - Cyclone IV E – EP4CE22F17C6.
 - DE0-Nano.
 - Target clock: 50 MHz.
@@ -111,6 +112,9 @@ fitting và timing evaluation.
 | DE0-Nano Demo | Compilation hoàn thành |
 | DE0-Nano Self-test | Compilation hoàn thành |
 | Physical board verification | Chưa xác nhận |
+
+iCE40 HX8K (Yosys/nextpnr) is retained as a reference.
+Cyclone IV E (Quartus) is the main FPGA target.
 
 ### Kết quả FPGA
 
@@ -144,6 +148,9 @@ Kết quả hoạt động trên board thực tế chưa được xác nhận.
 - Magic, Netgen và KLayout.
 - Target clock: 50 MHz.
 
+Pre-layout synthesis is retained as a reference.
+Post-layout results are the main ASIC results.
+
 ### Physical design results
 
 | Hạng mục | Kết quả |
@@ -168,6 +175,15 @@ Kết quả hoạt động trên board thực tế chưa được xác nhận.
 - [Verification logs](asic_physical/evidence/verification/)
 - [OpenLane configurations](asic_physical/designs/)
 
+### Final experimental results
+
+- [Final summary - 15 configurations](results/final_summary.csv)
+- [Summary generation script](python/build_final_summary.py)
+
+The final summary contains 15 configurations and 50 fields,
+combining numerical accuracy, FPGA Quartus results
+and ASIC post-layout results.
+
 ## 8. Optimization recommendation
 
 P1_C3 được đề xuất là cấu hình cân bằng giữa độ chính xác
@@ -191,6 +207,22 @@ và chi phí phần cứng trong phạm vi khảo sát.
 được sử dụng để phân tích trade-off, không phải giới hạn
 bắt buộc của mọi ứng dụng MAC.
 
+Selection criteria:
+
+- MAE <= 0.02.
+- Functional verification PASS.
+- FPGA timing PASS at 50 MHz.
+- ASIC multicorner timing PASS at 50 MHz.
+
+Eligible configurations:
+P1_C3, P1_C4, P2_C3, P2_C4, P2_C5.
+
+P1_C3 has the lowest FPGA LE count and ASIC core area
+among these candidates. P2_C3 is an alternative
+with lower estimated ASIC power and higher ASIC Fmax.
+
+All five candidates have antenna violations.
+
 ## 9. Repository structure
 
     A9_MAC_Project/
@@ -199,7 +231,7 @@ bắt buộc của mọi ứng dụng MAC.
     ├── tb/              # Verification testbenches
     ├── vectors/         # Working test vectors
     ├── scripts/         # Experiment automation
-    ├── results/         # Numerical, RTL và pre-layout results
+    ├── results/         # Numerical, RTL, reference and final results
     ├── fpga/
     │   ├── modelsim/
     │   ├── quartus/
@@ -231,3 +263,5 @@ bắt buộc của mọi ứng dụng MAC.
 - [Experimental details](docs/experimental_details.md)
 
 - [Hướng dẫn tái lập thực nghiệm](docs/reproduction_guide.md)
+
+- [Experimental history](docs/experimental_history.md)
