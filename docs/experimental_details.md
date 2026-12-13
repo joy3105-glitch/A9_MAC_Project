@@ -484,7 +484,12 @@ P0/P1/P2 có latency 1/2/3 chu kỳ (20/40/60 ns tại 50 MHz), II=1, throughput
 
 ## 13. Pareto
 
-[FPGA Pareto](../fpga/quartus/results/quartus_pareto.csv): 12/15 cấu hình không bị chi phối theo tiêu chí đã chọn. P2-C2, P2-C4, P2-C5 bị chi phối bởi P1 tương ứng. ASIC Pareto post-layout và đồ thị cuối cùng chưa cập nhật; không dùng Pareto pre-layout thay thế.
+Kết quả Pareto FPGA trước đây được lưu tại [quartus_pareto.csv](../fpga/quartus/results/quartus_pareto.csv). Kết quả chính thức cuối cùng sử dụng [pareto_summary.csv](../results/final_figures/pareto/pareto_summary.csv).
+
+- FPGA: tối thiểu MAE và LE, tối đa Fmax; 10/15 cấu hình không bị chi phối.
+- ASIC post-layout: tối thiểu MAE, core area và power, tối đa Fmax ước lượng; 9/10 cấu hình khả thi không bị chi phối. Tập khả thi gồm các cấu hình đạt multicorner timing tại 50 MHz.
+- P1-C3 là cấu hình đề xuất theo tiêu chí MAE <= 0.02, timing 50 MHz trên cả FPGA và ASIC, ưu tiên chi phí phần cứng.
+- Các biểu đồ cuối cùng được lưu tại [final_figures](../results/final_figures/).
 
 ## 14. Đề xuất cấu hình
 
@@ -500,7 +505,7 @@ Xem [README](../README.md), [reproduction guide](reproduction_guide.md) và [tà
 
 ## 16. Giới hạn và công việc còn lại
 
-Sai số phụ thuộc tập dữ liệu; output Q4.4 cố định. Chưa khảo sát riêng hardware cost theo rounding/overflow. FPGA power và kiểm chứng vật lý chưa xác nhận. ASIC power và Fmax là ước lượng; 5/15 không đạt multicorner timing và 10/15 còn antenna violations. Chưa chế tạo chip. Cần đồng bộ README, reproduction guide, đồ thị, ASIC Pareto, kiểm chứng board và hoàn thiện báo cáo.
+Sai số phụ thuộc tập dữ liệu; output Q4.4 cố định. Chưa khảo sát riêng hardware cost theo rounding/overflow. FPGA power và kiểm chứng vật lý chưa xác nhận. ASIC power và Fmax là ước lượng; 5/15 không đạt multicorner timing và 10/15 còn antenna violations. Chưa chế tạo chip. Đã hoàn thành bảng tổng hợp cuối cùng, biểu đồ FPGA/ASIC và phân tích Pareto post-layout. Công việc còn lại là kiểm chứng FPGA trên board và hoàn thiện báo cáo.
 
 ## 17. DE0-Nano streaming benchmark
 
