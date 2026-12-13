@@ -1,0 +1,140 @@
+
+========== P0_C1 ==========
+INPUT=6/2 ACC=15/4
+rtl/mac_parameterized.sv:132: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P0_C1 TOP COMPILE: PASS
+
+========== P0_C2 ==========
+INPUT=8/4 ACC=19/8
+rtl/mac_parameterized.sv:132: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P0_C2 TOP COMPILE: PASS
+
+========== P0_C3 ==========
+INPUT=10/6 ACC=23/12
+rtl/mac_parameterized.sv:132: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P0_C3 TOP COMPILE: PASS
+
+========== P0_C4 ==========
+INPUT=12/8 ACC=27/16
+rtl/mac_parameterized.sv:132: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P0_C4 TOP COMPILE: PASS
+
+========== P0_C5 ==========
+INPUT=16/12 ACC=35/24
+rtl/mac_parameterized.sv:132: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:153: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_parameterized.sv:186: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P0_C5 TOP COMPILE: PASS
+
+========== P1_C1 ==========
+INPUT=6/2 ACC=15/4
+rtl/mac_pipeline.sv:137: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P1_C1 TOP COMPILE: PASS
+
+========== P1_C2 ==========
+INPUT=8/4 ACC=19/8
+rtl/mac_pipeline.sv:137: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P1_C2 TOP COMPILE: PASS
+
+========== P1_C3 ==========
+INPUT=10/6 ACC=23/12
+rtl/mac_pipeline.sv:137: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P1_C3 TOP COMPILE: PASS
+
+========== P1_C4 ==========
+INPUT=12/8 ACC=27/16
+rtl/mac_pipeline.sv:137: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P1_C4 TOP COMPILE: PASS
+
+========== P1_C5 ==========
+INPUT=16/12 ACC=35/24
+rtl/mac_pipeline.sv:137: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:158: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline.sv:191: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P1_C5 TOP COMPILE: PASS
+
+========== P2_C1 ==========
+INPUT=6/2 ACC=15/4
+rtl/mac_pipeline2.sv:138: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P2_C1 TOP COMPILE: PASS
+
+========== P2_C2 ==========
+INPUT=8/4 ACC=19/8
+rtl/mac_pipeline2.sv:138: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P2_C2 TOP COMPILE: PASS
+
+========== P2_C3 ==========
+INPUT=10/6 ACC=23/12
+rtl/mac_pipeline2.sv:138: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P2_C3 TOP COMPILE: PASS
+
+========== P2_C4 ==========
+INPUT=12/8 ACC=27/16
+rtl/mac_pipeline2.sv:138: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P2_C4 TOP COMPILE: PASS
+
+========== P2_C5 ==========
+INPUT=16/12 ACC=35/24
+rtl/mac_pipeline2.sv:138: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:157: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+rtl/mac_pipeline2.sv:184: sorry: constant selects in always_* processes are not currently supported (all bits will be included).
+P2_C5 TOP COMPILE: PASS
+
+========== FINAL SUMMARY ==========
+Passed : 15
+Failed : 0
+BENCHMARK TOP ALL CONFIGS: PASS

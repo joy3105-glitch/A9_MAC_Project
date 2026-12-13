@@ -1,0 +1,35 @@
+========== FUNCTIONAL SOF ==========
+Functional SOF: 15/15 PASS
+
+========== ACCURACY SOF ==========
+Accuracy SOF: 50/50 files present
+
+========== FUNCTIONAL SIGNALTAP ==========
+P0_C3: SOF + STP PASS
+P1_C1: SOF + STP PASS
+P1_C2: SOF + STP PASS
+P1_C3: SOF + STP PASS
+P1_C4: SOF + STP PASS
+P1_C5: SOF + STP PASS
+P2_C3: SOF + STP PASS
+Functional SignalTap: 7/7 PASS
+
+========== ACCURACY SIGNALTAP ==========
+P1_C1: 10/10 SOF + STP PASS
+P1_C2: 10/10 SOF + STP PASS
+P1_C3: 10/10 SOF + STP PASS
+P1_C4: 10/10 SOF + STP PASS
+P1_C5: 10/10 SOF + STP PASS
+
+========== FINAL VERIFICATION ==========
+Functional SOF          : 15
+Accuracy SOF            : 50
+Functional SignalTap SOF: 7
+Accuracy SignalTap SOF  : 50
+Total official SOF      : 122
+Total official STP      : 12
+Verified ROM words      : 40000
+ROM mismatches          : 0
+Unique accuracy STP SOF : 50
+Inventory               : /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/bitstream_verification/bitstream_inventory.csv
+HW-07.13 VERIFICATION: PASS

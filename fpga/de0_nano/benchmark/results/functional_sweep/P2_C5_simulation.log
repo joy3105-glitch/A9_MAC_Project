@@ -1,0 +1,61 @@
+======================================
+MAC BENCHMARK CORE TEST
+======================================
+ARCH         : P2
+INPUT_WIDTH  : 16
+INPUT_FRAC   : 12
+ACC_WIDTH    : 35
+ACC_FRAC     : 24
+VECTOR_COUNT : 655
+ROM_FILE     : fpga/de0_nano/benchmark/rom/mac_vectors_C5.hex
+CSV_FILE     : results/rtl_vectors_C5.csv
+CSV vectors loaded: 655
+
+========== RUN 1 ==========
+Observed inputs  : 655
+Observed outputs : 655
+Input count      : 655
+Output count     : 655
+Check count      : 655
+Data errors      : 0
+Timing errors    : 0
+Latency cycles   : 3
+II cycles        : 1
+Total run cycles : 663
+Timeout          : 0
+Hardware PASS    : 1
+
+========== RUN 2 ==========
+Observed inputs  : 655
+Observed outputs : 655
+Input count      : 655
+Output count     : 655
+Check count      : 655
+Data errors      : 0
+Timing errors    : 0
+Latency cycles   : 3
+II cycles        : 1
+Total run cycles : 663
+Timeout          : 0
+Hardware PASS    : 1
+
+========== RUN 3 ==========
+Observed inputs  : 655
+Observed outputs : 655
+Input count      : 655
+Output count     : 655
+Check count      : 655
+Data errors      : 0
+Timing errors    : 0
+Latency cycles   : 3
+II cycles        : 1
+Total run cycles : 663
+Timeout          : 0
+Hardware PASS    : 1
+
+========== FINAL SUMMARY ==========
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+BENCHMARK CORE TEST: PASS
+fpga/de0_nano/benchmark/tb/mac_benchmark_core_tb.sv:631: $finish called at 40720000 (1ps)

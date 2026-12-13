@@ -1,0 +1,65 @@
+
+========== P0_C1 ==========
+INPUT=6/2 ACC=15/4
+P0_C1 COMPILE: PASS
+
+========== P0_C2 ==========
+INPUT=8/4 ACC=19/8
+P0_C2 COMPILE: PASS
+
+========== P0_C3 ==========
+INPUT=10/6 ACC=23/12
+P0_C3 COMPILE: PASS
+
+========== P0_C4 ==========
+INPUT=12/8 ACC=27/16
+P0_C4 COMPILE: PASS
+
+========== P0_C5 ==========
+INPUT=16/12 ACC=35/24
+P0_C5 COMPILE: PASS
+
+========== P1_C1 ==========
+INPUT=6/2 ACC=15/4
+P1_C1 COMPILE: PASS
+
+========== P1_C2 ==========
+INPUT=8/4 ACC=19/8
+P1_C2 COMPILE: PASS
+
+========== P1_C3 ==========
+INPUT=10/6 ACC=23/12
+P1_C3 COMPILE: PASS
+
+========== P1_C4 ==========
+INPUT=12/8 ACC=27/16
+P1_C4 COMPILE: PASS
+
+========== P1_C5 ==========
+INPUT=16/12 ACC=35/24
+P1_C5 COMPILE: PASS
+
+========== P2_C1 ==========
+INPUT=6/2 ACC=15/4
+P2_C1 COMPILE: PASS
+
+========== P2_C2 ==========
+INPUT=8/4 ACC=19/8
+P2_C2 COMPILE: PASS
+
+========== P2_C3 ==========
+INPUT=10/6 ACC=23/12
+P2_C3 COMPILE: PASS
+
+========== P2_C4 ==========
+INPUT=12/8 ACC=27/16
+P2_C4 COMPILE: PASS
+
+========== P2_C5 ==========
+INPUT=16/12 ACC=35/24
+P2_C5 COMPILE: PASS
+
+========== FINAL SUMMARY ==========
+Passed : 15
+Failed : 0
+BENCHMARK DUT COMPILE: PASS

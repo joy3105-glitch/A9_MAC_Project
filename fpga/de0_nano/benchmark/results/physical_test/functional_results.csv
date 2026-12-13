@@ -1,0 +1,8 @@
+configuration,clock_mhz,expected_vectors,expected_latency,expected_ii,programming_status,led_status,actual_latency,actual_ii,data_errors,timing_errors,waveform_file,photo_file,status,notes
+P1_C3,50,655,2,1,,,,,,,,,NOT_TESTED,
+P0_C3,50,655,1,1,,,,,,,,,NOT_TESTED,
+P2_C3,50,655,3,1,,,,,,,,,NOT_TESTED,
+P1_C1,50,655,2,1,,,,,,,,,NOT_TESTED,
+P1_C2,50,655,2,1,,,,,,,,,NOT_TESTED,
+P1_C4,50,655,2,1,,,,,,,,,NOT_TESTED,
+P1_C5,50,655,2,1,,,,,,,,,NOT_TESTED,

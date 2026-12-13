@@ -169,3 +169,54 @@ Expected outputs:
 All 15 figures use PNG format at 300 DPI.
 
 Output directory: `results/final_figures/`.
+
+## DE0-Nano streaming benchmark
+
+Run all commands from the repository root.
+
+### Functional benchmark simulation
+
+    bash fpga/de0_nano/benchmark/scripts/run_functional_sweep.sh
+
+### Accuracy benchmark simulation
+
+    bash fpga/de0_nano/benchmark/scripts/run_accuracy_sweep.sh
+
+### Official programming file verification
+
+    python3 fpga/de0_nano/benchmark/scripts/verify_all_bitstreams.py
+
+### Capture analyzer self-tests
+
+    python3 fpga/de0_nano/benchmark/scripts/test_functional_analyzer.py
+    python3 fpga/de0_nano/benchmark/scripts/test_accuracy_analyzer.py
+    python3 fpga/de0_nano/benchmark/scripts/summarize_physical_accuracy.py --selftest
+
+### Physical FPGA testing
+
+Follow the
+[hardware test guide](../fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md).
+
+Use the official SOF and corresponding STP files.
+
+Preserve raw SignalTap captures and convert them
+to the normalized CSV schema before analysis.
+
+The exact raw export conversion must be confirmed
+using a real SignalTap capture.
+
+Synthetic self-test results are not physical
+FPGA measurements.
+
+### Environment limitations
+
+Quartus build scripts may depend on the original
+Windows and WSL installation paths.
+
+Configure those paths before rebuilding.
+
+Existing verified programming files can be used
+without recompiling the benchmark.
+
+A complete fresh-clone reproduction has not yet
+been verified.

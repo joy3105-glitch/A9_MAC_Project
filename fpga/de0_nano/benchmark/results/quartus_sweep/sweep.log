@@ -1,0 +1,113 @@
+========== BENCHMARK QUARTUS SWEEP ==========
+
+========== P0_C1 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 30s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P0_C2 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 21s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P0_C3 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 22s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P0_C4 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 22s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P0_C5 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 22s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 662 warnings
+
+========== P1_C1 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 18s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P1_C2 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 20s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P1_C3 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 19s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P1_C4 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 20s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P1_C5 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 21s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P2_C1 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 21s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P2_C2 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 20s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P2_C3 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 21s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P2_C4 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 21s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== P2_C5 ==========
+Return code : 0
+SOF exists  : 1
+Elapsed     : 20s
+Status      : PASS
+Info (293000): Quartus Prime Full Compilation was successful. 0 errors, 661 warnings
+
+========== FINAL SWEEP SUMMARY ==========
+Total configurations: 15
+Passed configurations: 15
+Failed configurations: 0
+Summary file: /mnt/c/A9_Quartus/hardware/de0_nano/benchmark/results/quartus_sweep/run_status.csv
+BENCHMARK QUARTUS SWEEP: PASS

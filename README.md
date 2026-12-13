@@ -136,6 +136,106 @@ Cấu hình đại diện: P1_C3.
 Hai thiết kế đã được mô phỏng và biên dịch thành công.
 Kết quả hoạt động trên board thực tế chưa được xác nhận.
 
+### DE0-Nano streaming benchmark
+
+A complete FPGA benchmark system has been developed
+for the Cyclone IV E EP4CE22F17C6 device.
+
+The benchmark includes:
+
+- Parameterized P0, P1 and P2 MAC datapaths.
+- ROM-based input and golden reference vectors.
+- Continuous streaming with initiation interval II = 1.
+- Automatic output comparison.
+- Latency, throughput and error monitoring.
+- Reset, start, completion and timeout control.
+- Onboard LED status indication.
+- SignalTap internal signal capture.
+
+#### Pre-hardware verification
+
+| Experiment | Result |
+|---|---|
+| Functional benchmark simulation | 15/15 PASS |
+| Accuracy benchmark simulation | 50/50 batches PASS |
+| Final numerical samples | 5000 |
+| Golden mismatches | 0 |
+| Benchmark Quartus compilation | 15/15 completed |
+| Benchmark timing at 50 MHz | 14/15 PASS |
+| Functional SignalTap builds | 7/7 completed |
+| Accuracy SignalTap builds | 50/50 completed |
+| Functional capture analyzer self-test | PASS |
+| Accuracy capture analyzer self-test | PASS |
+| Result aggregation self-test | PASS |
+| Physical FPGA verification | NOT_TESTED |
+
+The P0_C5 benchmark does not meet the 50 MHz
+timing constraint.
+
+The benchmark resource results include ROM, control,
+comparison and monitoring logic. They must not be
+confused with the standalone MAC resource results.
+
+#### Accuracy experiment
+
+The same floating-point dataset is used for all
+five bit-width configurations.
+
+Each configuration contains 1000 samples, with
+8 MAC operations per sample.
+
+| Configuration | Samples | MAE | RMSE | Maximum error |
+|---|---:|---:|---:|---:|
+| P1_C1 | 1000 | 0.09948110 | 0.12448749 | 0.44791830 |
+| P1_C2 | 1000 | 0.02807671 | 0.03527891 | 0.11458170 |
+| P1_C3 | 1000 | 0.01652622 | 0.01958046 | 0.04930690 |
+| P1_C4 | 1000 | 0.01564879 | 0.01812609 | 0.03625339 |
+| P1_C5 | 1000 | 0.01558777 | 0.01802058 | 0.03132426 |
+
+These are verified simulation results, not
+measurements from the physical FPGA board.
+
+#### Hardware programming package
+
+| Programming file group | SOF files |
+|---|---:|
+| Functional benchmark | 15 |
+| Accuracy benchmark | 50 |
+| Functional benchmark with SignalTap | 7 |
+| Accuracy benchmark with SignalTap | 50 |
+| Total | 122 |
+
+The planned SignalTap hardware experiment uses
+7 functional and 50 accuracy programming files.
+
+All official programming files have passed
+the pre-hardware inventory verification.
+
+The nominal onboard clock is 50 MHz.
+At II = 1, the expected steady-state throughput
+is 50 MMAC/s.
+
+#### Benchmark source and evidence
+
+- [Benchmark RTL](fpga/de0_nano/benchmark/rtl/)
+- [Benchmark testbenches](fpga/de0_nano/benchmark/tb/)
+- [Benchmark scripts](fpga/de0_nano/benchmark/scripts/)
+- [ROM datasets](fpga/de0_nano/benchmark/rom/)
+- [Functional simulation](fpga/de0_nano/benchmark/results/functional_sweep/)
+- [Accuracy simulation](fpga/de0_nano/benchmark/results/accuracy_sweep/)
+- [Quartus benchmark results](fpga/de0_nano/benchmark/results/quartus_sweep/)
+- [Implementation reports](fpga/de0_nano/benchmark/reports/)
+- [Programming files](fpga/de0_nano/benchmark/bitstreams/)
+- [Bitstream verification](fpga/de0_nano/benchmark/results/bitstream_verification/)
+- [Physical test results](fpga/de0_nano/benchmark/results/physical_test/)
+- [Hardware test guide](fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md)
+
+Synthetic analyzer self-tests are stored separately
+from physical FPGA captures.
+
+No physical hardware PASS is claimed before
+actual board testing and capture verification.
+
 ## 7. ASIC implementation
 
 ### Công nghệ và công cụ
@@ -237,7 +337,8 @@ All five candidates have antenna violations.
     │   ├── quartus/
     │   └── de0_nano/
     │       ├── demo/
-    │       └── selftest/
+    │       ├── selftest/
+    │       └── benchmark/
     ├── asic_physical/
     │   ├── designs/
     │   ├── scripts/

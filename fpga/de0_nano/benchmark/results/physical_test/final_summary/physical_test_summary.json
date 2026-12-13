@@ -1,0 +1,27 @@
+{
+    "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
+    "functional": {
+        "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
+        "expected_configurations": 7,
+        "passed_configurations": 0,
+        "failed_configurations": 0,
+        "not_tested_configurations": 7,
+        "expected_vectors": 4585,
+        "verified_vectors": 0,
+        "status": "NOT_TESTED"
+    },
+    "accuracy": {
+        "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
+        "expected_configurations": 5,
+        "passed_configurations": 0,
+        "failed_configurations": 0,
+        "incomplete_configurations": 0,
+        "not_tested_configurations": 5,
+        "expected_batches": 50,
+        "passed_batches": 0,
+        "expected_samples": 5000,
+        "captured_samples": 0,
+        "status": "NOT_TESTED"
+    },
+    "overall_status": "NOT_TESTED"
+}

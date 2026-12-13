@@ -1,0 +1,97 @@
+
+============================================================
+CONFIGURATION: P1_C1
+ROM width: 21
+Data nodes: 46
+Expected memory: 63904
+============================================================
+[01/50] P1_C1 batch_00: PASS | ROM=800 | errors=0 | full_compile | 45.38s
+[02/50] P1_C1 batch_01: PASS | ROM=800 | errors=0 | mif_update | 2.93s
+[03/50] P1_C1 batch_02: PASS | ROM=800 | errors=0 | mif_update | 3.05s
+[04/50] P1_C1 batch_03: PASS | ROM=800 | errors=0 | mif_update | 2.93s
+[05/50] P1_C1 batch_04: PASS | ROM=800 | errors=0 | mif_update | 2.99s
+[06/50] P1_C1 batch_05: PASS | ROM=800 | errors=0 | mif_update | 2.89s
+[07/50] P1_C1 batch_06: PASS | ROM=800 | errors=0 | mif_update | 2.89s
+[08/50] P1_C1 batch_07: PASS | ROM=800 | errors=0 | mif_update | 2.92s
+[09/50] P1_C1 batch_08: PASS | ROM=800 | errors=0 | mif_update | 2.91s
+[10/50] P1_C1 batch_09: PASS | ROM=800 | errors=0 | mif_update | 2.92s
+
+============================================================
+CONFIGURATION: P1_C2
+ROM width: 25
+Data nodes: 50
+Expected memory: 71200
+============================================================
+[11/50] P1_C2 batch_00: PASS | ROM=800 | errors=0 | full_compile | 37.30s
+[12/50] P1_C2 batch_01: PASS | ROM=800 | errors=0 | mif_update | 2.93s
+[13/50] P1_C2 batch_02: PASS | ROM=800 | errors=0 | mif_update | 2.92s
+[14/50] P1_C2 batch_03: PASS | ROM=800 | errors=0 | mif_update | 3.08s
+[15/50] P1_C2 batch_04: PASS | ROM=800 | errors=0 | mif_update | 2.95s
+[16/50] P1_C2 batch_05: PASS | ROM=800 | errors=0 | mif_update | 2.91s
+[17/50] P1_C2 batch_06: PASS | ROM=800 | errors=0 | mif_update | 2.91s
+[18/50] P1_C2 batch_07: PASS | ROM=800 | errors=0 | mif_update | 2.92s
+[19/50] P1_C2 batch_08: PASS | ROM=800 | errors=0 | mif_update | 2.91s
+[20/50] P1_C2 batch_09: PASS | ROM=800 | errors=0 | mif_update | 2.94s
+
+============================================================
+CONFIGURATION: P1_C3
+ROM width: 29
+Data nodes: 54
+Expected memory: 78496
+============================================================
+[21/50] P1_C3 batch_00: PASS | ROM=800 | errors=0 | full_compile | 37.15s
+[22/50] P1_C3 batch_01: PASS | ROM=800 | errors=0 | mif_update | 3.50s
+[23/50] P1_C3 batch_02: PASS | ROM=800 | errors=0 | mif_update | 2.98s
+[24/50] P1_C3 batch_03: PASS | ROM=800 | errors=0 | mif_update | 2.96s
+[25/50] P1_C3 batch_04: PASS | ROM=800 | errors=0 | mif_update | 2.95s
+[26/50] P1_C3 batch_05: PASS | ROM=800 | errors=0 | mif_update | 2.95s
+[27/50] P1_C3 batch_06: PASS | ROM=800 | errors=0 | mif_update | 2.99s
+[28/50] P1_C3 batch_07: PASS | ROM=800 | errors=0 | mif_update | 3.22s
+[29/50] P1_C3 batch_08: PASS | ROM=800 | errors=0 | mif_update | 2.95s
+[30/50] P1_C3 batch_09: PASS | ROM=800 | errors=0 | mif_update | 2.96s
+
+============================================================
+CONFIGURATION: P1_C4
+ROM width: 33
+Data nodes: 58
+Expected memory: 85792
+============================================================
+[31/50] P1_C4 batch_00: PASS | ROM=800 | errors=0 | full_compile | 38.21s
+[32/50] P1_C4 batch_01: PASS | ROM=800 | errors=0 | mif_update | 3.47s
+[33/50] P1_C4 batch_02: PASS | ROM=800 | errors=0 | mif_update | 3.02s
+[34/50] P1_C4 batch_03: PASS | ROM=800 | errors=0 | mif_update | 2.97s
+[35/50] P1_C4 batch_04: PASS | ROM=800 | errors=0 | mif_update | 3.08s
+[36/50] P1_C4 batch_05: PASS | ROM=800 | errors=0 | mif_update | 2.95s
+[37/50] P1_C4 batch_06: PASS | ROM=800 | errors=0 | mif_update | 2.96s
+[38/50] P1_C4 batch_07: PASS | ROM=800 | errors=0 | mif_update | 2.97s
+[39/50] P1_C4 batch_08: PASS | ROM=800 | errors=0 | mif_update | 2.96s
+[40/50] P1_C4 batch_09: PASS | ROM=800 | errors=0 | mif_update | 3.04s
+
+============================================================
+CONFIGURATION: P1_C5
+ROM width: 41
+Data nodes: 66
+Expected memory: 100384
+============================================================
+[41/50] P1_C5 batch_00: PASS | ROM=800 | errors=0 | full_compile | 37.91s
+[42/50] P1_C5 batch_01: PASS | ROM=800 | errors=0 | mif_update | 3.63s
+[43/50] P1_C5 batch_02: PASS | ROM=800 | errors=0 | mif_update | 3.00s
+[44/50] P1_C5 batch_03: PASS | ROM=800 | errors=0 | mif_update | 2.97s
+[45/50] P1_C5 batch_04: PASS | ROM=800 | errors=0 | mif_update | 3.40s
+[46/50] P1_C5 batch_05: PASS | ROM=800 | errors=0 | mif_update | 4.03s
+[47/50] P1_C5 batch_06: PASS | ROM=800 | errors=0 | mif_update | 7.32s
+[48/50] P1_C5 batch_07: PASS | ROM=800 | errors=0 | mif_update | 4.91s
+[49/50] P1_C5 batch_08: PASS | ROM=800 | errors=0 | mif_update | 4.72s
+[50/50] P1_C5 batch_09: PASS | ROM=800 | errors=0 | mif_update | 5.60s
+
+========== FINAL SUMMARY ==========
+Configurations     : 5
+Full compilations  : 5
+MIF updates        : 45
+Generated SOF      : 50
+Unique SOF hashes  : 50
+Verified ROM words : 40000
+ROM mismatches     : 0
+Summary CSV        : /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/accuracy_signaltap_final/accuracy_signaltap_summary.csv
+Elapsed seconds    : 344.19
+HW-07.12 BUILD RESULT: PASS

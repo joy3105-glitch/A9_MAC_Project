@@ -1,0 +1,34 @@
+{
+    "configuration": "P1_C3",
+    "clock_mhz": 50,
+    "expected_vectors": 655,
+    "input_vectors": 655,
+    "output_vectors": 655,
+    "expected_latency": 2,
+    "measured_latencies": [
+        2,
+        3
+    ],
+    "expected_ii": 1,
+    "measured_input_ii": [
+        1
+    ],
+    "measured_output_ii": [
+        1,
+        2
+    ],
+    "throughput_mmac_s": 49.9236641221374,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 356,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/fault_ii.csv",
+    "status": "FAIL",
+    "errors": [
+        "Timing mismatch"
+    ],
+    "test_case": "fault_ii",
+    "expected_status": "FAIL",
+    "test_status": "PASS"
+}

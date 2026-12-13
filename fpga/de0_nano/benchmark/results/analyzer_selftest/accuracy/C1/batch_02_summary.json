@@ -1,0 +1,30 @@
+{
+    "configuration": "P1_C1",
+    "batch": 2,
+    "expected_vectors": 800,
+    "input_vectors": 800,
+    "output_vectors": 800,
+    "expected_samples": 100,
+    "captured_samples": 100,
+    "golden_mismatches": 0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "measured_latencies": [
+        2
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "mae": 0.09089931479854668,
+    "mse": 0.013028957718472352,
+    "rmse": 0.11414445986762718,
+    "max_error": 0.2891437299509738,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/accuracy/C1/batch_02_capture.csv",
+    "status": "PASS",
+    "errors": [],
+    "data_source": "SYNTHETIC_SELFTEST"
+}

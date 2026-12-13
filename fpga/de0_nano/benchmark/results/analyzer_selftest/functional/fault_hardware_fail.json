@@ -1,0 +1,33 @@
+{
+    "configuration": "P1_C3",
+    "clock_mhz": 50,
+    "expected_vectors": 655,
+    "input_vectors": 655,
+    "output_vectors": 655,
+    "expected_latency": 2,
+    "measured_latencies": [
+        2
+    ],
+    "expected_ii": 1,
+    "measured_input_ii": [
+        1
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "hardware_pass": 0,
+    "hardware_fail": 1,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/fault_hardware_fail.csv",
+    "status": "FAIL",
+    "errors": [
+        "Hardware self-test failed",
+        "Fail asserted during run"
+    ],
+    "test_case": "fault_hardware_fail",
+    "expected_status": "FAIL",
+    "test_status": "PASS"
+}

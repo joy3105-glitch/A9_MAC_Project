@@ -1,0 +1,67 @@
+
+========== C1 ==========
+Batch 00: 800 vectors, 21 bits, Errors=0, PASS
+Batch 01: 800 vectors, 21 bits, Errors=0, PASS
+Batch 02: 800 vectors, 21 bits, Errors=0, PASS
+Batch 03: 800 vectors, 21 bits, Errors=0, PASS
+Batch 04: 800 vectors, 21 bits, Errors=0, PASS
+Batch 05: 800 vectors, 21 bits, Errors=0, PASS
+Batch 06: 800 vectors, 21 bits, Errors=0, PASS
+Batch 07: 800 vectors, 21 bits, Errors=0, PASS
+Batch 08: 800 vectors, 21 bits, Errors=0, PASS
+Batch 09: 800 vectors, 21 bits, Errors=0, PASS
+
+========== C2 ==========
+Batch 00: 800 vectors, 25 bits, Errors=0, PASS
+Batch 01: 800 vectors, 25 bits, Errors=0, PASS
+Batch 02: 800 vectors, 25 bits, Errors=0, PASS
+Batch 03: 800 vectors, 25 bits, Errors=0, PASS
+Batch 04: 800 vectors, 25 bits, Errors=0, PASS
+Batch 05: 800 vectors, 25 bits, Errors=0, PASS
+Batch 06: 800 vectors, 25 bits, Errors=0, PASS
+Batch 07: 800 vectors, 25 bits, Errors=0, PASS
+Batch 08: 800 vectors, 25 bits, Errors=0, PASS
+Batch 09: 800 vectors, 25 bits, Errors=0, PASS
+
+========== C3 ==========
+Batch 00: 800 vectors, 29 bits, Errors=0, PASS
+Batch 01: 800 vectors, 29 bits, Errors=0, PASS
+Batch 02: 800 vectors, 29 bits, Errors=0, PASS
+Batch 03: 800 vectors, 29 bits, Errors=0, PASS
+Batch 04: 800 vectors, 29 bits, Errors=0, PASS
+Batch 05: 800 vectors, 29 bits, Errors=0, PASS
+Batch 06: 800 vectors, 29 bits, Errors=0, PASS
+Batch 07: 800 vectors, 29 bits, Errors=0, PASS
+Batch 08: 800 vectors, 29 bits, Errors=0, PASS
+Batch 09: 800 vectors, 29 bits, Errors=0, PASS
+
+========== C4 ==========
+Batch 00: 800 vectors, 33 bits, Errors=0, PASS
+Batch 01: 800 vectors, 33 bits, Errors=0, PASS
+Batch 02: 800 vectors, 33 bits, Errors=0, PASS
+Batch 03: 800 vectors, 33 bits, Errors=0, PASS
+Batch 04: 800 vectors, 33 bits, Errors=0, PASS
+Batch 05: 800 vectors, 33 bits, Errors=0, PASS
+Batch 06: 800 vectors, 33 bits, Errors=0, PASS
+Batch 07: 800 vectors, 33 bits, Errors=0, PASS
+Batch 08: 800 vectors, 33 bits, Errors=0, PASS
+Batch 09: 800 vectors, 33 bits, Errors=0, PASS
+
+========== C5 ==========
+Batch 00: 800 vectors, 41 bits, Errors=0, PASS
+Batch 01: 800 vectors, 41 bits, Errors=0, PASS
+Batch 02: 800 vectors, 41 bits, Errors=0, PASS
+Batch 03: 800 vectors, 41 bits, Errors=0, PASS
+Batch 04: 800 vectors, 41 bits, Errors=0, PASS
+Batch 05: 800 vectors, 41 bits, Errors=0, PASS
+Batch 06: 800 vectors, 41 bits, Errors=0, PASS
+Batch 07: 800 vectors, 41 bits, Errors=0, PASS
+Batch 08: 800 vectors, 41 bits, Errors=0, PASS
+Batch 09: 800 vectors, 41 bits, Errors=0, PASS
+
+========== FINAL SUMMARY ==========
+Configurations : 5
+ROM files      : 50
+Total vectors  : 40000
+Total errors   : 0
+ACCURACY ROM GENERATION: PASS

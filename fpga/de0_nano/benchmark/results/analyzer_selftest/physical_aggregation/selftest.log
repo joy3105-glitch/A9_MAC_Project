@@ -1,0 +1,120 @@
+========== FUNCTIONAL SUMMARY ==========
+P1_C3: PASS | latency=2 | II=1
+P0_C3: PASS | latency=1 | II=1
+P2_C3: PASS | latency=3 | II=1
+P1_C1: PASS | latency=2 | II=1
+P1_C2: PASS | latency=2 | II=1
+P1_C4: PASS | latency=2 | II=1
+P1_C5: PASS | latency=2 | II=1
+
+========== P1_C1 ==========
+batch_00: PASS | samples=100
+batch_01: PASS | samples=100
+batch_02: PASS | samples=100
+batch_03: PASS | samples=100
+batch_04: PASS | samples=100
+batch_05: PASS | samples=100
+batch_06: PASS | samples=100
+batch_07: PASS | samples=100
+batch_08: PASS | samples=100
+batch_09: PASS | samples=100
+P1_C1: PASS | batches=10/10 | samples=1000/1000
+
+========== P1_C2 ==========
+batch_00: PASS | samples=100
+batch_01: PASS | samples=100
+batch_02: PASS | samples=100
+batch_03: PASS | samples=100
+batch_04: PASS | samples=100
+batch_05: PASS | samples=100
+batch_06: PASS | samples=100
+batch_07: PASS | samples=100
+batch_08: PASS | samples=100
+batch_09: PASS | samples=100
+P1_C2: PASS | batches=10/10 | samples=1000/1000
+
+========== P1_C3 ==========
+batch_00: PASS | samples=100
+batch_01: PASS | samples=100
+batch_02: PASS | samples=100
+batch_03: PASS | samples=100
+batch_04: PASS | samples=100
+batch_05: PASS | samples=100
+batch_06: PASS | samples=100
+batch_07: PASS | samples=100
+batch_08: PASS | samples=100
+batch_09: PASS | samples=100
+P1_C3: PASS | batches=10/10 | samples=1000/1000
+
+========== P1_C4 ==========
+batch_00: PASS | samples=100
+batch_01: PASS | samples=100
+batch_02: PASS | samples=100
+batch_03: PASS | samples=100
+batch_04: PASS | samples=100
+batch_05: PASS | samples=100
+batch_06: PASS | samples=100
+batch_07: PASS | samples=100
+batch_08: PASS | samples=100
+batch_09: PASS | samples=100
+P1_C4: PASS | batches=10/10 | samples=1000/1000
+
+========== P1_C5 ==========
+batch_00: PASS | samples=100
+batch_01: PASS | samples=100
+batch_02: PASS | samples=100
+batch_03: PASS | samples=100
+batch_04: PASS | samples=100
+batch_05: PASS | samples=100
+batch_06: PASS | samples=100
+batch_07: PASS | samples=100
+batch_08: PASS | samples=100
+batch_09: PASS | samples=100
+P1_C5: PASS | batches=10/10 | samples=1000/1000
+
+========== FINAL SUMMARY ==========
+{
+    "data_source": "SYNTHETIC_SELFTEST",
+    "expected_configurations": 5,
+    "passed_configurations": 5,
+    "failed_configurations": 0,
+    "incomplete_configurations": 0,
+    "not_tested_configurations": 0,
+    "expected_batches": 50,
+    "passed_batches": 50,
+    "expected_samples": 5000,
+    "captured_samples": 5000,
+    "status": "PASS"
+}
+Output directory: /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/physical_aggregation/accuracy
+
+========== PHYSICAL TEST SUMMARY ==========
+{
+    "data_source": "SYNTHETIC_SELFTEST",
+    "functional": {
+        "data_source": "SYNTHETIC_SELFTEST",
+        "expected_configurations": 7,
+        "passed_configurations": 7,
+        "failed_configurations": 0,
+        "not_tested_configurations": 0,
+        "expected_vectors": 4585,
+        "verified_vectors": 4585,
+        "status": "PASS"
+    },
+    "accuracy": {
+        "data_source": "SYNTHETIC_SELFTEST",
+        "expected_configurations": 5,
+        "passed_configurations": 5,
+        "failed_configurations": 0,
+        "incomplete_configurations": 0,
+        "not_tested_configurations": 0,
+        "expected_batches": 50,
+        "passed_batches": 50,
+        "expected_samples": 5000,
+        "captured_samples": 5000,
+        "status": "PASS"
+    },
+    "overall_status": "PASS"
+}
+Output directory: /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/physical_aggregation
+HW-08.10 SELFTEST: PASS

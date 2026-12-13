@@ -119,3 +119,19 @@ README_before_final_update.md
 
 # Preserve official FPGA verification evidence
 !/fpga/**/*.log
+
+# DE0-Nano benchmark local artifacts
+*.bak
+
+# Preliminary SignalTap experiments
+/fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap/
+/fpga/de0_nano/benchmark/results/accuracy_signaltap/
+
+# Generated synthetic capture data
+/fpga/de0_nano/benchmark/results/analyzer_selftest/**/*.vcd
+/fpga/de0_nano/benchmark/results/analyzer_selftest/**/*capture*.csv
+
+# Temporary Quartus files
+/fpga/de0_nano/benchmark/**/*.qws
+/fpga/de0_nano/benchmark/**/*.qdf
+/fpga/de0_nano/benchmark/**/*.qmsg

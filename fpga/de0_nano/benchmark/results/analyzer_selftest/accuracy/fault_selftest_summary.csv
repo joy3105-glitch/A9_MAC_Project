@@ -1,0 +1,8 @@
+test_case,expected,actual,test_status,reason
+fault_input,FAIL,FAIL,PASS,Input mismatch: 100
+fault_intermediate_output,FAIL,FAIL,PASS,Output mismatch: 0
+fault_final_output,FAIL,FAIL,PASS,Output mismatch: 7
+fault_latency,FAIL,FAIL,PASS,Timing mismatch
+fault_missing_final_sample,FAIL,REJECTED,PASS,Incorrect final output count
+fault_sample_index,FAIL,REJECTED,PASS,Output index mismatch
+fault_hardware_fail,FAIL,FAIL,PASS,Hardware self-test failed; Fail asserted during run

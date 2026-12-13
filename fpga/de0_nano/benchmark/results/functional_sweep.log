@@ -1,0 +1,174 @@
+======================================
+MAC HARDWARE BENCHMARK FUNCTIONAL SWEEP
+======================================
+
+========== P0_C1 ==========
+INPUT=6/2 ACC=15/4
+Compile: PASS
+Completed runs : 3
+Total checks   : 29903
+Total errors   : 0
+Latency        : 1
+II             : 1
+Run cycles     : 661
+P0_C1 FUNCTIONAL BENCHMARK: PASS
+
+========== P0_C2 ==========
+INPUT=8/4 ACC=19/8
+Compile: PASS
+Completed runs : 3
+Total checks   : 29903
+Total errors   : 0
+Latency        : 1
+II             : 1
+Run cycles     : 661
+P0_C2 FUNCTIONAL BENCHMARK: PASS
+
+========== P0_C3 ==========
+INPUT=10/6 ACC=23/12
+Compile: PASS
+Completed runs : 3
+Total checks   : 29903
+Total errors   : 0
+Latency        : 1
+II             : 1
+Run cycles     : 661
+P0_C3 FUNCTIONAL BENCHMARK: PASS
+
+========== P0_C4 ==========
+INPUT=12/8 ACC=27/16
+Compile: PASS
+Completed runs : 3
+Total checks   : 29903
+Total errors   : 0
+Latency        : 1
+II             : 1
+Run cycles     : 661
+P0_C4 FUNCTIONAL BENCHMARK: PASS
+
+========== P0_C5 ==========
+INPUT=16/12 ACC=35/24
+Compile: PASS
+Completed runs : 3
+Total checks   : 29903
+Total errors   : 0
+Latency        : 1
+II             : 1
+Run cycles     : 661
+P0_C5 FUNCTIONAL BENCHMARK: PASS
+
+========== P1_C1 ==========
+INPUT=6/2 ACC=15/4
+Compile: PASS
+Completed runs : 3
+Total checks   : 29904
+Total errors   : 0
+Latency        : 2
+II             : 1
+Run cycles     : 662
+P1_C1 FUNCTIONAL BENCHMARK: PASS
+
+========== P1_C2 ==========
+INPUT=8/4 ACC=19/8
+Compile: PASS
+Completed runs : 3
+Total checks   : 29904
+Total errors   : 0
+Latency        : 2
+II             : 1
+Run cycles     : 662
+P1_C2 FUNCTIONAL BENCHMARK: PASS
+
+========== P1_C3 ==========
+INPUT=10/6 ACC=23/12
+Compile: PASS
+Completed runs : 3
+Total checks   : 29904
+Total errors   : 0
+Latency        : 2
+II             : 1
+Run cycles     : 662
+P1_C3 FUNCTIONAL BENCHMARK: PASS
+
+========== P1_C4 ==========
+INPUT=12/8 ACC=27/16
+Compile: PASS
+Completed runs : 3
+Total checks   : 29904
+Total errors   : 0
+Latency        : 2
+II             : 1
+Run cycles     : 662
+P1_C4 FUNCTIONAL BENCHMARK: PASS
+
+========== P1_C5 ==========
+INPUT=16/12 ACC=35/24
+Compile: PASS
+Completed runs : 3
+Total checks   : 29904
+Total errors   : 0
+Latency        : 2
+II             : 1
+Run cycles     : 662
+P1_C5 FUNCTIONAL BENCHMARK: PASS
+
+========== P2_C1 ==========
+INPUT=6/2 ACC=15/4
+Compile: PASS
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+Latency        : 3
+II             : 1
+Run cycles     : 663
+P2_C1 FUNCTIONAL BENCHMARK: PASS
+
+========== P2_C2 ==========
+INPUT=8/4 ACC=19/8
+Compile: PASS
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+Latency        : 3
+II             : 1
+Run cycles     : 663
+P2_C2 FUNCTIONAL BENCHMARK: PASS
+
+========== P2_C3 ==========
+INPUT=10/6 ACC=23/12
+Compile: PASS
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+Latency        : 3
+II             : 1
+Run cycles     : 663
+P2_C3 FUNCTIONAL BENCHMARK: PASS
+
+========== P2_C4 ==========
+INPUT=12/8 ACC=27/16
+Compile: PASS
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+Latency        : 3
+II             : 1
+Run cycles     : 663
+P2_C4 FUNCTIONAL BENCHMARK: PASS
+
+========== P2_C5 ==========
+INPUT=16/12 ACC=35/24
+Compile: PASS
+Completed runs : 3
+Total checks   : 29905
+Total errors   : 0
+Latency        : 3
+II             : 1
+Run cycles     : 663
+P2_C5 FUNCTIONAL BENCHMARK: PASS
+
+========== FINAL SUMMARY ==========
+Passed : 15
+Failed : 0
+CSV    : fpga/de0_nano/benchmark/results/functional_sweep/summary.csv
+FUNCTIONAL BENCHMARK SWEEP: PASS

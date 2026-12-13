@@ -1,0 +1,24 @@
+========== BENCHMARK QUARTUS VERIFICATION ==========
+P0_C1: LE=635, FF=413, ROM=655x21, Mismatch=0, Fmax=75.32 MHz, Setup=6.724 ns, Hold=0.186 ns, Params=True, Status=PASS
+P0_C2: LE=727, FF=417, ROM=655x25, Mismatch=0, Fmax=54.17 MHz, Setup=1.540 ns, Hold=0.156 ns, Params=True, Status=PASS
+P0_C3: LE=751, FF=421, ROM=655x29, Mismatch=0, Fmax=50.67 MHz, Setup=0.266 ns, Hold=0.167 ns, Params=True, Status=PASS
+P0_C4: LE=766, FF=425, ROM=655x33, Mismatch=0, Fmax=50.73 MHz, Setup=0.287 ns, Hold=0.156 ns, Params=True, Status=PASS
+P0_C5: LE=789, FF=433, ROM=655x41, Mismatch=0, Fmax=46.87 MHz, Setup=-1.334 ns, Hold=0.178 ns, Params=True, Status=FAIL
+P1_C1: LE=651, FF=435, ROM=655x21, Mismatch=0, Fmax=117.23 MHz, Setup=11.470 ns, Hold=0.160 ns, Params=True, Status=PASS
+P1_C2: LE=754, FF=443, ROM=655x25, Mismatch=0, Fmax=71.58 MHz, Setup=6.030 ns, Hold=0.186 ns, Params=True, Status=PASS
+P1_C3: LE=778, FF=451, ROM=655x29, Mismatch=0, Fmax=67.04 MHz, Setup=5.083 ns, Hold=0.171 ns, Params=True, Status=PASS
+P1_C4: LE=797, FF=459, ROM=655x33, Mismatch=0, Fmax=63.01 MHz, Setup=4.129 ns, Hold=0.169 ns, Params=True, Status=PASS
+P1_C5: LE=846, FF=475, ROM=655x41, Mismatch=0, Fmax=61.30 MHz, Setup=3.688 ns, Hold=0.166 ns, Params=True, Status=PASS
+P2_C1: LE=667, FF=445, ROM=655x21, Mismatch=0, Fmax=116.35 MHz, Setup=11.405 ns, Hold=0.163 ns, Params=True, Status=PASS
+P2_C2: LE=790, FF=453, ROM=655x25, Mismatch=0, Fmax=76.01 MHz, Setup=6.843 ns, Hold=0.186 ns, Params=True, Status=PASS
+P2_C3: LE=812, FF=461, ROM=655x29, Mismatch=0, Fmax=70.81 MHz, Setup=5.878 ns, Hold=0.125 ns, Params=True, Status=PASS
+P2_C4: LE=829, FF=469, ROM=655x33, Mismatch=0, Fmax=70.52 MHz, Setup=5.820 ns, Hold=0.186 ns, Params=True, Status=PASS
+P2_C5: LE=884, FF=485, ROM=655x41, Mismatch=0, Fmax=68.39 MHz, Setup=5.377 ns, Hold=0.159 ns, Params=True, Status=PASS
+
+========== FINAL VERIFICATION ==========
+Configurations checked : 15
+Passed configurations  : 14
+Failed configurations  : 1
+Compared ROM words     : 9825
+ROM mismatches         : 0
+Failed list            : ['P0_C5']

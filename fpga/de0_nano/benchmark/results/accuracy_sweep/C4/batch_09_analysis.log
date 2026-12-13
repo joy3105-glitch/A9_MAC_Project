@@ -1,0 +1,19 @@
+======================================
+MAC ACCURACY BATCH VERIFICATION
+======================================
+Configuration : P1-C4
+Batch         : 09
+
+Sample  900: actual= -13, expected= -13, fixed=-0.812500, float=-0.837050, error=0.02454988
+Sample  901: actual= -10, expected= -10, fixed=-0.625000, float=-0.614238, error=0.01076192
+Sample  902: actual=  -7, expected=  -7, fixed=-0.437500, float=-0.427318, error=0.01018166
+Sample  903: actual=  16, expected=  16, fixed=1.000000, float=0.972100, error=0.02790030
+Sample  904: actual=  10, expected=  10, fixed=0.625000, float=0.612959, error=0.01204089
+
+========== FINAL SUMMARY ==========
+Captured samples : 100
+Golden mismatches: 0
+MAE              : 0.0159136675
+RMSE             : 0.0180751850
+Max Error        : 0.0362533856
+ACCURACY BATCH VERIFICATION: PASS

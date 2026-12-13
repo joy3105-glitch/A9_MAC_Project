@@ -1,0 +1,67 @@
+VCD info: dumpfile fpga/de0_nano/benchmark/results/benchmark_fault.vcd opened for output.
+======================================
+MAC BENCHMARK FAULT INJECTION TEST
+Configuration: P1-C3
+======================================
+
+========== NORMAL ==========
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 0
+Timing errors : 0
+Timeout       : 0
+Hardware PASS : 1
+Hardware FAIL : 0
+LED           : 0a
+
+========== DATA FAULT ==========
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 1
+Timing errors : 0
+Timeout       : 0
+Hardware PASS : 0
+Hardware FAIL : 1
+LED           : 2c
+
+========== MISSING OUTPUT ==========
+Input count   : 655
+Output count  : 654
+Check count   : 654
+Data errors   : 0
+Timing errors : 2
+Timeout       : 1
+Hardware PASS : 0
+Hardware FAIL : 1
+LED           : 5c
+
+========== EXTRA OUTPUT ==========
+Input count   : 655
+Output count  : 656
+Check count   : 655
+Data errors   : 0
+Timing errors : 1
+Timeout       : 1
+Hardware PASS : 0
+Hardware FAIL : 1
+LED           : 5c
+
+========== RECOVERY ==========
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 0
+Timing errors : 0
+Timeout       : 0
+Hardware PASS : 1
+Hardware FAIL : 0
+LED           : 0a
+
+========== FINAL SUMMARY ==========
+Completed cases : 5
+Total checks    : 42
+Total errors    : 0
+FAULT INJECTION TEST: PASS
+fpga/de0_nano/benchmark/tb/mac_benchmark_fault_tb.sv:502: $finish called at 67820000 (1ps)

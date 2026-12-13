@@ -1,0 +1,27 @@
+{
+    "configuration": "P1_C4",
+    "clock_mhz": 50,
+    "expected_vectors": 655,
+    "input_vectors": 655,
+    "output_vectors": 655,
+    "expected_latency": 2,
+    "measured_latencies": [
+        2
+    ],
+    "expected_ii": 1,
+    "measured_input_ii": [
+        1
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C4.csv",
+    "status": "PASS",
+    "errors": []
+}

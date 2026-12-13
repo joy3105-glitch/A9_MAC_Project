@@ -501,3 +501,131 @@ Xem [README](../README.md), [reproduction guide](reproduction_guide.md) và [tà
 ## 16. Giới hạn và công việc còn lại
 
 Sai số phụ thuộc tập dữ liệu; output Q4.4 cố định. Chưa khảo sát riêng hardware cost theo rounding/overflow. FPGA power và kiểm chứng vật lý chưa xác nhận. ASIC power và Fmax là ước lượng; 5/15 không đạt multicorner timing và 10/15 còn antenna violations. Chưa chế tạo chip. Cần đồng bộ README, reproduction guide, đồ thị, ASIC Pareto, kiểm chứng board và hoàn thiện báo cáo.
+
+## 17. DE0-Nano streaming benchmark
+
+### 17.1. Mục tiêu thực nghiệm
+
+Kiểm chứng khả năng triển khai MAC datapath trên
+FPGA Cyclone IV E EP4CE22F17C6, sử dụng clock
+50 MHz của board DE0-Nano.
+
+Thực nghiệm tập trung vào:
+
+- Tính đúng đắn của kết quả MAC.
+- Ảnh hưởng của bit-width đến độ chính xác.
+- Ảnh hưởng của pipeline đến latency và timing.
+- Khả năng xử lý dữ liệu liên tục với II = 1.
+- Khả năng kiểm chứng bằng phần cứng thực tế.
+
+### 17.2. Kiến trúc benchmark
+
+Hệ thống gồm ROM, MAC DUT, bộ điều khiển,
+bộ so sánh kết quả, bộ đếm và LED trạng thái.
+
+ROM cung cấp A, B, clear_acc và expected_y.
+
+MAC DUT hỗ trợ ba kiến trúc P0, P1, P2
+và năm cấu hình bit-width C1-C5.
+
+SignalTap được sử dụng để quan sát dữ liệu,
+tín hiệu valid, latency và initiation interval.
+
+### 17.3. Kiểm chứng chức năng
+
+15 cấu hình benchmark đã vượt qua mô phỏng.
+
+Mỗi cấu hình sử dụng 655 vector và thực hiện
+3 lần chạy trong functional sweep.
+
+| Metric | Result |
+|---|---:|
+| Configurations | 15 |
+| Completed runs | 45 |
+| Output vectors | 29475 |
+| Testbench checks | 448560 |
+| Errors | 0 |
+
+### 17.4. Kiểm chứng độ chính xác
+
+Thực nghiệm sử dụng kiến trúc P1 với C1-C5.
+
+Mỗi cấu hình gồm 10 batch, mỗi batch gồm
+100 mẫu và 800 vector MAC.
+
+Tổng cộng 50 batch, 40000 vector dữ liệu
+và 5000 kết quả tích lũy cuối.
+
+| Config | MAE | RMSE | Maximum error |
+|---|---:|---:|---:|
+| C1 | 0.09948110 | 0.12448749 | 0.44791830 |
+| C2 | 0.02807671 | 0.03527891 | 0.11458170 |
+| C3 | 0.01652622 | 0.01958046 | 0.04930690 |
+| C4 | 0.01564879 | 0.01812609 | 0.03625339 |
+| C5 | 0.01558777 | 0.01802058 | 0.03132426 |
+
+50/50 batch simulation PASS.
+
+5000/5000 kết quả cuối khớp Golden Model.
+
+### 17.5. Latency và throughput
+
+| Architecture | Latency (cycles) | Latency at 50 MHz | II |
+|---|---:|---:|---:|
+| P0 | 1 | 20 ns | 1 |
+| P1 | 2 | 40 ns | 1 |
+| P2 | 3 | 60 ns | 1 |
+
+Throughput lý thuyết tại 50 MHz và II = 1
+là 50 MMAC/s trong trạng thái streaming ổn định.
+
+Latency được xác định theo quy ước lấy mẫu
+tín hiệu tại cạnh clock của testbench.
+
+### 17.6. FPGA implementation
+
+15/15 cấu hình benchmark đã hoàn thành
+Quartus compilation.
+
+14/15 cấu hình đáp ứng timing tại 50 MHz.
+
+P0_C5 không đáp ứng timing:
+
+- Fmax: 46.87 MHz.
+- Setup slack: -1.334 ns.
+- TNS: -8.555 ns.
+
+Kết quả tài nguyên benchmark bao gồm cả ROM,
+controller và monitoring logic, không sử dụng
+thay thế kết quả tài nguyên MAC độc lập.
+
+### 17.7. SignalTap và bộ file nạp
+
+Đã chuẩn bị 7 cấu hình functional SignalTap
+và 50 accuracy SignalTap bitstream.
+
+Tổng cộng 122 SOF chính thức, bao gồm cả
+các phiên bản không tích hợp SignalTap.
+
+Bộ phân tích capture và tổng hợp kết quả
+đã vượt qua self-test bằng dữ liệu tổng hợp.
+
+### 17.8. Trạng thái thực nghiệm vật lý
+
+Physical FPGA verification: NOT_TESTED.
+
+Các kết quả mô phỏng, STA và self-test phần mềm
+không được trình bày như kết quả đo trên board.
+
+Cần nạp SOF, kiểm tra LED, thu SignalTap capture
+và đối chiếu dữ liệu thực tế với Golden Model.
+
+### 17.9. Bằng chứng thực nghiệm
+
+- [Functional sweep](../fpga/de0_nano/benchmark/results/functional_sweep/)
+- [Accuracy sweep](../fpga/de0_nano/benchmark/results/accuracy_sweep/)
+- [Quartus benchmark](../fpga/de0_nano/benchmark/results/quartus_sweep/)
+- [SignalTap reports](../fpga/de0_nano/benchmark/reports/)
+- [Bitstream verification](../fpga/de0_nano/benchmark/results/bitstream_verification/)
+- [Physical test](../fpga/de0_nano/benchmark/results/physical_test/)
+- [Hardware guide](../fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md)

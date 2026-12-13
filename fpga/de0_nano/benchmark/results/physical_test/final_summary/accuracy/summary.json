@@ -1,0 +1,13 @@
+{
+    "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
+    "expected_configurations": 5,
+    "passed_configurations": 0,
+    "failed_configurations": 0,
+    "incomplete_configurations": 0,
+    "not_tested_configurations": 5,
+    "expected_batches": 50,
+    "passed_batches": 0,
+    "expected_samples": 5000,
+    "captured_samples": 0,
+    "status": "NOT_TESTED"
+}

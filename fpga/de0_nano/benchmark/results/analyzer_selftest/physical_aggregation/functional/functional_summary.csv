@@ -1,0 +1,8 @@
+configuration,clock_mhz,expected_vectors,input_vectors,output_vectors,expected_latency,measured_latency,latency_ns,expected_ii,measured_input_ii,measured_output_ii,throughput_mmac_s,input_errors,output_errors,timing_errors,hardware_pass,hardware_fail,capture_file,data_source,status,notes
+P1_C3,50,655,655,655,2,2,40,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C3.csv,SYNTHETIC_SELFTEST,PASS,
+P0_C3,50,655,655,655,1,1,20,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P0_C3.csv,SYNTHETIC_SELFTEST,PASS,
+P2_C3,50,655,655,655,3,3,60,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P2_C3.csv,SYNTHETIC_SELFTEST,PASS,
+P1_C1,50,655,655,655,2,2,40,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C1.csv,SYNTHETIC_SELFTEST,PASS,
+P1_C2,50,655,655,655,2,2,40,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C2.csv,SYNTHETIC_SELFTEST,PASS,
+P1_C4,50,655,655,655,2,2,40,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C4.csv,SYNTHETIC_SELFTEST,PASS,
+P1_C5,50,655,655,655,2,2,40,1,1,1,50.0,0,0,0,1,0,/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/normal_P1_C5.csv,SYNTHETIC_SELFTEST,PASS,

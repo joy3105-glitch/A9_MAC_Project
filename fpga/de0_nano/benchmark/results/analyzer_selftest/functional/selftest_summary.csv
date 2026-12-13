@@ -1,0 +1,16 @@
+test_case,configuration,expected_status,actual_status,input_errors,output_errors,timing_errors,test_status
+normal_P0_C3,P0_C3,PASS,PASS,0,0,0,PASS
+normal_P1_C1,P1_C1,PASS,PASS,0,0,0,PASS
+normal_P1_C2,P1_C2,PASS,PASS,0,0,0,PASS
+normal_P1_C3,P1_C3,PASS,PASS,0,0,0,PASS
+normal_P1_C4,P1_C4,PASS,PASS,0,0,0,PASS
+normal_P1_C5,P1_C5,PASS,PASS,0,0,0,PASS
+normal_P2_C3,P2_C3,PASS,PASS,0,0,0,PASS
+fault_input,P1_C3,FAIL,FAIL,1,0,0,PASS
+fault_output,P1_C3,FAIL,FAIL,0,1,0,PASS
+fault_latency,P1_C3,FAIL,FAIL,0,0,655,PASS
+fault_ii,P1_C3,FAIL,FAIL,0,0,356,PASS
+fault_missing_output,P1_C3,FAIL,FAIL,0,554,556,PASS
+fault_output_index,P1_C3,FAIL,FAIL,0,1,0,PASS
+fault_expected_valid,P1_C3,FAIL,FAIL,0,0,1,PASS
+fault_hardware_fail,P1_C3,FAIL,FAIL,0,0,0,PASS

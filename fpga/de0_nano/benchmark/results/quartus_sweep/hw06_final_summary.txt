@@ -1,0 +1,14 @@
+========== HW-06 FINAL SUMMARY ==========
+Experiments completed : 15/15
+Full compilation     : 15/15 PASS
+Parameter verification: 15/15 PASS
+ROM words compared    : 9825
+ROM mismatches        : 0
+Fully constrained     : 15/15
+Timing PASS at 50 MHz : 14/15
+Timing FAIL at 50 MHz : P0_C5
+P0_C5 Fmax            : 46.87 MHz
+P0_C5 setup slack     : -1.334 ns
+Programming files     : 15/15
+Physical board tested : NO
+HW-06 EXPERIMENT COMPLETION: PASS

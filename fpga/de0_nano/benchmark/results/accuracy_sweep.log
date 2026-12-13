@@ -1,0 +1,359 @@
+======================================
+MAC ACCURACY BENCHMARK SWEEP
+======================================
+
+========== P1-C1 BATCH 00 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 00: PASS
+
+========== P1-C1 BATCH 01 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 01: PASS
+
+========== P1-C1 BATCH 02 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 02: PASS
+
+========== P1-C1 BATCH 03 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 03: PASS
+
+========== P1-C1 BATCH 04 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 04: PASS
+
+========== P1-C1 BATCH 05 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 05: PASS
+
+========== P1-C1 BATCH 06 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 06: PASS
+
+========== P1-C1 BATCH 07 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 07: PASS
+
+========== P1-C1 BATCH 08 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 08: PASS
+
+========== P1-C1 BATCH 09 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C1 BATCH 09: PASS
+
+========== P1-C2 BATCH 00 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 00: PASS
+
+========== P1-C2 BATCH 01 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 01: PASS
+
+========== P1-C2 BATCH 02 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 02: PASS
+
+========== P1-C2 BATCH 03 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 03: PASS
+
+========== P1-C2 BATCH 04 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 04: PASS
+
+========== P1-C2 BATCH 05 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 05: PASS
+
+========== P1-C2 BATCH 06 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 06: PASS
+
+========== P1-C2 BATCH 07 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 07: PASS
+
+========== P1-C2 BATCH 08 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 08: PASS
+
+========== P1-C2 BATCH 09 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C2 BATCH 09: PASS
+
+========== P1-C3 BATCH 00 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 00: PASS
+
+========== P1-C3 BATCH 01 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 01: PASS
+
+========== P1-C3 BATCH 02 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 02: PASS
+
+========== P1-C3 BATCH 03 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 03: PASS
+
+========== P1-C3 BATCH 04 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 04: PASS
+
+========== P1-C3 BATCH 05 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 05: PASS
+
+========== P1-C3 BATCH 06 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 06: PASS
+
+========== P1-C3 BATCH 07 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 07: PASS
+
+========== P1-C3 BATCH 08 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 08: PASS
+
+========== P1-C3 BATCH 09 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C3 BATCH 09: PASS
+
+========== P1-C4 BATCH 00 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 00: PASS
+
+========== P1-C4 BATCH 01 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 01: PASS
+
+========== P1-C4 BATCH 02 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 02: PASS
+
+========== P1-C4 BATCH 03 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 03: PASS
+
+========== P1-C4 BATCH 04 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 04: PASS
+
+========== P1-C4 BATCH 05 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 05: PASS
+
+========== P1-C4 BATCH 06 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 06: PASS
+
+========== P1-C4 BATCH 07 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 07: PASS
+
+========== P1-C4 BATCH 08 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 08: PASS
+
+========== P1-C4 BATCH 09 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C4 BATCH 09: PASS
+
+========== P1-C5 BATCH 00 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 00: PASS
+
+========== P1-C5 BATCH 01 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 01: PASS
+
+========== P1-C5 BATCH 02 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 02: PASS
+
+========== P1-C5 BATCH 03 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 03: PASS
+
+========== P1-C5 BATCH 04 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 04: PASS
+
+========== P1-C5 BATCH 05 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 05: PASS
+
+========== P1-C5 BATCH 06 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 06: PASS
+
+========== P1-C5 BATCH 07 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 07: PASS
+
+========== P1-C5 BATCH 08 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 08: PASS
+
+========== P1-C5 BATCH 09 ==========
+Compile: PASS
+Captured samples : 100
+Total checks     : 36429
+Total errors     : 0
+C5 BATCH 09: PASS
+
+========== FINAL SUMMARY ==========
+Passed batches : 50
+Failed batches : 0
+CSV            : fpga/de0_nano/benchmark/results/accuracy_sweep/batch_summary.csv
+ACCURACY BENCHMARK SWEEP: PASS

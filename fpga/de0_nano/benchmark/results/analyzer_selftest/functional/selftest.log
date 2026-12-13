@@ -1,0 +1,27 @@
+========== NORMAL CAPTURES ==========
+normal_P0_C3              | expected=PASS | actual=PASS | TEST=PASS
+normal_P1_C1              | expected=PASS | actual=PASS | TEST=PASS
+normal_P1_C2              | expected=PASS | actual=PASS | TEST=PASS
+normal_P1_C3              | expected=PASS | actual=PASS | TEST=PASS
+normal_P1_C4              | expected=PASS | actual=PASS | TEST=PASS
+normal_P1_C5              | expected=PASS | actual=PASS | TEST=PASS
+normal_P2_C3              | expected=PASS | actual=PASS | TEST=PASS
+
+========== FAULT CAPTURES ==========
+fault_input               | expected=FAIL | actual=FAIL | TEST=PASS
+fault_output              | expected=FAIL | actual=FAIL | TEST=PASS
+fault_latency             | expected=FAIL | actual=FAIL | TEST=PASS
+fault_ii                  | expected=FAIL | actual=FAIL | TEST=PASS
+fault_missing_output      | expected=FAIL | actual=FAIL | TEST=PASS
+fault_output_index        | expected=FAIL | actual=FAIL | TEST=PASS
+fault_expected_valid      | expected=FAIL | actual=FAIL | TEST=PASS
+fault_hardware_fail       | expected=FAIL | actual=FAIL | TEST=PASS
+
+========== FINAL SELFTEST SUMMARY ==========
+Normal test cases : 7
+Fault test cases  : 8
+Total test cases  : 15
+Passed            : 15
+Failed            : 0
+Summary           : /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/analyzer_selftest/functional/selftest_summary.csv
+HW-08.7.3 SELFTEST: PASS

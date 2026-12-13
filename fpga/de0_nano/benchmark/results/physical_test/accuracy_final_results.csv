@@ -1,0 +1,6 @@
+configuration,expected_samples,captured_samples,golden_mismatches,fpga_mae,fpga_rmse,fpga_max_error,simulation_mae,simulation_rmse,simulation_max_error,status
+P1_C1,1000,,,,,,,,,NOT_TESTED
+P1_C2,1000,,,,,,,,,NOT_TESTED
+P1_C3,1000,,,,,,,,,NOT_TESTED
+P1_C4,1000,,,,,,,,,NOT_TESTED
+P1_C5,1000,,,,,,,,,NOT_TESTED

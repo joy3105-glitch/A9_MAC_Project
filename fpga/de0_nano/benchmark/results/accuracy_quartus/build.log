@@ -1,0 +1,59 @@
+C1 batch_00: PASS | full_compile | ROM=800 | 50.25s
+C1 batch_01: PASS | direct_mif_update | ROM=800 | 6.86s
+C1 batch_02: PASS | direct_mif_update | ROM=800 | 6.83s
+C1 batch_03: PASS | direct_mif_update | ROM=800 | 6.78s
+C1 batch_04: PASS | direct_mif_update | ROM=800 | 6.56s
+C1 batch_05: PASS | direct_mif_update | ROM=800 | 2.74s
+C1 batch_06: PASS | direct_mif_update | ROM=800 | 2.71s
+C1 batch_07: PASS | direct_mif_update | ROM=800 | 2.57s
+C1 batch_08: PASS | direct_mif_update | ROM=800 | 2.62s
+C1 batch_09: PASS | direct_mif_update | ROM=800 | 2.57s
+C2 batch_00: PASS | full_compile | ROM=800 | 24.04s
+C2 batch_01: PASS | direct_mif_update | ROM=800 | 2.57s
+C2 batch_02: PASS | direct_mif_update | ROM=800 | 2.6s
+C2 batch_03: PASS | direct_mif_update | ROM=800 | 3.28s
+C2 batch_04: PASS | direct_mif_update | ROM=800 | 7.26s
+C2 batch_05: PASS | direct_mif_update | ROM=800 | 7.0s
+C2 batch_06: PASS | direct_mif_update | ROM=800 | 7.89s
+C2 batch_07: PASS | direct_mif_update | ROM=800 | 8.07s
+C2 batch_08: PASS | direct_mif_update | ROM=800 | 8.75s
+C2 batch_09: PASS | direct_mif_update | ROM=800 | 8.7s
+C3 batch_00: PASS | full_compile | ROM=800 | 68.13s
+C3 batch_01: PASS | direct_mif_update | ROM=800 | 7.63s
+C3 batch_02: PASS | direct_mif_update | ROM=800 | 7.83s
+C3 batch_03: PASS | direct_mif_update | ROM=800 | 3.38s
+C3 batch_04: PASS | direct_mif_update | ROM=800 | 4.81s
+C3 batch_05: PASS | direct_mif_update | ROM=800 | 7.08s
+C3 batch_06: PASS | direct_mif_update | ROM=800 | 6.99s
+C3 batch_07: PASS | direct_mif_update | ROM=800 | 6.93s
+C3 batch_08: PASS | direct_mif_update | ROM=800 | 6.92s
+C3 batch_09: PASS | direct_mif_update | ROM=800 | 6.91s
+C4 batch_00: PASS | full_compile | ROM=800 | 59.16s
+C4 batch_01: PASS | direct_mif_update | ROM=800 | 7.39s
+C4 batch_02: PASS | direct_mif_update | ROM=800 | 8.28s
+C4 batch_03: PASS | direct_mif_update | ROM=800 | 8.0s
+C4 batch_04: PASS | direct_mif_update | ROM=800 | 7.18s
+C4 batch_05: PASS | direct_mif_update | ROM=800 | 7.05s
+C4 batch_06: PASS | direct_mif_update | ROM=800 | 8.27s
+C4 batch_07: PASS | direct_mif_update | ROM=800 | 7.56s
+C4 batch_08: PASS | direct_mif_update | ROM=800 | 3.83s
+C4 batch_09: PASS | direct_mif_update | ROM=800 | 4.75s
+C5 batch_00: PASS | full_compile | ROM=800 | 37.99s
+C5 batch_01: PASS | direct_mif_update | ROM=800 | 2.66s
+C5 batch_02: PASS | direct_mif_update | ROM=800 | 2.72s
+C5 batch_03: PASS | direct_mif_update | ROM=800 | 2.79s
+C5 batch_04: PASS | direct_mif_update | ROM=800 | 2.68s
+C5 batch_05: PASS | direct_mif_update | ROM=800 | 2.75s
+C5 batch_06: PASS | direct_mif_update | ROM=800 | 2.69s
+C5 batch_07: PASS | direct_mif_update | ROM=800 | 2.56s
+C5 batch_08: PASS | direct_mif_update | ROM=800 | 2.63s
+C5 batch_09: PASS | direct_mif_update | ROM=800 | 2.66s
+========================================
+ACCURACY BITSTREAM GENERATION: PASS
+Total SOF       : 50
+Full compilation: 5
+MIF updates     : 45
+ROM words       : 40000
+ROM mismatches  : 0
+Physical test   : NOT TESTED
+========================================

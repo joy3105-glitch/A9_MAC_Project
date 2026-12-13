@@ -1,0 +1,50 @@
+
+========== C1 ==========
+Samples      : 1000
+Vectors      : 8000
+Batches      : 10
+MAE          : 0.09948110
+RMSE         : 0.12448749
+Max Error    : 0.44791830
+MATCH OLD SWEEP: PASS
+
+========== C2 ==========
+Samples      : 1000
+Vectors      : 8000
+Batches      : 10
+MAE          : 0.02807671
+RMSE         : 0.03527891
+Max Error    : 0.11458170
+MATCH OLD SWEEP: PASS
+
+========== C3 ==========
+Samples      : 1000
+Vectors      : 8000
+Batches      : 10
+MAE          : 0.01652622
+RMSE         : 0.01958046
+Max Error    : 0.04930690
+MATCH OLD SWEEP: PASS
+
+========== C4 ==========
+Samples      : 1000
+Vectors      : 8000
+Batches      : 10
+MAE          : 0.01564879
+RMSE         : 0.01812609
+Max Error    : 0.03625339
+MATCH OLD SWEEP: PASS
+
+========== C5 ==========
+Samples      : 1000
+Vectors      : 8000
+Batches      : 10
+MAE          : 0.01558777
+RMSE         : 0.01802058
+Max Error    : 0.03132426
+MATCH OLD SWEEP: PASS
+
+========== FINAL SUMMARY ==========
+Configurations : 5
+Total vectors  : 40000
+ACCURACY VECTOR GENERATION: PASS

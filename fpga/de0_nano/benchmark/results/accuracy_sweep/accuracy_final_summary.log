@@ -1,0 +1,80 @@
+======================================
+MAC ACCURACY BENCHMARK FINAL SUMMARY
+======================================
+
+========== P1-C1 ==========
+Samples          : 1000
+Golden mismatches: 0
+Actual MAE       : 0.0994810959
+Reference MAE    : 0.0994810959
+Actual RMSE      : 0.1244874898
+Reference RMSE   : 0.1244874898
+Actual Max Error : 0.4479182952
+Reference Max    : 0.4479182952
+Delta MAE        : 0.000e+00
+Delta RMSE       : 0.000e+00
+Delta Max Error  : 0.000e+00
+Comparison       : PASS
+
+========== P1-C2 ==========
+Samples          : 1000
+Golden mismatches: 0
+Actual MAE       : 0.0280767092
+Reference MAE    : 0.0280767092
+Actual RMSE      : 0.0352789094
+Reference RMSE   : 0.0352789094
+Actual Max Error : 0.1145817048
+Reference Max    : 0.1145817048
+Delta MAE        : 0.000e+00
+Delta RMSE       : 0.000e+00
+Delta Max Error  : 0.000e+00
+Comparison       : PASS
+
+========== P1-C3 ==========
+Samples          : 1000
+Golden mismatches: 0
+Actual MAE       : 0.0165262193
+Reference MAE    : 0.0165262193
+Actual RMSE      : 0.0195804625
+Reference RMSE   : 0.0195804625
+Actual Max Error : 0.0493069021
+Reference Max    : 0.0493069021
+Delta MAE        : 0.000e+00
+Delta RMSE       : 0.000e+00
+Delta Max Error  : 0.000e+00
+Comparison       : PASS
+
+========== P1-C4 ==========
+Samples          : 1000
+Golden mismatches: 0
+Actual MAE       : 0.0156487882
+Reference MAE    : 0.0156487882
+Actual RMSE      : 0.0181260881
+Reference RMSE   : 0.0181260881
+Actual Max Error : 0.0362533856
+Reference Max    : 0.0362533856
+Delta MAE        : 0.000e+00
+Delta RMSE       : 0.000e+00
+Delta Max Error  : 0.000e+00
+Comparison       : PASS
+
+========== P1-C5 ==========
+Samples          : 1000
+Golden mismatches: 0
+Actual MAE       : 0.0155877659
+Reference MAE    : 0.0155877659
+Actual RMSE      : 0.0180205764
+Reference RMSE   : 0.0180205764
+Actual Max Error : 0.0313242567
+Reference Max    : 0.0313242567
+Delta MAE        : 0.000e+00
+Delta RMSE       : 0.000e+00
+Delta Max Error  : 0.000e+00
+Comparison       : PASS
+
+========== FINAL SUMMARY ==========
+Configurations   : 5
+Passed configs   : 5
+Total samples    : 5000
+Golden mismatches: 0
+ACCURACY FINAL COMPARISON: PASS

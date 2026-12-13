@@ -1,0 +1,13 @@
+{
+    "data_source": "SYNTHETIC_SELFTEST",
+    "expected_configurations": 5,
+    "passed_configurations": 5,
+    "failed_configurations": 0,
+    "incomplete_configurations": 0,
+    "not_tested_configurations": 0,
+    "expected_batches": 50,
+    "passed_batches": 50,
+    "expected_samples": 5000,
+    "captured_samples": 5000,
+    "status": "PASS"
+}

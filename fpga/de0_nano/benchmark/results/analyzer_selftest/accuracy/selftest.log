@@ -1,0 +1,78 @@
+========== NORMAL ACCURACY CAPTURES ==========
+[01/50] P1_C1 batch_00: PASS | vectors=800 | samples=100 | MAE=0.08937205
+[02/50] P1_C1 batch_01: PASS | vectors=800 | samples=100 | MAE=0.09618547
+[03/50] P1_C1 batch_02: PASS | vectors=800 | samples=100 | MAE=0.09089931
+[04/50] P1_C1 batch_03: PASS | vectors=800 | samples=100 | MAE=0.10410253
+[05/50] P1_C1 batch_04: PASS | vectors=800 | samples=100 | MAE=0.11232251
+[06/50] P1_C1 batch_05: PASS | vectors=800 | samples=100 | MAE=0.09782968
+[07/50] P1_C1 batch_06: PASS | vectors=800 | samples=100 | MAE=0.10120472
+[08/50] P1_C1 batch_07: PASS | vectors=800 | samples=100 | MAE=0.09239937
+[09/50] P1_C1 batch_08: PASS | vectors=800 | samples=100 | MAE=0.10432210
+[10/50] P1_C1 batch_09: PASS | vectors=800 | samples=100 | MAE=0.10617321
+[11/50] P1_C2 batch_00: PASS | vectors=800 | samples=100 | MAE=0.02410097
+[12/50] P1_C2 batch_01: PASS | vectors=800 | samples=100 | MAE=0.02760896
+[13/50] P1_C2 batch_02: PASS | vectors=800 | samples=100 | MAE=0.02882803
+[14/50] P1_C2 batch_03: PASS | vectors=800 | samples=100 | MAE=0.02908365
+[15/50] P1_C2 batch_04: PASS | vectors=800 | samples=100 | MAE=0.02487902
+[16/50] P1_C2 batch_05: PASS | vectors=800 | samples=100 | MAE=0.03223828
+[17/50] P1_C2 batch_06: PASS | vectors=800 | samples=100 | MAE=0.02879342
+[18/50] P1_C2 batch_07: PASS | vectors=800 | samples=100 | MAE=0.02836676
+[19/50] P1_C2 batch_08: PASS | vectors=800 | samples=100 | MAE=0.02622178
+[20/50] P1_C2 batch_09: PASS | vectors=800 | samples=100 | MAE=0.03064622
+[21/50] P1_C3 batch_00: PASS | vectors=800 | samples=100 | MAE=0.01715983
+[22/50] P1_C3 batch_01: PASS | vectors=800 | samples=100 | MAE=0.01527982
+[23/50] P1_C3 batch_02: PASS | vectors=800 | samples=100 | MAE=0.01672939
+[24/50] P1_C3 batch_03: PASS | vectors=800 | samples=100 | MAE=0.01684068
+[25/50] P1_C3 batch_04: PASS | vectors=800 | samples=100 | MAE=0.01667088
+[26/50] P1_C3 batch_05: PASS | vectors=800 | samples=100 | MAE=0.01597052
+[27/50] P1_C3 batch_06: PASS | vectors=800 | samples=100 | MAE=0.01670790
+[28/50] P1_C3 batch_07: PASS | vectors=800 | samples=100 | MAE=0.01709463
+[29/50] P1_C3 batch_08: PASS | vectors=800 | samples=100 | MAE=0.01631114
+[30/50] P1_C3 batch_09: PASS | vectors=800 | samples=100 | MAE=0.01649741
+[31/50] P1_C4 batch_00: PASS | vectors=800 | samples=100 | MAE=0.01616307
+[32/50] P1_C4 batch_01: PASS | vectors=800 | samples=100 | MAE=0.01495690
+[33/50] P1_C4 batch_02: PASS | vectors=800 | samples=100 | MAE=0.01614155
+[34/50] P1_C4 batch_03: PASS | vectors=800 | samples=100 | MAE=0.01574238
+[35/50] P1_C4 batch_04: PASS | vectors=800 | samples=100 | MAE=0.01562816
+[36/50] P1_C4 batch_05: PASS | vectors=800 | samples=100 | MAE=0.01510092
+[37/50] P1_C4 batch_06: PASS | vectors=800 | samples=100 | MAE=0.01572871
+[38/50] P1_C4 batch_07: PASS | vectors=800 | samples=100 | MAE=0.01553116
+[39/50] P1_C4 batch_08: PASS | vectors=800 | samples=100 | MAE=0.01558137
+[40/50] P1_C4 batch_09: PASS | vectors=800 | samples=100 | MAE=0.01591367
+[41/50] P1_C5 batch_00: PASS | vectors=800 | samples=100 | MAE=0.01612443
+[42/50] P1_C5 batch_01: PASS | vectors=800 | samples=100 | MAE=0.01490529
+[43/50] P1_C5 batch_02: PASS | vectors=800 | samples=100 | MAE=0.01609099
+[44/50] P1_C5 batch_03: PASS | vectors=800 | samples=100 | MAE=0.01559164
+[45/50] P1_C5 batch_04: PASS | vectors=800 | samples=100 | MAE=0.01556448
+[46/50] P1_C5 batch_05: PASS | vectors=800 | samples=100 | MAE=0.01510092
+[47/50] P1_C5 batch_06: PASS | vectors=800 | samples=100 | MAE=0.01571349
+[48/50] P1_C5 batch_07: PASS | vectors=800 | samples=100 | MAE=0.01545708
+[49/50] P1_C5 batch_08: PASS | vectors=800 | samples=100 | MAE=0.01551575
+[50/50] P1_C5 batch_09: PASS | vectors=800 | samples=100 | MAE=0.01581360
+
+========== FINAL METRIC COMPARISON ==========
+P1_C1: PASS | MAE=0.09948110 | RMSE=0.12448749 | MAX=0.44791830
+P1_C2: PASS | MAE=0.02807671 | RMSE=0.03527891 | MAX=0.11458170
+P1_C3: PASS | MAE=0.01652622 | RMSE=0.01958046 | MAX=0.04930690
+P1_C4: PASS | MAE=0.01564879 | RMSE=0.01812609 | MAX=0.03625339
+P1_C5: PASS | MAE=0.01558777 | RMSE=0.01802058 | MAX=0.03132426
+
+========== FAULT CAPTURES ==========
+fault_input                    | actual=FAIL | TEST=PASS
+fault_intermediate_output      | actual=FAIL | TEST=PASS
+fault_final_output             | actual=FAIL | TEST=PASS
+fault_latency                  | actual=FAIL | TEST=PASS
+fault_missing_final_sample     | actual=REJECTED | TEST=PASS
+fault_sample_index             | actual=REJECTED | TEST=PASS
+fault_hardware_fail            | actual=FAIL | TEST=PASS
+
+========== FINAL SELFTEST SUMMARY ==========
+Data source        : SYNTHETIC_SELFTEST
+Normal batches     : 50/50 PASS
+Fault test cases   : 7/7 PASS
+Configurations     : 5/5 PASS
+Total vectors      : 40000
+Total samples      : 5000
+Golden mismatches  : 0
+Metric comparison  : 5/5 PASS
+HW-08.8.5 SELFTEST: PASS

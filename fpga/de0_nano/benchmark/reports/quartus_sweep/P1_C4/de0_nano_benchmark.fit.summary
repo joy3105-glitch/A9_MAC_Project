@@ -1,0 +1,16 @@
+Fitter Status : Successful - Sun Dec 13 14:17:17 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : de0_nano_benchmark
+Top-level Entity Name : de0_nano_benchmark_top
+Family : Cyclone IV E
+Device : EP4CE22F17C6
+Timing Models : Final
+Total logic elements : 797 / 22,320 ( 4 % )
+    Total combinational functions : 769 / 22,320 ( 3 % )
+    Dedicated logic registers : 459 / 22,320 ( 2 % )
+Total registers : 459
+Total pins : 11 / 154 ( 7 % )
+Total virtual pins : 0
+Total memory bits : 21,615 / 608,256 ( 4 % )
+Embedded Multiplier 9-bit elements : 2 / 132 ( 2 % )
+Total PLLs : 0 / 4 ( 0 % )
