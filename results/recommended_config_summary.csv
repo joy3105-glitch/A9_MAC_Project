@@ -1,0 +1,2 @@
+architecture,config,input_width,input_frac,mae,asic_power_at_50mhz_mw,asic_fmax_estimated_mhz,asic_core_area_um2,asic_die_area_um2,latency_cycles,ii_cycles,throughput_at_50mhz_mmac_s,asic_throughput_at_fmax_mmac_s,asic_typical_timing_50mhz,asic_multicorner_timing_50mhz,fpga_logic_elements,fpga_registers,fpga_multiplier_9bit_elements,fpga_memory_bits,fpga_fmax_mhz,fpga_setup_slack_ns,fpga_hold_slack_ns,fpga_timing_50mhz
+P1,C3,10,6,0.016526219274487042,0.8720000000000001,100.1001,25689.6384,31259.5736,2,1,50.0,100.1001,PASS,PASS,202,54,2,0,72.93,6.289,0.186,PASS
