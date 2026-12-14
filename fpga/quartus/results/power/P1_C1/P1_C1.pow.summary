@@ -1,0 +1,12 @@
+Power Analyzer Status : Successful - Mon Dec 14 07:17:59 2026
+Quartus Prime Version : 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+Revision Name : P1_C1
+Top-level Entity Name : mac_pipeline
+Family : Cyclone IV E
+Device : EP4CE22F17C6
+Power Models : Final
+Total Thermal Power Dissipation : 104.65 mW
+Core Dynamic Thermal Power Dissipation : 1.40 mW
+Core Static Thermal Power Dissipation : 77.43 mW
+I/O Thermal Power Dissipation : 25.83 mW
+Power Estimation Confidence : Low: user provided insufficient toggle rate data

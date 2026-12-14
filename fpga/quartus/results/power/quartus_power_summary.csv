@@ -1,0 +1,16 @@
+architecture,config,fpga_total_power_mw,fpga_core_dynamic_power_mw,fpga_core_static_power_mw,fpga_io_power_mw,power_confidence,power_method,default_toggle_rate_percent,target_clock_mhz,ambient_temperature_c
+P0,C1,108.36,1.36,77.43,29.57,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P0,C2,109.73,1.46,77.44,30.83,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P0,C3,111.0,1.7,77.45,31.85,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P0,C4,109.95,1.79,77.45,30.71,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P0,C5,111.08,2.33,77.45,31.3,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P1,C1,104.65,1.4,77.43,25.83,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P1,C2,110.42,1.66,77.44,31.32,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P1,C3,112.32,1.92,77.45,32.95,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P1,C4,110.08,2.03,77.45,30.6,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P1,C5,115.02,3.08,77.47,34.47,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P2,C1,106.75,1.78,77.43,27.54,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P2,C2,111.34,2.63,77.45,31.26,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P2,C3,112.67,2.63,77.45,32.58,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P2,C4,112.27,3.05,77.46,31.77,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25
+P2,C5,113.64,4.51,77.46,31.67,Low: user provided insufficient toggle rate data,vectorless,12.5,50,25

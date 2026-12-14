@@ -634,3 +634,83 @@ và đối chiếu dữ liệu thực tế với Golden Model.
 - [Bitstream verification](../fpga/de0_nano/benchmark/results/bitstream_verification/)
 - [Physical test](../fpga/de0_nano/benchmark/results/physical_test/)
 - [Hardware guide](../fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md)
+
+## FPGA PPA Power Evaluation
+
+- Tool: Quartus Prime 25.1std Lite Edition.
+- Device: Cyclone IV E EP4CE22F17C6.
+- Configurations: P0-P2, C1-C5 (15 configurations).
+- Target clock: 50 MHz.
+- Power estimation method: vectorless estimation.
+- Default core and input I/O toggle rate: 12.5%.
+- Ambient temperature: 25 degrees Celsius.
+- Junction temperature: automatically computed.
+- Assembler: PASS 15/15.
+- Power Analyzer: PASS 15/15.
+- Power estimation confidence: Low for all configurations.
+- No board thermal model was used.
+
+### FPGA power results
+
+- Total thermal power: 104.65-115.02 mW.
+- Core dynamic power: 1.36-4.51 mW.
+- Core static power: 77.43-77.47 mW.
+- I/O thermal power: 25.83-34.47 mW.
+
+### FPGA PPA Pareto analysis
+
+The additional FPGA Pareto analysis minimizes MAE,
+logic elements and total thermal power while maximizing Fmax.
+
+All 15 configurations meet the 50 MHz timing requirement.
+13 of 15 configurations are non-dominated.
+P2-C2 and P2-C4 are dominated.
+
+The previous FPGA Pareto analysis without power is retained.
+
+### Recommended configuration: P1-C3
+
+- MAE: 0.016526219274487042.
+- RMSE: 0.01958046247826434.
+- Maximum error: 0.04930690207828825.
+- FPGA logic elements: 202.
+- FPGA registers: 54.
+- FPGA Fmax: 72.93 MHz.
+- FPGA total thermal power: 112.32 mW.
+- FPGA core dynamic power: 1.92 mW.
+- FPGA core static power: 77.45 mW.
+- FPGA I/O thermal power: 32.95 mW.
+- ASIC estimated power at 50 MHz: 0.872 mW.
+- ASIC estimated Fmax: 100.1001 MHz.
+- ASIC core area: 25689.6384 um2.
+- Latency: 2 cycles.
+- Initiation interval: 1 cycle.
+- Throughput at 50 MHz: 50 MMAC/s.
+- FPGA timing at 50 MHz: PASS.
+- ASIC multicorner timing at 50 MHz: PASS.
+
+### Result files
+
+- results/final_summary.csv
+- results/asic_ppa_summary.csv
+- results/fpga_ppa_summary.csv
+- results/fpga_ppa_pareto.csv
+- results/recommended_config_summary.csv
+- fpga/quartus/results/power/quartus_power_summary.csv
+
+### Limitations
+
+FPGA power values are post-fitting estimates, not
+physical board measurements. Vectorless estimation
+has low confidence because simulation-derived switching
+activity was not supplied.
+
+FPGA total thermal power includes device static power
+and I/O power. It must not be directly interpreted as
+MAC-only dynamic power or compared with ASIC power
+as a technology-normalized measurement.
+
+The FPGA PPA Pareto results are conditional on the
+estimated power values and selected objectives.
+
+Physical board verification remains unconfirmed.
