@@ -1,0 +1,52 @@
+VCD info: dumpfile fpga/de0_nano/benchmark/results/de0_nano_benchmark.vcd opened for output.
+======================================
+DE0-NANO BENCHMARK TOP TEST
+Configuration: P1-C3
+======================================
+RESET AND READY TEST COMPLETE
+BUTTON BOUNCE TEST COMPLETE
+
+========== RUN 1 ==========
+LED           : 0a
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 0
+Timing errors : 0
+Latency       : 2
+II            : 1
+Run cycles    : 662
+HELD BUTTON TEST COMPLETE
+
+========== RUN 2 ==========
+LED           : 0a
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 0
+Timing errors : 0
+Latency       : 2
+II            : 1
+Run cycles    : 662
+RESTART TEST COMPLETE
+ACTIVE RESET TEST COMPLETE
+
+========== RUN 3 ==========
+LED           : 0a
+Input count   : 655
+Output count  : 655
+Check count   : 655
+Data errors   : 0
+Timing errors : 0
+Latency       : 2
+II            : 1
+Run cycles    : 662
+
+========== FINAL SUMMARY ==========
+Start events   : 4
+Completed runs : 3
+Total checks   : 55
+Total errors   : 0
+Final LED      : 0a
+DE0-NANO BENCHMARK TOP TEST: PASS
+fpga/de0_nano/benchmark/tb/de0_nano_benchmark_tb.sv:436: $finish called at 42800000 (1ps)

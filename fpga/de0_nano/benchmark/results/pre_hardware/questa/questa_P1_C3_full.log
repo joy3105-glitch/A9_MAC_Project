@@ -1,0 +1,199 @@
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# do run_top_P1_C3.do
+# 
+# if {![file isdirectory work]} {
+#     vlib work
+# }
+# 
+# vmap work work
+# Questa Altera Starter FPGA Edition-64 vmap 2025.2 Lib Mapping Utility 2025.05 May 31 2025
+# vmap work work 
+# ** Note: (vmap-220) 'C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini' is used as the ini file.
+# Copying C:/altera_lite/25.1std/questa_fse/win64/../modelsim.ini to modelsim.ini
+# Modifying modelsim.ini
+# 
+# vlog -sv \
+#     rtl/mac_parameterized.sv \
+#     rtl/mac_pipeline.sv \
+#     rtl/mac_pipeline2.sv \
+#     fpga/de0_nano/benchmark/rtl/mac_benchmark_rom.sv \
+#     fpga/de0_nano/benchmark/rtl/mac_benchmark_dut.sv \
+#     fpga/de0_nano/benchmark/rtl/mac_benchmark_core.sv \
+#     fpga/de0_nano/benchmark/rtl/de0_nano_benchmark_top.sv \
+#     fpga/de0_nano/benchmark/tb/de0_nano_benchmark_tb.sv
+# Questa Altera Starter FPGA Edition-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+# Start time: 08:44:28 on Dec 14,2026
+# vlog -reportprogress 300 -sv rtl/mac_parameterized.sv rtl/mac_pipeline.sv rtl/mac_pipeline2.sv fpga/de0_nano/benchmark/rtl/mac_benchmark_rom.sv fpga/de0_nano/benchmark/rtl/mac_benchmark_dut.sv fpga/de0_nano/benchmark/rtl/mac_benchmark_core.sv fpga/de0_nano/benchmark/rtl/de0_nano_benchmark_top.sv fpga/de0_nano/benchmark/tb/de0_nano_benchmark_tb.sv 
+# ** Note: (vlog-220) 'modelsim.ini' is used as the ini file.
+# -- Compiling module mac_parameterized
+# -- Compiling module mac_pipeline
+# -- Compiling module mac_pipeline2
+# -- Compiling module mac_benchmark_rom
+# -- Compiling module mac_benchmark_dut
+# -- Compiling module mac_benchmark_core
+# -- Compiling module de0_nano_benchmark_top
+# -- Compiling module de0_nano_benchmark_tb
+# 
+# Top level modules:
+# 	de0_nano_benchmark_tb
+# End time: 08:44:28 on Dec 14,2026, Elapsed time: 0:00:00
+# Errors: 0, Warnings: 0
+# 
+# vsim -voptargs=+acc work.de0_nano_benchmark_tb
+# ** Note: (vsim-220) 'modelsim.ini' is used as the ini file.
+# vsim -voptargs="+acc" work.de0_nano_benchmark_tb 
+# Start time: 08:44:30 on Dec 14,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Warning: (vopt-10908) Some optimizations are turned off because the +acc switch is in effect.
+# ** Note: (vopt-220) 'modelsim.ini' is used as the ini file.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=1.
+# Loading sv_std.std
+# Loading work.de0_nano_benchmark_tb(fast)
+# Loading work.de0_nano_benchmark_top(fast)
+# Loading work.mac_benchmark_core(fast)
+# Loading work.mac_benchmark_rom(fast)
+# Loading work.mac_benchmark_dut(fast)
+# Loading work.mac_pipeline(fast)
+# 
+# log -r sim:/de0_nano_benchmark_tb/*
+# 
+# onfinish stop
+# 
+# run -all
+# ======================================
+# DE0-NANO BENCHMARK TOP TEST
+# Configuration: P1-C3
+# ======================================
+# RESET AND READY TEST COMPLETE
+# BUTTON BOUNCE TEST COMPLETE
+# 
+# ========== RUN 1 ==========
+# LED           : 0a
+# Input count   : 655
+# Output count  : 655
+# Check count   : 655
+# Data errors   : 0
+# Timing errors : 0
+# Latency       : 2
+# II            : 1
+# Run cycles    : 662
+# HELD BUTTON TEST COMPLETE
+# 
+# ========== RUN 2 ==========
+# LED           : 0a
+# Input count   : 655
+# Output count  : 655
+# Check count   : 655
+# Data errors   : 0
+# Timing errors : 0
+# Latency       : 2
+# II            : 1
+# Run cycles    : 662
+# RESTART TEST COMPLETE
+# ACTIVE RESET TEST COMPLETE
+# 
+# ========== RUN 3 ==========
+# LED           : 0a
+# Input count   : 655
+# Output count  : 655
+# Check count   : 655
+# Data errors   : 0
+# Timing errors : 0
+# Latency       : 2
+# II            : 1
+# Run cycles    : 662
+# 
+# ========== FINAL SUMMARY ==========
+# Start events   : 4
+# Completed runs : 3
+# Total checks   : 55
+# Total errors   : 0
+# Final LED      : 0a
+# DE0-NANO BENCHMARK TOP TEST: PASS
+# ** Note: $finish    : fpga/de0_nano/benchmark/tb/de0_nano_benchmark_tb.sv(436)
+#    Time: 42800 ns  Iteration: 1  Instance: /de0_nano_benchmark_tb
+# Break in Module de0_nano_benchmark_tb at fpga/de0_nano/benchmark/tb/de0_nano_benchmark_tb.sv line 436
+#  view wave
+# .main_pane.wave.interior.cs.body.pw.wf
+#  add wave -r sim:/de0_nano_benchmark_tb/*
+#  wave zoom full
+# {0 ps} {44940 ns}
+delete wave *
+add wave -divider "CLOCK AND CONTROL"
+add wave -label CLOCK_50 sim:/de0_nano_benchmark_tb/CLOCK_50
+add wave -label KEY sim:/de0_nano_benchmark_tb/KEY
+add wave -label RESET sim:/de0_nano_benchmark_tb/dut/rst
+add wave -label START sim:/de0_nano_benchmark_tb/dut/start
+add wave -divider "BENCHMARK STATUS"
+add wave -label RUNNING sim:/de0_nano_benchmark_tb/dut/running
+add wave -label DONE sim:/de0_nano_benchmark_tb/dut/done
+add wave -label PASS sim:/de0_nano_benchmark_tb/dut/pass
+add wave -label FAIL sim:/de0_nano_benchmark_tb/dut/fail
+add wave -label LED -radix hexadecimal sim:/de0_nano_benchmark_tb/LED
+add wave -divider "MAC DATAPATH"
+add wave -label CLEAR_ACC sim:/de0_nano_benchmark_tb/dut/clear_acc
+add wave -label VALID_IN sim:/de0_nano_benchmark_tb/dut/valid_in
+add wave -label A -radix decimal sim:/de0_nano_benchmark_tb/dut/A
+add wave -label B -radix decimal sim:/de0_nano_benchmark_tb/dut/B
+add wave -label VALID_OUT sim:/de0_nano_benchmark_tb/dut/valid_out
+add wave -label EXPECTED_VALID sim:/de0_nano_benchmark_tb/dut/expected_valid
+add wave -label ACTUAL_Y -radix decimal sim:/de0_nano_benchmark_tb/dut/actual_y
+add wave -label EXPECTED_Y -radix decimal sim:/de0_nano_benchmark_tb/dut/expected_y
+add wave -divider "VERIFICATION AND PERFORMANCE"
+add wave -label INPUT_COUNT -radix unsigned sim:/de0_nano_benchmark_tb/dut/input_count
+add wave -label OUTPUT_COUNT -radix unsigned sim:/de0_nano_benchmark_tb/dut/output_count
+add wave -label CHECK_COUNT -radix unsigned sim:/de0_nano_benchmark_tb/dut/check_count
+add wave -label DATA_ERRORS -radix unsigned sim:/de0_nano_benchmark_tb/dut/error_count
+add wave -label TIMING_ERRORS -radix unsigned sim:/de0_nano_benchmark_tb/dut/timing_error_count
+add wave -label LATENCY -radix unsigned sim:/de0_nano_benchmark_tb/dut/latency_cycles
+add wave -label II -radix unsigned sim:/de0_nano_benchmark_tb/dut/ii_cycles
+configure wave -namecolwidth 180
+configure wave -valuecolwidth 100
+wave zoom full
+# {0 ps} {44940 ns}
+write format wave wave_P1_C3.do
+# Paste insertion failed: wave: ** UI-Msg (Warning): (vish-4014) No objects found matching 'wave'.
+# Paste insertion failed: zoom: ** UI-Msg (Warning): (vish-4014) No objects found matching 'zoom'.
+# Paste insertion failed: range: ** UI-Msg (Warning): (vish-4014) No objects found matching 'range'.
+# Paste insertion failed: 0ns: ** UI-Msg (Warning): (vish-4014) No objects found matching '0ns'.
+# Paste insertion failed: 15000ns: ** UI-Msg (Warning): (vish-4014) No objects found matching '15000ns'.
+wave zoom range 0ns 15000ns
+# {0 ps} {15 us}
+# Paste insertion failed: wave: ** UI-Msg (Warning): (vish-4014) No objects found matching 'wave'.
+# Paste insertion failed: zoom: ** UI-Msg (Warning): (vish-4014) No objects found matching 'zoom'.
+# Paste insertion failed: range: ** UI-Msg (Warning): (vish-4014) No objects found matching 'range'.
+# Paste insertion failed: 0ns: ** UI-Msg (Warning): (vish-4014) No objects found matching '0ns'.
+# Paste insertion failed: 15000ns: ** UI-Msg (Warning): (vish-4014) No objects found matching '15000ns'.
+wave zoom range 0ns 15000ns
+# {0 ps} {15 us}
+wave zoom range 0ns 15000ns
+# {0 ps} {15 us}
+wave zoom range 0ns 1500ns
+# {0 ps} {1500 ns}
+wave zoom range 1000ns 1300ns
+# {1 us} {1300 ns}
+wave zoom range 0ns 15000ns
+# {0 ps} {15 us}
+wave zoom range 0ns 1500ns
+# {0 ps} {1500 ns}
+wave zoom range 0ns 1500ns
+# {0 ps} {1500 ns}
+wave zoom range 1000ns 1300ns
+# {1 us} {1300 ns}
+wave zoom range 42500ns 42800ns
+# {42500 ns} {42800 ns}
+write format wave wave_P1_C3.do
+transcript file questa_P1_C3_final.log
