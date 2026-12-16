@@ -1,0 +1,21 @@
+
+# Python generated files
+__pycache__/
+*.pyc
+*.pyo
+
+# Simulation executables
+*.vvp
+
+# Temporary simulator files
+transcript
+*.vstf
+*.wlf
+
+# Quartus generated databases
+db/
+incremental_db/
+output_files/
+.qsys_edit/
+*.qws
+*.qdf

@@ -1,0 +1,31 @@
+{
+  "figures": 10,
+  "png_files": 10,
+  "pdf_files": 10,
+  "png_dpi": 300,
+  "source_samples": 5000,
+  "source_batches": 50,
+  "files": [
+    "01_hardware_mae_vs_bitwidth.png",
+    "01_hardware_mae_vs_bitwidth.pdf",
+    "02_hardware_rmse_vs_bitwidth.png",
+    "02_hardware_rmse_vs_bitwidth.pdf",
+    "03_hardware_max_error_vs_bitwidth.png",
+    "03_hardware_max_error_vs_bitwidth.pdf",
+    "04_python_fpga_accuracy_comparison.png",
+    "04_python_fpga_accuracy_comparison.pdf",
+    "05_hardware_absolute_error_distribution.png",
+    "05_hardware_absolute_error_distribution.pdf",
+    "06_hardware_absolute_error_cdf.png",
+    "06_hardware_absolute_error_cdf.pdf",
+    "07_hardware_mae_improvement.png",
+    "07_hardware_mae_improvement.pdf",
+    "08_fpga_golden_model_equivalence.png",
+    "08_fpga_golden_model_equivalence.pdf",
+    "09_hardware_verification_coverage.png",
+    "09_hardware_verification_coverage.pdf",
+    "10_hardware_latency_comparison.png",
+    "10_hardware_latency_comparison.pdf"
+  ],
+  "status": "PASS"
+}

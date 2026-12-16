@@ -1,0 +1,32 @@
+{
+    "configuration": "P1_C2",
+    "batch": 6,
+    "expected_vectors": 800,
+    "input_vectors": 800,
+    "output_vectors": 800,
+    "expected_samples": 100,
+    "captured_samples": 100,
+    "golden_mismatches": 0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "measured_latencies": [
+        2
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "mae": 0.028793421659858005,
+    "mse": 0.0012957104901942188,
+    "rmse": 0.0359959788058919,
+    "max_error": 0.11458170475500773,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/normalized_capture.csv",
+    "status": "PASS",
+    "errors": []
+}
+Summary file: /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/analysis/batch_06_summary.json
+Samples file: /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/analysis/batch_06_samples.csv
+ACCURACY CAPTURE RESULT: PASS

@@ -1,0 +1,8 @@
+configuration,architecture,numeric_config,input_width,input_frac,product_width,product_frac,acc_width,acc_frac,output_width,output_frac,clock_mhz,input_vectors,output_vectors,expected_latency_cycles,measured_latency_cycles,latency_ns,input_ii,output_ii,throughput_mmac_s,input_errors,output_errors,timing_errors,hardware_pass,hardware_fail,status
+P0_C3,P0,C3,10,6,20,12,23,12,8,4,50,655,655,1,1,20.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C1,P1,C1,6,2,12,4,15,4,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C2,P1,C2,8,4,16,8,19,8,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C3,P1,C3,10,6,20,12,23,12,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C4,P1,C4,12,8,24,16,27,16,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C5,P1,C5,16,12,32,24,35,24,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P2_C3,P2,C3,10,6,20,12,23,12,8,4,50,655,655,3,3,60.0,1,1,50.0,0,0,0,1,0,PASS

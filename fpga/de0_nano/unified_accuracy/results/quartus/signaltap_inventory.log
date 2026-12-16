@@ -1,0 +1,1651 @@
+========== 1. ISSP CONNECTIVITY ==========
+ 38. Port Connectivity Checks: "accuracy_issp_control:u_control|altsource_probe:u_issp"
+ 39. In-System Memory Content Editor Settings
+ 40. Post-Synthesis Netlist Statistics for Top Partition
+ 41. Post-Synthesis Netlist Statistics for Partition sld_hub:auto_hub
+ 42. Elapsed Time Per Partition
+ 43. Analysis & Synthesis Messages
+
+
+
+----------------
+; Legal Notice ;
+----------------
+Copyright (C) 2025  Altera Corporation. All rights reserved.
+Your use of Altera Corporation's design tools, logic functions 
+and other software and tools, and any partner logic 
+functions, and any output files from any of the foregoing 
+(including device programming or simulation files), and any 
+associated documentation or information are expressly subject 
+to the terms and conditions of the Altera Program License 
+Subscription Agreement, the Altera Quartus Prime License Agreement,
+the Altera IP License Agreement, or other applicable license
+agreement, including, without limitation, that your use is for
+the sole purpose of programming logic devices manufactured by
+Altera and sold by Altera or its authorized distributors.  Please
+refer to the Altera Software License Subscription Agreements 
+on the Quartus Prime software download page.
+
+
+
++--------------------------------------------------------------------------------------+
+; Analysis & Synthesis Summary                                                         ;
++------------------------------------+-------------------------------------------------+
+; Analysis & Synthesis Status        ; Successful - Wed Dec 16 19:31:40 2026           ;
+; Quartus Prime Version              ; 25.1std.0 Build 1129 10/21/2025 SC Lite Edition ;
+; Revision Name                      ; unified_accuracy                                ;
+; Top-level Entity Name              ; unified_accuracy_top                            ;
+--
+; Port Connectivity Checks: "accuracy_issp_control:u_control|altsource_probe:u_issp"                                                                                                 ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; Port            ; Type   ; Severity ; Details                                                                                                                                      ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+; source_ena      ; Input  ; Info     ; Stuck at VCC                                                                                                                                 ;
+; raw_tck         ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; tdi             ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; usr1            ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_cdr  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_sdr  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_e1dr ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_udr  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_cir  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_uir  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; jtag_state_tlr  ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; clr             ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; ena             ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; ir_in           ; Input  ; Warning  ; Declared by entity but not connected by instance. If a default value exists, it will be used.  Otherwise, the port will be connected to GND. ;
+; ir_out          ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
+; tdo             ; Output ; Warning  ; Declared by entity but not connected by instance. Logic that only feeds a dangling port will be removed.                                     ;
++-----------------+--------+----------+----------------------------------------------------------------------------------------------------------------------------------------------+
+
+
++-------------------------------------------------------------------------------------------------------------------------------------------------------------------------+
+; In-System Memory Content Editor Settings                                                                                                                                ;
++----------------+-------------+-------+-------+------------+-------------------------------------------------------------------------------------------------------------+
+; Instance Index ; Instance ID ; Width ; Depth ; Mode       ; Hierarchy Location                                                                                          ;
++----------------+-------------+-------+-------+------------+-------------------------------------------------------------------------------------------------------------+
+; 0              ; ACCV        ; 41    ; 800   ; Read/Write ; unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated ;
++----------------+-------------+-------+-------+------------+-------------------------------------------------------------------------------------------------------------+
+
+
++-----------------------------------------------------+
+; Post-Synthesis Netlist Statistics for Top Partition ;
++-----------------------+-----------------------------+
+; Type                  ; Count                       ;
+
+========== 2. ISSP WRAPPER ==========
+module accuracy_issp_control (
+    input  wire clk,
+
+    input  wire [127:0] probe_data,
+
+    output wire [15:0] source_data
+);
+
+    altsource_probe #(
+        .lpm_type("altsource_probe"),
+
+        .instance_id("ACCT"),
+
+        .sld_auto_instance_index("YES"),
+
+        .source_width(16),
+        .probe_width(128),
+
+        .source_initial_value("0"),
+
+        .enable_metastability("YES")
+
+    ) u_issp (
+
+        .source_clk(clk),
+        .source_ena(1'b1),
+
+        .source(source_data),
+        .probe(probe_data)
+
+    );
+
+endmodule
+
+========== 3. SELECTOR WARNING ==========
+    40	                (g == 1) ? 8  :
+    41	                (g == 2) ? 10 :
+    42	                (g == 3) ? 12 : 16;
+    43	
+    44	            localparam integer IF =
+    45	                (g == 0) ? 2  :
+    46	                (g == 1) ? 4  :
+    47	                (g == 2) ? 6  :
+    48	                (g == 3) ? 8  : 12;
+    49	
+    50	            localparam integer AW = 2 * IW + 3;
+    51	            localparam integer AF = 2 * IF;
+    52	
+    53	            localparam [2:0] ID = g;
+    54	
+    55	            wire selected;
+    56	            wire local_rst;
+    57	            wire local_valid;
+    58	            wire local_clear;
+    59	
+    60	            wire signed [IW-1:0] local_a;
+    61	            wire signed [IW-1:0] local_b;
+    62	
+    63	            assign selected =
+    64	                config_valid && (config_id == ID);
+    65	
+
+========== 4. UNIFIED TOP RTL ==========
+module unified_accuracy_top #(
+    parameter integer START_DELAY_CYCLES = 250000000,
+    parameter integer KEY_DEBOUNCE_CYCLES = 500000
+)(
+    input  wire CLOCK_50,
+    input  wire [1:0] KEY,
+
+    output wire [7:0] LED
+);
+
+    // =========================================
+    // 1. Clock and reset
+    // =========================================
+
+    wire clk = CLOCK_50;
+
+    reg [1:0] reset_sync;
+
+    always @(posedge clk or negedge KEY[0]) begin
+
+        if (!KEY[0])
+            reset_sync <= 2'b00;
+        else
+            reset_sync <= {reset_sync[0], 1'b1};
+
+    end
+
+    wire rst = !reset_sync[1];
+
+    // =========================================
+    // 2. KEY1 synchronization and debounce
+    // =========================================
+
+    localparam integer KEY_COUNT_WIDTH =
+        (KEY_DEBOUNCE_CYCLES > 1)
+        ? $clog2(KEY_DEBOUNCE_CYCLES)
+        : 1;
+
+    reg [1:0] key_sync;
+
+    reg key_stable;
+    reg key_previous;
+
+    reg [KEY_COUNT_WIDTH-1:0] key_count;
+
+    always @(posedge clk) begin
+
+        if (rst) begin
+
+            key_sync     <= 2'b11;
+            key_stable   <= 1'b1;
+            key_previous <= 1'b1;
+            key_count    <= '0;
+
+        end
+        else begin
+
+            key_sync <= {key_sync[0], KEY[1]};
+
+            key_previous <= key_stable;
+
+            if (key_sync[1] == key_stable) begin
+
+                key_count <= '0;
+
+            end
+            else if (
+                key_count == KEY_DEBOUNCE_CYCLES-1
+            ) begin
+
+                key_stable <= key_sync[1];
+                key_count  <= '0;
+
+            end
+            else begin
+
+                key_count <= key_count + 1'b1;
+
+            end
+
+        end
+
+    end
+
+    wire manual_start =
+        key_previous && !key_stable && !rst;
+
+    // =========================================
+    // 3. ISSP control and status interface
+    // =========================================
+
+    wire [15:0] source_data;
+    wire [127:0] probe_data;
+
+    accuracy_issp_control u_control (
+        .clk(clk),
+        .probe_data(probe_data),
+        .source_data(source_data)
+    );
+
+    // =========================================
+    // 4. Debug and status signals
+    // =========================================
+
+    (* keep = "true" *) wire start;
+    (* keep = "true" *) wire pending;
+    (* keep = "true" *) wire start_ack;
+
+    (* keep = "true" *) wire [2:0] selected_config;
+    (* keep = "true" *) wire [3:0] selected_batch;
+
+    (* keep = "true" *) wire [2:0] active_config;
+    (* keep = "true" *) wire config_error;
+
+    (* keep = "true" *) wire running;
+    (* keep = "true" *) wire done;
+    (* keep = "true" *) wire pass;
+    (* keep = "true" *) wire fail;
+    (* keep = "true" *) wire timeout;
+
+    (* keep = "true" *) wire [31:0] input_count;
+    (* keep = "true" *) wire [31:0] output_count;
+    (* keep = "true" *) wire [31:0] check_count;
+    (* keep = "true" *) wire [31:0] error_count;
+    (* keep = "true" *) wire [31:0] timing_error_count;
+
+    (* keep = "true" *) wire [31:0] cycle_count;
+    (* keep = "true" *) wire [31:0] latency_cycles;
+    (* keep = "true" *) wire [31:0] ii_cycles;
+
+    (* keep = "true" *) wire valid_in;
+    (* keep = "true" *) wire valid_out;
+    (* keep = "true" *) wire clear_acc;
+
+    (* keep = "true" *) wire signed [15:0] A;
+    (* keep = "true" *) wire signed [15:0] B;
+
+    (* keep = "true" *) wire signed [7:0] actual_y;
+    (* keep = "true" *) wire signed [7:0] expected_y;
+
+    (* keep = "true" *) wire [31:0] output_index;
+    (* keep = "true" *) wire expected_valid;
+
+    (* preserve *) reg [3:0] active_batch;
+
+    always @(posedge clk) begin
+
+        if (rst)
+            active_batch <= 4'd0;
+        else if (start && !running)
+            active_batch <= selected_batch;
+
+    end
+
+    // =========================================
+    // 5. Start controller
+    // =========================================
+
+    accuracy_start_controller #(
+        .START_DELAY_CYCLES(START_DELAY_CYCLES)
+    ) u_start_controller (
+
+        .clk(clk),
+        .rst(rst),
+
+        .source_data(source_data),
+        .manual_start(manual_start),
+        .running(running),
+
+        .selected_config(selected_config),
+        .selected_batch(selected_batch),
+
+        .start(start),
+        .pending(pending),
+        .start_ack(start_ack)
+
+    );
+
+    // =========================================
+    // 6. Unified accuracy verification core
+    // =========================================
+
+    unified_accuracy_core u_core (
+
+        .clk(clk),
+        .rst(rst),
+        .start(start),
+
+        .config_id(selected_config),
+        .active_config(active_config),
+        .config_error(config_error),
+
+        .running(running),
+        .done(done),
+        .pass(pass),
+        .fail(fail),
+
+        .input_count(input_count),
+        .output_count(output_count),
+        .check_count(check_count),
+        .error_count(error_count),
+        .timing_error_count(timing_error_count),
+
+        .cycle_count(cycle_count),
+        .latency_cycles(latency_cycles),
+        .ii_cycles(ii_cycles),
+
+        .timeout(timeout),
+
+        .valid_in(valid_in),
+        .valid_out(valid_out),
+        .clear_acc(clear_acc),
+
+        .A(A),
+        .B(B),
+
+        .actual_y(actual_y),
+        .expected_y(expected_y),
+
+        .output_index(output_index),
+        .expected_valid(expected_valid)
+
+    );
+
+    // =========================================
+    // 7. Pack 128-bit ISSP probe
+    // =========================================
+
+    assign probe_data[0] = running;
+    assign probe_data[1] = done;
+    assign probe_data[2] = pass;
+    assign probe_data[3] = fail;
+    assign probe_data[4] = timeout;
+    assign probe_data[5] = config_error;
+    assign probe_data[6] = pending;
+    assign probe_data[7] = start_ack;
+
+    assign probe_data[10:8] = active_config;
+    assign probe_data[14:11] = active_batch;
+    assign probe_data[15] = rst;
+
+    assign probe_data[31:16]   = input_count[15:0];
+    assign probe_data[47:32]   = output_count[15:0];
+    assign probe_data[63:48]   = check_count[15:0];
+    assign probe_data[79:64]   = error_count[15:0];
+    assign probe_data[95:80]   = timing_error_count[15:0];
+    assign probe_data[111:96]  = latency_cycles[15:0];
+    assign probe_data[127:112] = ii_cycles[15:0];
+
+    // =========================================
+    // 8. Board LED indicators
+    // =========================================
+
+    assign LED[0] = running;
+    assign LED[1] = pass && !pending && !start;
+    assign LED[2] = fail && !pending && !start;
+    assign LED[3] = done && !pending && !start;
+    assign LED[4] = timeout && !pending && !start;
+    assign LED[5] = (error_count != 0) && !pending && !start;
+    assign LED[6] = (timing_error_count != 0) && !pending && !start;
+    assign LED[7] = pending;
+
+endmodule
+
+========== 5. EXISTING SIGNALTAP GENERATOR ==========
+import argparse
+import copy
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+W = Path("/mnt/c/A9_Quartus/hardware/de0_nano/benchmark")
+
+TEMPLATE = (
+    W / "quartus_signaltap/P1_C3/P1_C3_benchmark.stp"
+)
+
+WIDTHS = {
+    "C1": 6,
+    "C2": 8,
+    "C3": 10,
+    "C4": 12,
+    "C5": 16,
+}
+
+AB_PATTERN = re.compile(r"\|([AB])\[(\d+)\]$")
+
+
+def ab_info(node):
+    match = AB_PATTERN.search(node.get("name", ""))
+
+    if match:
+        return match.group(1), int(match.group(2))
+
+    return None
+
+
+def resize_ab(parent, width):
+    for signal in ("A", "B"):
+        nodes = [
+            node for node in parent
+            if ab_info(node)
+            and ab_info(node)[0] == signal
+        ]
+
+        assert len(nodes) == 10, (
+            parent.tag, signal, len(nodes)
+        )
+
+        template = copy.deepcopy(nodes[0])
+        position = list(parent).index(nodes[0])
+
+        for node in nodes:
+            parent.remove(node)
+
+        for bit in range(width):
+            node = copy.deepcopy(template)
+
+            node.set(
+                "name",
+                AB_PATTERN.sub(
+                    f"|{signal}[{bit}]",
+                    template.get("name")
+                )
+            )
+
+            parent.insert(position + bit, node)
+
+
+def generate(config):
+    width = WIDTHS[config]
+    expected_count = 34 + 2 * width
+
+    tree = ET.parse(TEMPLATE)
+    root = tree.getroot()
+
+    data_vec = root.find(".//data_input_vec")
+    storage_vec = root.find(".//storage_qualifier_input_vec")
+
+    assert data_vec is not None
+    assert storage_vec is not None
+
+    resize_ab(data_vec, width)
+    resize_ab(storage_vec, width)
+
+    data_names = [node.get("name") for node in data_vec]
+    storage_names = [
+        node.get("name") for node in storage_vec
+    ]
+
+    assert len(data_names) == expected_count
+    assert len(set(data_names)) == expected_count
+    assert data_names == storage_names
+
+    data_index = {
+        name: i for i, name in enumerate(data_names)
+    }
+
+    storage_index = {
+        name: i for i, name in enumerate(storage_names)
+    }
+
+    for tag in (
+        "unified_setup_data_view",
+        "data_view",
+        "setup_view",
+    ):
+        view = root.find(f".//{tag}")
+        assert view is not None
+
+        resize_ab(view, width)
+
+        indexed_nodes = []
+
+        for node in view.iter():
+            name = node.get("name")
+
+            if "data_index" in node.attrib:
+                assert name in data_index
+
+                node.set(
+                    "data_index",
+                    str(data_index[name])
+                )
+
+                indexed_nodes.append(name)
+
+            if "storage_index" in node.attrib:
+                assert name in storage_index
+
+                node.set(
+                    "storage_index",
+                    str(storage_index[name])
+                )
+
+        assert len(indexed_nodes) == expected_count
+        assert set(indexed_nodes) == set(data_names)
+
+        print(f"{tag}: PASS")
+
+    trigger = root.find(".//trigger_input_vec")
+
+    assert trigger is not None
+    assert len(trigger) == 1
+    assert trigger[0].get("name").endswith("|running")
+
+    cfg = f"P1_{config}"
+
+    destination = W / "quartus_signaltap" / cfg
+    destination.mkdir(parents=True, exist_ok=True)
+
+    output = destination / f"{cfg}_benchmark.stp"
+
+    if output.resolve() == TEMPLATE.resolve():
+        raise RuntimeError("Cannot overwrite original STP")
+
+    ET.indent(tree, space="  ")
+
+    tree.write(
+        output,
+        encoding="utf-8",
+        xml_declaration=True
+    )
+
+    ET.parse(output)
+
+    print("=" * 50)
+    print("Configuration :", cfg)
+    print("Input width   :", width)
+    print("Data nodes    :", len(data_names))
+    print("Storage nodes :", len(storage_names))
+    print("Trigger nodes :", len(trigger))
+    print("Output        :", output)
+    print("XML CHECK     : PASS")
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "config",
+        choices=["C1", "C2", "C4", "C5"]
+    )
+
+    args = parser.parse_args()
+
+    generate(args.config)
+
+========== 6. ACCURACY SIGNALTAP BUILDER ==========
+import csv
+import hashlib
+import re
+import shutil
+import subprocess
+import time
+from pathlib import Path
+
+
+B = Path(__file__).resolve().parents[1]
+
+W = Path(
+    "/mnt/c/A9_Quartus/hardware/de0_nano/benchmark"
+)
+
+Q = Path(
+    "/mnt/c/altera_lite/25.1std/quartus/bin64"
+)
+
+PROJECT = "de0_nano_benchmark"
+
+CONFIGS = {
+    "C1": (6, 2, 15, 4),
+    "C2": (8, 4, 19, 8),
+    "C3": (10, 6, 23, 12),
+    "C4": (12, 8, 27, 16),
+    "C5": (16, 12, 35, 24),
+}
+
+DEPTH = 800
+SAMPLE_DEPTH = 1024
+
+OUT = B / "bitstreams/accuracy_signaltap_final"
+RESULTS = B / "results/accuracy_signaltap_final"
+REPORTS = B / "reports/accuracy_signaltap_final"
+PROJECTS = B / "quartus_accuracy_signaltap_final"
+
+for folder in (OUT, RESULTS, REPORTS, PROJECTS):
+    folder.mkdir(parents=True, exist_ok=True)
+
+
+def sha256(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
+def run(tool, args, directory, log):
+    command = [str(Q / tool)] + args
+
+    with log.open("w") as f:
+        result = subprocess.run(
+            command,
+            cwd=directory,
+            stdout=f,
+            stderr=subprocess.STDOUT
+        )
+
+    if result.returncode != 0:
+        print(log.read_text(errors="replace")[-6000:])
+        raise RuntimeError(
+            f"{tool} failed: {log}"
+        )
+
+    return log.read_text(errors="replace")
+
+
+def read_hex(path, width):
+    values = [
+        int(line.strip(), 16)
+        for line in path.read_text().splitlines()
+        if line.strip()
+    ]
+
+    assert len(values) == DEPTH
+    assert all(0 <= x < 2**width for x in values)
+
+    return values
+
+
+def get_mif(directory):
+    files = list(
+        (directory / "db").glob(
+            "*mac_benchmark_rom*.hdl.mif"
+        )
+    )
+
+    assert len(files) == 1, files
+
+    return files[0]
+
+
+def verify_mif(path, values, width):
+    text = path.read_text()
+
+    assert re.search(
+        rf"WIDTH\s*=\s*{width}\s*;", text
+    )
+
+    assert re.search(
+        rf"DEPTH\s*=\s*{DEPTH}\s*;", text
+    )
+
+    assert re.search(
+        r"ADDRESS_RADIX\s*=\s*UNS\s*;", text
+    )
+
+    assert re.search(
+        r"DATA_RADIX\s*=\s*BIN\s*;", text
+    )
+
+    rows = re.findall(
+        r"(?m)^\s*(\d+)\s*:\s*([01]+)\s*;",
+        text
+    )
+
+    assert len(rows) == DEPTH
+    assert all(len(bits) == width for _, bits in rows)
+
+    actual = {
+        int(addr): int(bits, 2)
+        for addr, bits in rows
+    }
+
+    assert set(actual) == set(range(DEPTH))
+
+    errors = sum(
+        actual[i] != values[i]
+        for i in range(DEPTH)
+    )
+
+    assert errors == 0, (
+        path, "ROM mismatches", errors
+    )
+
+    return errors
+
+
+def update_mif(path, values, width):
+    text = path.read_text()
+
+    pattern = (
+        r"(?m)^([ \t]*)(\d+)([ \t]*:[ \t]*)"
+        r"([01]+)([ \t]*;)"
+    )
+
+    addresses = []
+
+    def replace(match):
+        addr = int(match.group(2))
+
+        assert 0 <= addr < DEPTH
+
+        addresses.append(addr)
+
+        return (
+            match.group(1)
+            + match.group(2)
+            + match.group(3)
+            + format(values[addr], f"0{width}b")
+            + match.group(5)
+        )
+
+    updated, count = re.subn(
+        pattern, replace, text
+    )
+
+    assert count == DEPTH
+    assert set(addresses) == set(range(DEPTH))
+
+    path.write_text(updated)
+
+    verify_mif(path, values, width)
+
+
+def check_timing(directory):
+    text = (
+        directory / "output_files"
+        / f"{PROJECT}.sta.summary"
+    ).read_text()
+
+    slacks = [
+        float(x) for x in
+        re.findall(r"Slack\s*:\s*([-\d.]+)", text)
+    ]
+
+    tns = [
+        float(x) for x in
+        re.findall(r"TNS\s*:\s*([-\d.]+)", text)
+    ]
+
+    assert slacks and tns
+    assert len(slacks) == len(tns)
+    assert min(slacks) >= 0
+    assert all(x == 0 for x in tns)
+
+    return min(slacks)
+
+
+def check_memory(directory, expected):
+    text = (
+        directory / "output_files"
+        / f"{PROJECT}.fit.summary"
+    ).read_text()
+
+    match = re.search(
+        r"Total memory bits\s*:\s*([\d,]+)",
+        text
+    )
+
+    assert match
+
+    actual = int(
+        match.group(1).replace(",", "")
+    )
+
+    assert actual == expected, (
+        actual, expected
+    )
+
+    return actual
+
+
+def prepare_project(config, directory):
+    cfg = f"P1_{config}"
+
+    source = W / "quartus_sweep" / cfg
+
+    directory.mkdir(parents=True, exist_ok=True)
+
+    for ext in ("qpf", "qsf", "sdc"):
+        shutil.copy2(
+            source / f"{PROJECT}.{ext}",
+            directory / f"{PROJECT}.{ext}"
+        )
+
+    stp = directory / f"{cfg}_accuracy.stp"
+
+    shutil.copy2(
+        W / "quartus_signaltap" / cfg
+        / f"{cfg}_benchmark.stp",
+        stp
+    )
+
+    qsf = directory / f"{PROJECT}.qsf"
+    text = qsf.read_text()
+
+    text, n1 = re.subn(
+        r"(?m)^set_parameter -name VECTOR_COUNT .*$",
+        "set_parameter -name VECTOR_COUNT 800",
+        text
+    )
+
+    text, n2 = re.subn(
+        r"(?m)^set_parameter -name ROM_FILE .*$",
+        'set_parameter -name ROM_FILE "accuracy_active.hex"',
+        text
+    )
+
+    assert n1 == n2 == 1
+
+    qsf.write_text(text)
+
+    iw, inf, aw, af = CONFIGS[config]
+
+    parameters = {
+        "ARCH": 1,
+        "INPUT_WIDTH": iw,
+        "INPUT_FRAC": inf,
+        "ACC_WIDTH": aw,
+        "ACC_FRAC": af,
+        "OUTPUT_WIDTH": 8,
+        "OUTPUT_FRAC": 4,
+        "VECTOR_COUNT": DEPTH,
+    }
+
+    for key, value in parameters.items():
+        assert re.search(
+            rf"(?m)^set_parameter -name {key} {value}\s*$",
+            text
+        ), key
+
+    return stp
+
+
+def main():
+    summary = RESULTS / "accuracy_signaltap_summary.csv"
+
+    fields = [
+        "configuration",
+        "batch",
+        "rom_width",
+        "rom_depth",
+        "rom_mismatches",
+        "data_nodes",
+        "sample_depth",
+        "debug_connections",
+        "memory_bits",
+        "min_slack_ns",
+        "rom_sha256",
+        "sof_sha256",
+        "stp_sha256",
+        "sof_bytes",
+        "method",
+        "elapsed_seconds",
+        "status",
+    ]
+
+    hashes = set()
+    total_words = 0
+    completed = 0
+
+    start_all = time.time()
+
+    with summary.open("w", newline="") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=fields
+        )
+
+        writer.writeheader()
+        f.flush()
+
+        for config, params in CONFIGS.items():
+            iw, inf, aw, af = params
+
+            cfg = f"P1_{config}"
+            width = 1 + 2 * iw + 8
+
+            nodes = 34 + 2 * iw
+            connections = nodes + 34
+
+            memory = (
+                width * DEPTH
+                + nodes * SAMPLE_DEPTH
+            )
+
+            directory = (
+                W / "quartus_accuracy_signaltap_final"
+                / cfg
+            )
+
+            output = OUT / config
+            result = RESULTS / config
+            report = REPORTS / config
+            project = PROJECTS / cfg
+
+            for folder in (
+                output, result, report, project
+            ):
+                folder.mkdir(
+                    parents=True, exist_ok=True
+                )
+
+            stp = prepare_project(
+                config, directory
+            )
+
+            sof = (
+                directory / "output_files"
+                / f"{PROJECT}.sof"
+            )
+
+            checksums = None
+
+            print("\n" + "=" * 60)
+            print("CONFIGURATION:", cfg)
+            print("ROM width:", width)
+            print("Data nodes:", nodes)
+            print("Expected memory:", memory)
+            print("=" * 60, flush=True)
+
+            for batch in range(10):
+                start = time.time()
+                name = f"batch_{batch:02d}"
+
+                source = (
+                    B / "rom/accuracy" / config
+                    / f"{name}.hex"
+                )
+
+                values = read_hex(source, width)
+
+                shutil.copy2(
+                    source,
+                    directory / "accuracy_active.hex"
+                )
+
+                if sof.exists():
+                    sof.unlink()
+
+                if batch == 0:
+                    method = "full_compile"
+
+                    log = run(
+                        "quartus_stp.exe",
+                        [
+                            PROJECT,
+                            f"--rev={PROJECT}",
+                            "--signaltap",
+                            "--enable",
+                            f"--stp_file={stp.name}"
+                        ],
+                        directory,
+                        result / "signaltap_setup.log"
+                    )
+
+                    assert (
+                        "Signal Tap was successful"
+                        in log
+                    )
+
+                    qsf_text = (
+                        directory / f"{PROJECT}.qsf"
+                    ).read_text()
+
+                    for setting in (
+                        f"SLD_DATA_BITS={nodes}",
+                        "SLD_TRIGGER_BITS=1",
+                        "SLD_SAMPLE_DEPTH=1024",
+                    ):
+                        assert f'"{setting}"' in qsf_text
+
+                    log = run(
+                        "quartus_sh.exe",
+                        ["--flow", "compile", PROJECT],
+                        directory,
+                        result / "full_compile.log"
+                    )
+
+                    assert (
+                        "Full Compilation was successful. 0 errors"
+                        in log
+                    )
+
+                    assert (
+                        f"to all {connections} required"
+                        in log
+                    )
+
+                    mif = get_mif(directory)
+
+                    verify_mif(mif, values, width)
+
+                    min_slack = check_timing(directory)
+
+                    check_memory(directory, memory)
+
+                    for ext in (
+                        "map.rpt",
+                        "fit.rpt",
+                        "sta.rpt",
+                        "flow.rpt",
+                        "fit.summary",
+                        "sta.summary",
+                    ):
+                        shutil.copy2(
+                            directory / "output_files"
+                            / f"{PROJECT}.{ext}",
+                            report
+                        )
+
+                    for ext in ("qpf", "qsf", "sdc"):
+                        shutil.copy2(
+                            directory / f"{PROJECT}.{ext}",
+                            project
+                        )
+
+                    shutil.copy2(stp, project)
+                    shutil.copy2(stp, output)
+
+                    protected = [
+                        directory / f"{PROJECT}.qsf",
+                        stp,
+                        directory / "output_files"
+                        / f"{PROJECT}.fit.summary",
+                        directory / "output_files"
+                        / f"{PROJECT}.sta.summary",
+                    ]
+
+                    checksums = {
+                        path: sha256(path)
+                        for path in protected
+                    }
+
+                else:
+                    method = "mif_update"
+
+                    mif = get_mif(directory)
+
+                    update_mif(mif, values, width)
+
+                    log = run(
+                        "quartus_cdb.exe",
+                        [PROJECT, "--update_mif"],
+                        directory,
+                        result / f"{name}_cdb.log"
+                    )
+
+                    assert (
+                        "MIF/HEX Update was successful"
+                        in log
+                    )
+
+                    verify_mif(
+                        get_mif(directory),
+                        values,
+                        width
+                    )
+
+                    log = run(
+                        "quartus_asm.exe",
+                        [PROJECT],
+                        directory,
+                        result / f"{name}_asm.log"
+                    )
+
+                    assert (
+                        "Assembler was successful"
+                        in log
+                    )
+
+                    for path, digest in checksums.items():
+                        assert sha256(path) == digest, (
+                            "Configuration changed",
+                            path
+                        )
+
+                mif = get_mif(directory)
+
+                errors = verify_mif(
+                    mif, values, width
+                )
+
+                assert sof.exists()
+                assert sof.stat().st_size > 0
+
+                digest = sha256(sof)
+
+                assert digest not in hashes, (
+                    "Duplicate SOF", cfg, name
+                )
+
+                hashes.add(digest)
+
+                destination = output / f"{name}.sof"
+
+                shutil.copy2(sof, destination)
+
+                assert sha256(destination) == digest
+
+                shutil.copy2(
+                    mif,
+                    result / f"{name}.mif"
+                )
+
+                elapsed = time.time() - start
+
+                writer.writerow({
+                    "configuration": cfg,
+                    "batch": batch,
+                    "rom_width": width,
+                    "rom_depth": DEPTH,
+                    "rom_mismatches": errors,
+                    "data_nodes": nodes,
+                    "sample_depth": SAMPLE_DEPTH,
+                    "debug_connections": connections,
+                    "memory_bits": memory,
+                    "min_slack_ns": min_slack,
+                    "rom_sha256": sha256(source),
+                    "sof_sha256": digest,
+                    "stp_sha256": sha256(stp),
+                    "sof_bytes": sof.stat().st_size,
+                    "method": method,
+                    "elapsed_seconds": round(elapsed, 2),
+                    "status": "PASS",
+                })
+
+                f.flush()
+
+                completed += 1
+                total_words += DEPTH
+
+                print(
+                    f"[{completed:02d}/50] "
+                    f"{cfg} {name}: PASS | "
+                    f"ROM={DEPTH} | "
+                    f"errors={errors} | "
+                    f"{method} | "
+                    f"{elapsed:.2f}s",
+                    flush=True
+                )
+
+            files = sorted(output.glob("batch_*.sof"))
+
+            assert len(files) == 10
+
+            files.append(output / stp.name)
+
+            manifest = output / "sha256.txt"
+
+            manifest.write_text(
+                "".join(
+                    f"{sha256(path)}  {path.name}\n"
+                    for path in files
+                )
+            )
+
+    assert completed == 50
+    assert total_words == 40000
+    assert len(hashes) == 50
+
+    print("\n========== FINAL SUMMARY ==========")
+    print("Configurations     : 5")
+    print("Full compilations  : 5")
+    print("MIF updates        : 45")
+    print("Generated SOF      :", completed)
+    print("Unique SOF hashes  :", len(hashes))
+    print("Verified ROM words :", total_words)
+    print("ROM mismatches     : 0")
+    print("Summary CSV        :", summary)
+    print("Elapsed seconds    :", round(
+        time.time() - start_all, 2
+    ))
+    print("HW-07.12 BUILD RESULT: PASS")
+
+
+if __name__ == "__main__":
+    main()
+
+========== 7. EXISTING STP INVENTORY ==========
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap/C3/P1_C3_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C1/P1_C1_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C2/P1_C2_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C3/P1_C3_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C4/P1_C4_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C5/P1_C5_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P0_C3/P0_C3_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P1_C1/P1_C1_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P1_C2/P1_C2_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P1_C3/P1_C3_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P1_C4/P1_C4_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P1_C5/P1_C5_benchmark.stp
+fpga/de0_nano/benchmark/bitstreams/signaltap/P2_C3/P2_C3_benchmark.stp
+
+========== 8. EXISTING ACCURACY STP ==========
+-rwxrwxrwx 1 joy joy 59K Dec 13 15:50 fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C3/P1_C3_accuracy.stp
+fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C3/P1_C3_accuracy.stp: ASCII text, with very long lines (422), with CRLF line terminators
+<session jtag_chain="Disabled" sof_file="">
+  <display_tree gui_logging_enabled="0">
+    <display_branch instance="auto_signaltap_0" signal_set="USE_GLOBAL_TEMP" trigger="USE_GLOBAL_TEMP"/>
+  </display_tree>
+  <global_info>
+    <single attribute="hierarchy widget height" value="94"/>
+    <multi attribute="jtag widget size" size="2" value="316,119"/>
+    <single attribute="active instance" value="0"/>
+    <single attribute="lock mode" value="0"/>
+    <multi attribute="frame size" size="2" value="1280,649"/>
+    <single attribute="jtag widget visible" value="1"/>
+    <single attribute="instance widget visible" value="1"/>
+    <single attribute="config widget visible" value="1"/>
+    <single attribute="hierarchy widget visible" value="1"/>
+    <single attribute="data log widget visible" value="1"/>
+  </global_info>
+  <instance enabled="true" entity_name="sld_signaltap" is_auto_node="yes" name="auto_signaltap_0" source_file="sld_signaltap.vhd">
+    <node_ip_info instance_id="0" mfg_id="110" node_id="0" version="6"/>
+    <position_info>
+      <single attribute="active tab" value="1"/>
+      <single attribute="setup vertical scroll position" value="0"/>
+      <single attribute="setup horizontal scroll position" value="0"/>
+    </position_info>
+    <signal_set global_temp="1" name="signal_set: 2026/12/13 15:40:56  #0">
+      <clock name="CLOCK_50" polarity="posedge" tap_mode="classic"/>
+      <config pipeline_level="1" ram_type="AUTO" reserved_data_nodes="0" reserved_storage_qualifier_nodes="0" reserved_trigger_nodes="0" sample_depth="1024" trigger_in_enable="no" trigger_out_enable="no"/>
+      <top_entity/>
+      <signal_vec>
+        <trigger_input_vec>
+          <wire name="mac_benchmark_core:u_benchmark|running" tap_mode="classic"/>
+        </trigger_input_vec>
+        <data_input_vec>
+          <wire name="mac_benchmark_core:u_benchmark|A[0]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[1]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[2]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[3]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[4]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[5]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[6]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[7]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[8]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|A[9]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[0]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[1]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[2]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[3]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[4]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[5]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[6]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[7]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[8]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|B[9]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[0]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[1]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[2]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[3]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[4]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[5]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[6]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|actual_y[7]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|clear_acc" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|done" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_valid" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[0]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[1]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[2]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[3]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[4]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[5]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[6]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|expected_y[7]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|fail" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[0]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[1]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[2]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[3]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[4]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[5]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[6]" tap_mode="classic"/>
+          <wire name="mac_benchmark_core:u_benchmark|output_index[7]" tap_mode="classic"/>
+
+========== 9. EXISTING SIGNALTAP ASSIGNMENTS ==========
+93:set_global_assignment -name USE_SIGNALTAP_FILE P1_C3_accuracy.stp
+94:set_global_assignment -name ENABLE_SIGNALTAP ON
+95:set_global_assignment -name SLD_NODE_CREATOR_ID 110 -section_id auto_signaltap_0
+96:set_global_assignment -name SLD_NODE_ENTITY_NAME sld_signaltap -section_id auto_signaltap_0
+97:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_clk -to CLOCK_50 -section_id auto_signaltap_0
+98:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_trigger_in[0] -to "mac_benchmark_core:u_benchmark|running" -section_id auto_signaltap_0
+99:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[0] -to "mac_benchmark_core:u_benchmark|A[0]" -section_id auto_signaltap_0
+100:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[1] -to "mac_benchmark_core:u_benchmark|A[1]" -section_id auto_signaltap_0
+101:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[2] -to "mac_benchmark_core:u_benchmark|A[2]" -section_id auto_signaltap_0
+102:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[3] -to "mac_benchmark_core:u_benchmark|A[3]" -section_id auto_signaltap_0
+103:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[4] -to "mac_benchmark_core:u_benchmark|A[4]" -section_id auto_signaltap_0
+104:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[5] -to "mac_benchmark_core:u_benchmark|A[5]" -section_id auto_signaltap_0
+105:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[6] -to "mac_benchmark_core:u_benchmark|A[6]" -section_id auto_signaltap_0
+106:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[7] -to "mac_benchmark_core:u_benchmark|A[7]" -section_id auto_signaltap_0
+107:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[8] -to "mac_benchmark_core:u_benchmark|A[8]" -section_id auto_signaltap_0
+108:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[9] -to "mac_benchmark_core:u_benchmark|A[9]" -section_id auto_signaltap_0
+109:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[10] -to "mac_benchmark_core:u_benchmark|B[0]" -section_id auto_signaltap_0
+110:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[11] -to "mac_benchmark_core:u_benchmark|B[1]" -section_id auto_signaltap_0
+111:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[12] -to "mac_benchmark_core:u_benchmark|B[2]" -section_id auto_signaltap_0
+112:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[13] -to "mac_benchmark_core:u_benchmark|B[3]" -section_id auto_signaltap_0
+113:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[14] -to "mac_benchmark_core:u_benchmark|B[4]" -section_id auto_signaltap_0
+114:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[15] -to "mac_benchmark_core:u_benchmark|B[5]" -section_id auto_signaltap_0
+115:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[16] -to "mac_benchmark_core:u_benchmark|B[6]" -section_id auto_signaltap_0
+116:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[17] -to "mac_benchmark_core:u_benchmark|B[7]" -section_id auto_signaltap_0
+117:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[18] -to "mac_benchmark_core:u_benchmark|B[8]" -section_id auto_signaltap_0
+118:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[19] -to "mac_benchmark_core:u_benchmark|B[9]" -section_id auto_signaltap_0
+119:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[20] -to "mac_benchmark_core:u_benchmark|actual_y[0]" -section_id auto_signaltap_0
+120:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[21] -to "mac_benchmark_core:u_benchmark|actual_y[1]" -section_id auto_signaltap_0
+121:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[22] -to "mac_benchmark_core:u_benchmark|actual_y[2]" -section_id auto_signaltap_0
+122:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[23] -to "mac_benchmark_core:u_benchmark|actual_y[3]" -section_id auto_signaltap_0
+123:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[24] -to "mac_benchmark_core:u_benchmark|actual_y[4]" -section_id auto_signaltap_0
+124:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[25] -to "mac_benchmark_core:u_benchmark|actual_y[5]" -section_id auto_signaltap_0
+125:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[26] -to "mac_benchmark_core:u_benchmark|actual_y[6]" -section_id auto_signaltap_0
+126:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[27] -to "mac_benchmark_core:u_benchmark|actual_y[7]" -section_id auto_signaltap_0
+127:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[28] -to "mac_benchmark_core:u_benchmark|clear_acc" -section_id auto_signaltap_0
+128:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[29] -to "mac_benchmark_core:u_benchmark|done" -section_id auto_signaltap_0
+129:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[30] -to "mac_benchmark_core:u_benchmark|expected_valid" -section_id auto_signaltap_0
+130:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[31] -to "mac_benchmark_core:u_benchmark|expected_y[0]" -section_id auto_signaltap_0
+131:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[32] -to "mac_benchmark_core:u_benchmark|expected_y[1]" -section_id auto_signaltap_0
+132:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[33] -to "mac_benchmark_core:u_benchmark|expected_y[2]" -section_id auto_signaltap_0
+133:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[34] -to "mac_benchmark_core:u_benchmark|expected_y[3]" -section_id auto_signaltap_0
+134:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[35] -to "mac_benchmark_core:u_benchmark|expected_y[4]" -section_id auto_signaltap_0
+135:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[36] -to "mac_benchmark_core:u_benchmark|expected_y[5]" -section_id auto_signaltap_0
+136:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[37] -to "mac_benchmark_core:u_benchmark|expected_y[6]" -section_id auto_signaltap_0
+137:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[38] -to "mac_benchmark_core:u_benchmark|expected_y[7]" -section_id auto_signaltap_0
+138:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[39] -to "mac_benchmark_core:u_benchmark|fail" -section_id auto_signaltap_0
+139:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[40] -to "mac_benchmark_core:u_benchmark|output_index[0]" -section_id auto_signaltap_0
+140:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[41] -to "mac_benchmark_core:u_benchmark|output_index[1]" -section_id auto_signaltap_0
+141:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[42] -to "mac_benchmark_core:u_benchmark|output_index[2]" -section_id auto_signaltap_0
+142:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[43] -to "mac_benchmark_core:u_benchmark|output_index[3]" -section_id auto_signaltap_0
+143:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[44] -to "mac_benchmark_core:u_benchmark|output_index[4]" -section_id auto_signaltap_0
+144:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[45] -to "mac_benchmark_core:u_benchmark|output_index[5]" -section_id auto_signaltap_0
+145:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[46] -to "mac_benchmark_core:u_benchmark|output_index[6]" -section_id auto_signaltap_0
+146:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[47] -to "mac_benchmark_core:u_benchmark|output_index[7]" -section_id auto_signaltap_0
+147:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[48] -to "mac_benchmark_core:u_benchmark|output_index[8]" -section_id auto_signaltap_0
+148:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[49] -to "mac_benchmark_core:u_benchmark|output_index[9]" -section_id auto_signaltap_0
+149:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[50] -to "mac_benchmark_core:u_benchmark|pass" -section_id auto_signaltap_0
+150:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[51] -to "mac_benchmark_core:u_benchmark|running" -section_id auto_signaltap_0
+151:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[52] -to "mac_benchmark_core:u_benchmark|valid_in" -section_id auto_signaltap_0
+152:set_instance_assignment -name CONNECT_TO_SLD_NODE_ENTITY_PORT acq_data_in[53] -to "mac_benchmark_core:u_benchmark|valid_out" -section_id auto_signaltap_0
+153:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_RAM_BLOCK_TYPE=AUTO" -section_id auto_signaltap_0
+154:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_DATA_BITS=54" -section_id auto_signaltap_0
+155:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_BITS=1" -section_id auto_signaltap_0
+156:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STORAGE_QUALIFIER_BITS=54" -section_id auto_signaltap_0
+157:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_NODE_INFO=805334528" -section_id auto_signaltap_0
+158:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_POWER_UP_TRIGGER=0" -section_id auto_signaltap_0
+159:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_INVERSION_MASK=000000000000000000000000000" -section_id auto_signaltap_0
+160:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_INVERSION_MASK_LENGTH=27" -section_id auto_signaltap_0
+161:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STORAGE_QUALIFIER_INVERSION_MASK_LENGTH=0" -section_id auto_signaltap_0
+162:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_SEGMENT_SIZE=1024" -section_id auto_signaltap_0
+163:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ATTRIBUTE_MEM_MODE=OFF" -section_id auto_signaltap_0
+164:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STATE_FLOW_USE_GENERATED=0" -section_id auto_signaltap_0
+165:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_STATE_BITS=11" -section_id auto_signaltap_0
+166:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_BUFFER_FULL_STOP=1" -section_id auto_signaltap_0
+167:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_CURRENT_RESOURCE_WIDTH=1" -section_id auto_signaltap_0
+168:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_INCREMENTAL_ROUTING=1" -section_id auto_signaltap_0
+169:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[0] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+170:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[1] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+171:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[2] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+172:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[3] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+173:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[4] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+174:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[5] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+175:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[6] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+176:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[7] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+177:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[8] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+178:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[9] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+179:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[10] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+180:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[11] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+181:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[12] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+182:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[13] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+183:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[14] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+184:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[15] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+185:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[16] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+186:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[17] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+187:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[18] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+188:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[19] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+189:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[20] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+190:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[21] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+191:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[22] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+192:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[23] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+193:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[24] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+194:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[25] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+195:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[26] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+196:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[27] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+197:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[28] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+198:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[29] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+199:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[30] -to auto_signaltap_0|vcc -section_id auto_signaltap_0
+200:set_instance_assignment -name POST_FIT_CONNECT_TO_SLD_NODE_ENTITY_PORT crc[31] -to auto_signaltap_0|gnd -section_id auto_signaltap_0
+201:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_LEVEL=1" -section_id auto_signaltap_0
+202:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_SAMPLE_DEPTH=1024" -section_id auto_signaltap_0
+203:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_IN_ENABLED=0" -section_id auto_signaltap_0
+204:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_PIPELINE=0" -section_id auto_signaltap_0
+205:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_RAM_PIPELINE=1" -section_id auto_signaltap_0
+206:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_COUNTER_PIPELINE=0" -section_id auto_signaltap_0
+207:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ADVANCED_TRIGGER_ENTITY=basic,1," -section_id auto_signaltap_0
+208:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_TRIGGER_LEVEL_PIPELINE=1" -section_id auto_signaltap_0
+209:set_global_assignment -name SLD_NODE_PARAMETER_ASSIGNMENT "SLD_ENABLE_ADVANCED_TRIGGER=0" -section_id auto_signaltap_0
+210:set_global_assignment -name SLD_FILE db/P1_C3_accuracy_auto_stripped.stp
+
+========== 10. CAPTURE NORMALIZER ==========
+import argparse
+import csv
+from pathlib import Path
+
+WIDTHS = {
+    "C1": 6,
+    "C2": 8,
+    "C3": 10,
+    "C4": 12,
+    "C5": 16,
+}
+
+CONTROL = [
+    "running",
+    "done",
+    "pass",
+    "fail",
+    "valid_in",
+    "valid_out",
+    "clear_acc",
+    "expected_valid",
+]
+
+COLUMNS = [
+    "cycle",
+    *CONTROL,
+    "A",
+    "B",
+    "actual_y",
+    "expected_y",
+    "output_index",
+]
+
+
+def normalize(raw, output, config, period_ns):
+
+    numeric = config.split("_")[-1]
+    width = WIDTHS[numeric]
+
+    with raw.open(newline="", encoding="utf-8-sig") as f:
+        records = [
+            [cell.strip() for cell in row]
+            for row in csv.reader(f)
+        ]
+
+    # Tim dong header cua phan du lieu.
+    header_index = next(
+        i for i, row in enumerate(records)
+        if row and row[0].lower().startswith("time unit:")
+    )
+
+    header = records[header_index]
+
+    assert header[0].lower() == "time unit: ns"
+
+    # Bo hierarchy, giu ten tin hieu.
+    names = {
+        name.rsplit("|", 1)[-1]: i
+        for i, name in enumerate(header)
+        if name
+    }
+
+    def get(row, name):
+        return row[names[name]].strip()
+
+    def get_bit(row, name):
+        value = get(row, name)
+
+        if value not in ("0", "1"):
+            raise ValueError(
+                f"Invalid bit {name}: {value}"
+            )
+
+        return int(value)
+
+    def get_bus(row, name, bits):
+        value = 0
+
+        for bit in range(bits):
+            value |= (
+                get_bit(row, f"{name}[{bit}]") << bit
+            )
+
+        return value
+
+    def get_hex(row, name):
+        value = get(row, name)
+        value = value.removesuffix("h")
+        value = value.removesuffix("H")
+
+        return int(value, 16)
+
+    normalized = []
+    skipped = 0
+    total_samples = 0
+
+    for row in records[header_index + 1:]:
+
+        if not row or not row[0]:
+            continue
+
+        time_ns = int(row[0])
+        total_samples += 1
+
+        assert time_ns % period_ns == 0
+
+        # Chi bo qua mau X o dau capture.
+        # Khong bo qua mau loi trong qua trinh chay.
+        if not normalized:
+            if any(
+                get(row, name) not in ("0", "1")
+                for name in CONTROL
+            ):
+                skipped += 1
+                continue
+
+        try:
+            item = {
+                "cycle": time_ns // period_ns
+            }
+
+            for name in CONTROL:
+                item[name] = get_bit(row, name)
+
+            item["A"] = get_bus(row, "A", width)
+            item["B"] = get_bus(row, "B", width)
+
+            item["actual_y"] = get_hex(
+                row, "actual_y[7..0]"
+            )
+
+            item["expected_y"] = get_hex(
+                row, "expected_y[7..0]"
+            )
+
+            item["output_index"] = get_hex(
+                row, "output_index[31..0]"
+            )
+
+            normalized.append(item)
+
+        except (ValueError, KeyError, IndexError) as e:
+            raise ValueError(
+                f"Invalid capture at {time_ns} ns: {e}"
+            ) from e
+
+    assert normalized, "No valid samples"
+
+    for previous, current in zip(
+        normalized, normalized[1:]
+    ):
+        assert (
+            current["cycle"] ==
+            previous["cycle"] + 1
+        ), "Non-contiguous capture"
+
+    output.parent.mkdir(
+        parents=True, exist_ok=True
+    )
+
+    with output.open("w", newline="") as f:
+        writer = csv.DictWriter(
+            f, fieldnames=COLUMNS
+        )
+
+        writer.writeheader()
+        writer.writerows(normalized)
+
+    print("========== NORMALIZATION ==========")
+    print("Configuration    :", config)
+    print("Input width      :", width)
+    print("Clock period     :", period_ns, "ns")
+    print("Raw samples      :", total_samples)
+    print("Skipped samples  :", skipped)
+    print("Normalized rows  :", len(normalized))
+    print("Valid inputs     :", sum(
+        r["valid_in"] for r in normalized
+    ))
+    print("Valid outputs    :", sum(
+        r["valid_out"] for r in normalized
+    ))
+    print("Output file      :", output)
+    print("NORMALIZATION: PASS")
+
+
+def main():
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument("--config", required=True)
+    parser.add_argument(
+        "--raw", required=True, type=Path
+    )
+    parser.add_argument(
+        "--output", required=True, type=Path
+    )
+    parser.add_argument(
+        "--period-ns", type=int, default=20
+    )
+
+    args = parser.parse_args()
+
+    normalize(
+        args.raw,
+        args.output,
+        args.config,
+        args.period_ns,
+    )
+
+
+if __name__ == "__main__":
+    main()
+
+========== 11. ORIGINAL MAC INTEGRITY ==========
+
+========== ACC-INT-10C1: COMPLETE ==========

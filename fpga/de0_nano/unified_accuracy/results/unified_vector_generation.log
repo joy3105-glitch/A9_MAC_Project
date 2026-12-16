@@ -1,0 +1,70 @@
+
+========== C1 ==========
+C1 Batch 00: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 01: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 02: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 03: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 04: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 05: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 06: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 07: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 08: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C1 Batch 09: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+
+========== C2 ==========
+C2 Batch 00: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 01: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 02: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 03: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 04: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 05: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 06: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 07: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 08: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C2 Batch 09: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+
+========== C3 ==========
+C3 Batch 00: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 01: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 02: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 03: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 04: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 05: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 06: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 07: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 08: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C3 Batch 09: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+
+========== C4 ==========
+C4 Batch 00: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 01: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 02: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 03: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 04: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 05: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 06: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 07: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 08: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C4 Batch 09: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+
+========== C5 ==========
+C5 Batch 00: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 01: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 02: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 03: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 04: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 05: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 06: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 07: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 08: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+C5 Batch 09: 800 vectors, 100 sequences, HEX PASS, MIF PASS
+
+========== FINAL SUMMARY ==========
+Configurations : 5
+Batches        : 50
+Total vectors  : 40000
+Total sequences: 5000
+Memory width   : 41
+Memory depth   : 800
+Total errors   : 0
+UNIFIED VECTOR GENERATION: PASS

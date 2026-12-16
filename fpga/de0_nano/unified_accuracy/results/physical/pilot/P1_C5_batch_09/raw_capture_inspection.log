@@ -1,0 +1,19 @@
+========== RAW CAPTURE INSPECTION ==========
+Raw samples      : 1026
+Known samples    : 1025
+Unknown samples  : 1
+Running starts   : [129]
+Running stops    : [936]
+Running samples  : 807
+Valid inputs     : 800
+Valid outputs    : 800
+Sample increments: Counter({1: 1024})
+Active configs   : Counter({4: 807})
+Active batches   : Counter({9: 807})
+First input      : 130
+Last input       : 929
+First output     : 132
+Last output      : 931
+First index      : 0
+Last index       : 799
+RAW CAPTURE INSPECTION: PASS

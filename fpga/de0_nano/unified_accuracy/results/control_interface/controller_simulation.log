@@ -1,0 +1,21 @@
+========================================
+ACCURACY START CONTROLLER VERIFICATION
+========================================
+T01 INITIAL RESET: PASS
+T02 START TOGGLE: PASS
+T03 EXACT START DELAY: PASS
+T04 SINGLE CYCLE START: PASS
+T05 NO COMMAND REPLAY: PASS
+T06 PENDING CONFIG PROTECTION: PASS
+T07 BUSY START PROTECTION: PASS
+T08 NEXT BATCH: PASS
+T09 MANUAL START: PASS
+T10 RESET CANCELS PENDING: PASS
+T11 RESET NO REPLAY: PASS
+T12 RESET RECOVERY: PASS
+========================================
+Total checks : 12
+Start pulses : 5
+Total errors : 0
+ACCURACY START CONTROLLER: PASS
+fpga/de0_nano/unified_accuracy/tb/accuracy_start_controller_tb.sv:378: $finish called at 4740000 (1ps)

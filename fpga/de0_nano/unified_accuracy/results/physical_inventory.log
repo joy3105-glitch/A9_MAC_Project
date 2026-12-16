@@ -1,0 +1,65 @@
+========== 1. FINAL SWEEP STATUS ==========
+{
+  "total_batches": 50,
+  "passed_batches": 50,
+  "input_vectors": 40000,
+  "output_vectors": 40000,
+  "final_samples": 5000,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "elapsed_seconds": 591.464,
+  "status": "PASS"
+}
+
+========== 2. EVIDENCE INVENTORY ==========
+batch_result.json                   50
+memory_readback_summary.json        50
+raw_capture.csv                     50
+normalized_capture.csv              50
+batch_*_summary.json                50
+batch_*_samples.csv                 50
+capture_session.stp                 50
+failure.json                        0
+
+========== 3. SAMPLE CSV STRUCTURE ==========
+configuration,batch,sample_index,sample_id,vector_index,actual_code,expected_code,actual_fixed,float_reference,signed_error,absolute_error,golden_mismatch
+P1_C1,0,0,0,7,8,8,0.5,0.33595465495297233,0.16404534504702767,0.16404534504702767,0
+P1_C1,0,1,1,15,-4,-4,-0.25,-0.15927476854569123,-0.09072523145430877,0.09072523145430877,0
+P1_C1,0,2,2,23,-19,-19,-1.1875,-1.163156781304962,-0.024343218695038082,0.024343218695038082,0
+P1_C1,0,3,3,31,2,2,0.125,-0.047786341888790745,0.17278634188879075,0.17278634188879075,0
+P1_C1,0,4,4,39,-3,-3,-0.1875,-0.059865878315327,-0.127634121684673,0.127634121684673,0
+
+========== 4. PYTHON REFERENCE ==========
+config,input_width,input_frac,samples,vectors,batches,mae,rmse,max_error,status
+C1,6,2,1000,8000,10,0.09948109585384009,0.12448748977445916,0.44791829524499227,PASS
+C2,8,4,1000,8000,10,0.02807670924980126,0.03527890943471458,0.11458170475500773,PASS
+C3,10,6,1000,8000,10,0.016526219274487042,0.01958046247826434,0.04930690207828825,PASS
+C4,12,8,1000,8000,10,0.015648788239745873,0.01812608813813379,0.036253385578027264,PASS
+C5,16,12,1000,8000,10,0.015587765853635147,0.018020576352033642,0.03132425666611924,PASS
+
+========== 5. REFERENCE SAMPLE STRUCTURE ==========
+sample_id,float_reference,expected_code,expected_fixed,absolute_error
+0,0.33595465495297233,8,0.5,0.16404534504702767
+1,-0.15927476854569123,-4,-0.25,0.09072523145430877
+2,-1.163156781304962,-19,-1.1875,0.024343218695038082
+3,-0.047786341888790745,2,0.125,0.17278634188879075
+4,-0.059865878315327,-3,-0.1875,0.127634121684673
+
+========== 6. FUNCTIONAL VERIFICATION ==========
+configuration,architecture,numeric_config,input_width,input_frac,product_width,product_frac,acc_width,acc_frac,output_width,output_frac,clock_mhz,input_vectors,output_vectors,expected_latency_cycles,measured_latency_cycles,latency_ns,input_ii,output_ii,throughput_mmac_s,input_errors,output_errors,timing_errors,hardware_pass,hardware_fail,status
+P0_C3,P0,C3,10,6,20,12,23,12,8,4,50,655,655,1,1,20.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C1,P1,C1,6,2,12,4,15,4,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C2,P1,C2,8,4,16,8,19,8,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C3,P1,C3,10,6,20,12,23,12,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C4,P1,C4,12,8,24,16,27,16,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P1_C5,P1,C5,16,12,32,24,35,24,8,4,50,655,655,2,2,40.0,1,1,50.0,0,0,0,1,0,PASS
+P2_C3,P2,C3,10,6,20,12,23,12,8,4,50,655,655,3,3,60.0,1,1,50.0,0,0,0,1,0,PASS
+
+========== 7. EVIDENCE STORAGE ==========
+30M	fpga/de0_nano/unified_accuracy/results/physical/full_sweep
+
+========== 8. ORIGINAL RTL INTEGRITY ==========
+
+========== ACC-INT-12A1: COMPLETE ==========

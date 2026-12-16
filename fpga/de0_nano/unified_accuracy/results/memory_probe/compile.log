@@ -1,0 +1,74 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Shell
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Wed Dec 16 17:43:36 2026
+Info: Command: quartus_sh --flow compile accuracy_memory_probe
+Info: Quartus(args): compile accuracy_memory_probe
+Info: Project Name = C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_memory_probe
+Info: Revision Name = accuracy_memory_probe
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Processing started: Wed Dec 16 17:43:37 2026
+Info: Command: quartus_map --read_settings_files=on --write_settings_files=off accuracy_memory_probe -c accuracy_memory_probe
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 1 design units, including 1 entities, in source file accuracy_editable_ram.sv
+    Info (12023): Found entity 1: accuracy_editable_ram File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_editable_ram.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file accuracy_memory_probe_top.sv
+    Info (12023): Found entity 1: accuracy_memory_probe_top File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_memory_probe_top.sv Line: 1
+Info (12127): Elaborating entity "accuracy_memory_probe_top" for the top level hierarchy
+Info (12128): Elaborating entity "accuracy_editable_ram" for hierarchy "accuracy_editable_ram:memory_inst" File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_memory_probe_top.sv Line: 32
+Error (272006): Connected clock1 port of the ALTSYNCRAM megafunction is unused with the current set of parameters File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_editable_ram.sv Line: 64
+Info (12128): Elaborating entity "altsyncram" for hierarchy "accuracy_editable_ram:memory_inst|altsyncram:ram_inst" File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_editable_ram.sv Line: 64
+Error (287078): Assertion error: The current megafunction is configured for use with the clear box feature and cannot be used when the clear box feature is disabled File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 2878
+Warning (287013): Variable or input pin "wren_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 439
+Warning (287013): Variable or input pin "rden_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 440
+Warning (287013): Variable or input pin "wren_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 441
+Warning (287013): Variable or input pin "rden_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 442
+Warning (287013): Variable or input pin "data_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 443
+Warning (287013): Variable or input pin "data_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 444
+Warning (287013): Variable or input pin "address_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 445
+Warning (287013): Variable or input pin "address_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 446
+Warning (287013): Variable or input pin "addressstall_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 447
+Warning (287013): Variable or input pin "addressstall_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 448
+Warning (287013): Variable or input pin "clock0" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 450
+Warning (287013): Variable or input pin "clock1" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 451
+Warning (287013): Variable or input pin "clocken0" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 452
+Warning (287013): Variable or input pin "clocken1" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 453
+Warning (287013): Variable or input pin "clocken2" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 454
+Warning (287013): Variable or input pin "clocken3" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 455
+Warning (287013): Variable or input pin "aclr0" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 456
+Warning (287013): Variable or input pin "aclr1" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 457
+Warning (287013): Variable or input pin "byteena_a" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 458
+Warning (287013): Variable or input pin "byteena_b" is defined but never used. File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 459
+Error (12152): Can't elaborate user hierarchy "accuracy_editable_ram:memory_inst|altsyncram:ram_inst" File: C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_editable_ram.sv Line: 64
+Error: Quartus Prime Analysis & Synthesis was unsuccessful. 3 errors, 20 warnings
+    Error: Peak virtual memory: 4755 megabytes
+    Error: Processing ended: Wed Dec 16 17:43:49 2026
+    Error: Elapsed time: 00:00:12
+    Error: Total CPU time (on all processors): 00:00:27
+Error (293001): Quartus Prime Full Compilation was unsuccessful. 5 errors, 20 warnings
+Error: Flow compile (for project C:/A9_Quartus/Unified_Accuracy/Memory_Probe/accuracy_memory_probe) was not successful
+Error: ERROR: Error(s) found while running an executable. See report file(s) for error message(s). Message log indicates which executable was run last.
+
+Error (23031): Evaluation of Tcl script c:/altera_lite/25.1std/quartus/common/tcl/internal/qsh_flow.tcl unsuccessful
+Error: Quartus Prime Shell was unsuccessful. 12 errors, 20 warnings
+    Error: Peak virtual memory: 4765 megabytes
+    Error: Processing ended: Wed Dec 16 17:43:49 2026
+    Error: Elapsed time: 00:00:13
+    Error: Total CPU time (on all processors): 00:00:34

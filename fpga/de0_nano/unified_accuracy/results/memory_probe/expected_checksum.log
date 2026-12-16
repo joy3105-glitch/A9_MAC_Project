@@ -1,0 +1,12 @@
+========== MEMORY CHECKSUM ==========
+File     : rom/C1/batch_00.hex
+Words    : 800
+Checksum : 0x09
+LED[7:0] : 00001001
+
+File     : rom/C5/batch_09.hex
+Words    : 800
+Checksum : 0x4F
+LED[7:0] : 01001111
+
+CHECKSUM DISTINCTION: PASS

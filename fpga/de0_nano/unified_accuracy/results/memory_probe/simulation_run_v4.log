@@ -1,0 +1,74 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'questa_clean.ini' is used as the ini file.
+# vsim -c work.accuracy_editable_ram_tb -do "run_memory.do" 
+# Start time: 18:45:46 on Dec 16,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'questa_clean.ini' is used as the ini file.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 23, found 3.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'eccstatus'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'q_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'addressstall_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'addressstall_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'byteena_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'byteena_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'aclr1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'aclr0'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken3'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken2'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken0'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clock1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'address_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'data_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'data_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'rden_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'rden_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'wren_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'wren_a'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=21.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.accuracy_editable_ram_tb(fast)
+# do run_memory.do
+# ========================================
+# EDITABLE RAM FUNCTIONAL SIMULATION
+# ========================================
+# ADDR=0 DATA=10001000000 EXPECTED=10001000000
+# ADDR=1 DATA=0fffdfffd09 EXPECTED=0fffdfffd09
+# ADDR=2 DATA=0fffffffe0b EXPECTED=0fffffffe0b
+# ADDR=3 DATA=0fffe00000b EXPECTED=0fffe00000b
+# ADDR=4 DATA=00001fffd08 EXPECTED=00001fffd08
+# ADDR=5 DATA=00001fffe06 EXPECTED=00001fffe06
+# ADDR=6 DATA=00002000108 EXPECTED=00002000108
+# ADDR=7 DATA=0fffe000008 EXPECTED=0fffe000008
+# ADDR=797 DATA=000030000ff EXPECTED=000030000ff
+# ADDR=798 DATA=000020000ff EXPECTED=000020000ff
+# ADDR=799 DATA=00002fffefb EXPECTED=00002fffefb
+# ========================================
+# Memory width : 41
+# Memory depth : 800
+# Total checks : 800
+# Total errors : 0
+# EDITABLE RAM SIMULATION: PASS
+# ** Note: $finish    : accuracy_editable_ram_tb.sv(77)
+#    Time: 16091 ns  Iteration: 0  Instance: /accuracy_editable_ram_tb
+# Break at accuracy_editable_ram_tb.sv line 77
+# Stopped at accuracy_editable_ram_tb.sv line 77
+# End time: 18:45:50 on Dec 16,2026, Elapsed time: 0:00:04
+# Errors: 0, Warnings: 21

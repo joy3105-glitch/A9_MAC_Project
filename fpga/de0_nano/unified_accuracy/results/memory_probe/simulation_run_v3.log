@@ -1,0 +1,11 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'C:\A9_Quartus\Unified_Accuracy\Memory_Simulation\questa_clean.ini' is used as the ini file.
+# ** Note: (vsim-223) The environment variable MODELSIM will be deprecated in future releases. Please use QSIM_INI instead.
+# ** Error: (vsim-7) Failed to open -ini file "{C:\A9_Quartus\Unified_Accuracy\Memory_Simulation\questa_clean.ini}" in read mode.
+# Invalid argument. (errno = EINVAL)
+# Error loading design
+Error loading design
+# Errors: 1, Warnings: 0

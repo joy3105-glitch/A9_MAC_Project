@@ -1,0 +1,10 @@
+{
+    "total_configurations": 7,
+    "passed_configurations": 7,
+    "total_input_vectors": 4585,
+    "total_output_vectors": 4585,
+    "total_input_errors": 0,
+    "total_output_errors": 0,
+    "total_timing_errors": 0,
+    "status": "PASS"
+}

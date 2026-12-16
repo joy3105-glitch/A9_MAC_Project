@@ -1,0 +1,18 @@
+========== UNIFIED NORMALIZATION ==========
+Configuration    : P1_C1
+Batch            : 9
+Capture bus      : 16 bits
+MAC input width  : 6
+Time mode        : sample_index
+Clock period     : 20 ns
+Raw samples      : 1026
+Skipped samples  : 1
+Normalized rows  : 1025
+Valid inputs     : 800
+Valid outputs    : 800
+Sign extension   : PASS
+Config metadata  : PASS
+Batch metadata   : PASS
+Output index     : PASS
+Output file      : /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_09/20261216_202515_414561/normalized_capture.csv
+UNIFIED NORMALIZATION: PASS

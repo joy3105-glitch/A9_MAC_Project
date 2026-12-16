@@ -1,0 +1,20 @@
+{
+  "platform": "Terasic DE0-Nano",
+  "device": "EP4CE22F17C6",
+  "nominal_clock_mhz": 50,
+  "functional_configurations": 7,
+  "functional_vectors": 4585,
+  "accuracy_configurations": 5,
+  "accuracy_batches": 50,
+  "accuracy_vectors": 40000,
+  "total_vector_operations": 44585,
+  "accuracy_final_samples": 5000,
+  "matched_golden_samples": 5000,
+  "golden_mismatches": 0,
+  "verified_memory_bits": 1640000,
+  "verified_evidence_hashes": 150,
+  "figures": 10,
+  "plot_files": 20,
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40",
+  "status": "PASS"
+}

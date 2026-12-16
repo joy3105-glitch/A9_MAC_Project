@@ -1,0 +1,112 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Signal Tap
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Wed Dec 16 20:26:08 2026
+Info: Command: quartus_stp -t scripts/capture_unified_accuracy.tcl 1 4 evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/capture_session.stp evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/raw_capture.csv
+Info: Quartus(args): 1 4 evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/capture_session.stp evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/raw_capture.csv
+========== 1. JTAG DISCOVERY ==========
+Hardware: USB-Blaster [USB-0]
+Device  : @1: 10CL025(Y|Z)/EP3C25/EP4CE22 (0x020F30DD)
+ACCT index: 0
+
+========== 2. START ISSP SESSION ==========
+
+========== 3. INITIAL STATUS ==========
+Running       : 0
+Done          : 1
+Pass          : 1
+Fail          : 0
+Timeout       : 0
+Config error  : 0
+Pending       : 0
+Start ACK     : 1
+Active config : 1
+Active batch  : 3
+Reset         : 0
+Input count   : 800
+Output count  : 800
+Check count   : 800
+Errors        : 0
+Timing errors : 0
+Latency       : 2
+II            : 1
+
+========== 4. SELECT CONFIG AND BATCH ==========
+Config ID: 1
+Batch ID : 4
+Write source: 0x0049
+Binary      : 0000000001001001
+CONFIG SELECTION: PASS
+
+========== 5. ISSUE START COMMAND ==========
+Write source: 0x0041
+Binary      : 0000000001000001
+START ACK: PASS
+PENDING STATUS: PASS
+
+========== 6A. RELEASE ISSP ==========
+ISSP released
+
+========== 6B. SIGNALTAP ACQUISITION ==========
+Info (16704): Signal Tap data acquisition is in IDLE state: 
+Info (16704): Signal Tap data acquisition is in PRE state:  (0 triggers seen)
+Info (16704): Signal Tap data acquisition is in DONE state: 
+SignalTap run returned successfully
+Capture elapsed ms: 5195
+
+========== 6C. EXPORT WAVEFORM ==========
+CSV file: evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/raw_capture.csv
+CSV size: 249417 bytes
+SIGNALTAP EXPORT: PASS
+
+========== 6D. REOPEN ISSP ==========
+
+========== 6E. WAIT FOR COMPLETION ==========
+
+========== 7. FINAL HARDWARE STATUS ==========
+Running       : 0
+Done          : 1
+Pass          : 1
+Fail          : 0
+Timeout       : 0
+Config error  : 0
+Pending       : 0
+Start ACK     : 0
+Active config : 1
+Active batch  : 4
+Reset         : 0
+Input count   : 800
+Output count  : 800
+Check count   : 800
+Errors        : 0
+Timing errors : 0
+Latency       : 2
+II            : 1
+Final probe binary: 00000000000000010000000000000010000000000000000000000000000000000000001100100000000000110010000000000011001000000010000100000110
+
+========== 8. EXECUTION SUMMARY ==========
+Total status checks: 18
+Status check errors: 0
+ISSP EXECUTION: PASS
+UNIFIED SIGNALTAP CAPTURE: PASS
+Info (23030): Evaluation of Tcl script scripts/capture_unified_accuracy.tcl was successful
+Info: Quartus Prime Signal Tap was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4592 megabytes
+    Info: Processing ended: Wed Dec 16 20:26:15 2026
+    Info: Elapsed time: 00:00:07
+    Info: Total CPU time (on all processors): 00:00:01

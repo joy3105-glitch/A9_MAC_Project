@@ -1,0 +1,21 @@
+{
+  "configurations": 5,
+  "passed_batches": 50,
+  "input_vectors": 40000,
+  "output_vectors": 40000,
+  "final_samples": 5000,
+  "verified_memory_words": 40000,
+  "verified_memory_bits": 1640000,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "memory_word_errors": 0,
+  "memory_bit_errors": 0,
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40",
+  "clock_mhz": 50,
+  "latency_cycles": 2,
+  "ii_cycles": 1,
+  "throughput_mmac_s": 50,
+  "status": "PASS"
+}

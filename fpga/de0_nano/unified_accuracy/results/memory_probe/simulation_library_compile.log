@@ -1,0 +1,3 @@
+** Warning: (vlog-222) -modelsimini will be deprecated in future releases. Please use -ini instead.
+** Error (suppressible): (vlog-12110) All optimizations are disabled because the -novopt option is in effect. This will cause your simulation to run very slowly. If you are using this switch to preserve visibility for Debug or PLI features, please see the User's Manual section on Preserving Object Visibility with vopt. -novopt option is now deprecated and will be removed in future releases.
+Errors: 1, Warnings: 1

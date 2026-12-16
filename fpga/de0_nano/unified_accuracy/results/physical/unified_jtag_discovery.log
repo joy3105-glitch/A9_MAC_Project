@@ -1,0 +1,78 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Signal Tap
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Wed Dec 16 19:43:18 2026
+Info: Command: quartus_stp -t scripts/check_unified_jtag.tcl evidence/discovery_session.stp
+Info: Quartus(args): evidence/discovery_session.stp
+========== 1. JTAG DISCOVERY ==========
+Hardware list: {USB-Blaster [USB-0]}
+Device list: {@1: 10CL025(Y|Z)/EP3C25/EP4CE22 (0x020F30DD)}
+Hardware: USB-Blaster [USB-0]
+Device  : @1: 10CL025(Y|Z)/EP3C25/EP4CE22 (0x020F30DD)
+
+========== 2. EDITABLE RAM ==========
+Memory instances: {0 800 41 RW ROM/RAM ACCV}
+Memory index : 0
+Memory name  : ACCV
+Memory depth : 800
+Memory width : 41
+Memory access: RW
+ACCV DISCOVERY: PASS
+
+========== 3. ISSP DISCOVERY ==========
+ISSP instances: {0 16 128 ACCT}
+Control index: 0
+Control name : ACCT
+Source width : 16
+Probe width  : 128
+ACCT DISCOVERY: PASS
+
+========== 4. READ CONTROL STATUS ==========
+Source binary: 0000000000000000
+Probe binary : 00000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000
+Running      : 0
+Done         : 0
+Pass         : 0
+Fail         : 0
+Timeout      : 0
+Config error : 0
+Pending      : 0
+Start ACK    : 0
+Active config: 0
+Active batch : 0
+Reset        : 0
+Input count  : 0
+Output count : 0
+Check count  : 0
+Errors       : 0
+Timing errors: 0
+Latency      : 0
+II           : 0
+INITIAL STATUS: PASS
+
+========== 5. SIGNALTAP SESSION ==========
+SignalTap session opened
+SIGNALTAP SESSION: PASS
+
+========== UNIFIED JTAG DISCOVERY: PASS ==========
+Info (23030): Evaluation of Tcl script scripts/check_unified_jtag.tcl was successful
+Info: Quartus Prime Signal Tap was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4572 megabytes
+    Info: Processing ended: Wed Dec 16 19:43:21 2026
+    Info: Elapsed time: 00:00:03
+    Info: Total CPU time (on all processors): 00:00:01

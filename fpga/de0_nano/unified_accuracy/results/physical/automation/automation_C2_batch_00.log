@@ -1,0 +1,33 @@
+========== PREFLIGHT ==========
+Data inventory: 50 batches
+PREFLIGHT: PASS
+Planned batches: 1
+
+PROGRESS: 1/1
+
+============================================================
+BATCH: P1_C2_batch_00
+ATTEMPT: 20261216_202308_036851
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_00.mif evidence/full_sweep/P1_C2_batch_00/20261216_202308_036851/before.mif evidence/full_sweep/P1_C2_batch_00/20261216_202308_036851/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 0 evidence/full_sweep/P1_C2_batch_00/20261216_202308_036851/capture_session.stp evidence/full_sweep/P1_C2_batch_00/20261216_202308_036851/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 0 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_00/20261216_202308_036851/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_00/20261216_202308_036851/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 0 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_00/20261216_202308_036851/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_00/20261216_202308_036851/analysis
+P1_C2_batch_00: PASS | 800 vectors | 100 samples | MAE=0.02410097 | RMSE=0.03119269 | 12.10s
+
+========== SWEEP SUMMARY ==========
+{
+  "total_batches": 1,
+  "passed_batches": 1,
+  "input_vectors": 800,
+  "output_vectors": 800,
+  "final_samples": 100,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "elapsed_seconds": 12.107,
+  "status": "PASS"
+}
+UNIFIED ACCURACY SWEEP: PASS

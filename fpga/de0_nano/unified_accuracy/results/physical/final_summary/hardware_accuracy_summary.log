@@ -1,0 +1,32 @@
+========== HARDWARE ACCURACY ==========
+Config       Samples           MAE          RMSE     Max Error
+P1_C1           1000    0.09948110    0.12448749    0.44791830
+P1_C2           1000    0.02807671    0.03527891    0.11458170
+P1_C3           1000    0.01652622    0.01958046    0.04930690
+P1_C4           1000    0.01564879    0.01812609    0.03625339
+P1_C5           1000    0.01558777    0.01802058    0.03132426
+
+{
+  "configurations": 5,
+  "passed_batches": 50,
+  "input_vectors": 40000,
+  "output_vectors": 40000,
+  "final_samples": 5000,
+  "verified_memory_words": 40000,
+  "verified_memory_bits": 1640000,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "memory_word_errors": 0,
+  "memory_bit_errors": 0,
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40",
+  "clock_mhz": 50,
+  "latency_cycles": 2,
+  "ii_cycles": 1,
+  "throughput_mmac_s": 50,
+  "status": "PASS"
+}
+
+Output directory: /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/final_summary
+HARDWARE ACCURACY SUMMARY: PASS

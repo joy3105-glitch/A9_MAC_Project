@@ -1,0 +1,13 @@
+{
+  "total_batches": 50,
+  "passed_batches": 50,
+  "input_vectors": 40000,
+  "output_vectors": 40000,
+  "final_samples": 5000,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "elapsed_seconds": 591.464,
+  "status": "PASS"
+}

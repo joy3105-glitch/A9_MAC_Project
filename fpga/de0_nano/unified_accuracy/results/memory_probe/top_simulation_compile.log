@@ -1,0 +1,11 @@
+Model Technology ModelSim SE-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 18:47:42 on Dec 16,2026
+vlog -sv accuracy_memory_probe_top.sv accuracy_memory_probe_top_tb.sv 
+** Note: (vlog-220) 'questa_clean.ini' is used as the ini file.
+-- Compiling module accuracy_memory_probe_top
+-- Compiling module accuracy_memory_probe_top_tb
+
+Top level modules:
+	accuracy_memory_probe_top_tb
+End time: 18:47:43 on Dec 16,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0

@@ -1,0 +1,36 @@
+=============================================
+INITIAL MEMORY - C1/batch_00
+=============================================
+test                : INITIAL MEMORY - C1/batch_00
+width               : 41
+depth               : 800
+total_words         : 800
+matched_words       : 800
+word_errors         : 0
+bit_errors          : 0
+expected_checksum   : 0x09
+actual_checksum     : 0x09
+status              : PASS
+=============================================
+UPDATED MEMORY - C5/batch_09
+=============================================
+test                : UPDATED MEMORY - C5/batch_09
+width               : 41
+depth               : 800
+total_words         : 800
+matched_words       : 800
+word_errors         : 0
+bit_errors          : 0
+expected_checksum   : 0x4F
+actual_checksum     : 0x4F
+status              : PASS
+=============================================
+FINAL MEMORY READBACK SUMMARY
+=============================================
+total_words         : 1600
+total_bits          : 65600
+matched_words       : 1600
+word_errors         : 0
+bit_errors          : 0
+status              : PASS
+MEMORY READBACK VERIFICATION: PASS

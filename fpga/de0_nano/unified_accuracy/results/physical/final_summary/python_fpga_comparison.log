@@ -1,0 +1,20 @@
+P1_C1: 1000/1000 samples matched | MAE=0.09948110 | RMSE=0.12448749 | MAX=0.44791830 | PASS
+P1_C2: 1000/1000 samples matched | MAE=0.02807671 | RMSE=0.03527891 | MAX=0.11458170 | PASS
+P1_C3: 1000/1000 samples matched | MAE=0.01652622 | RMSE=0.01958046 | MAX=0.04930690 | PASS
+P1_C4: 1000/1000 samples matched | MAE=0.01564879 | RMSE=0.01812609 | MAX=0.03625339 | PASS
+P1_C5: 1000/1000 samples matched | MAE=0.01558777 | RMSE=0.01802058 | MAX=0.03132426 | PASS
+
+{
+  "configurations": 5,
+  "batches": 50,
+  "compared_samples": 5000,
+  "matched_codes": 5000,
+  "golden_mismatches": 0,
+  "verified_file_hashes": 150,
+  "max_mae_difference": 0.0,
+  "max_rmse_difference": 0.0,
+  "max_error_difference": 0.0,
+  "status": "PASS"
+}
+
+PYTHON-FPGA ACCURACY COMPARISON: PASS

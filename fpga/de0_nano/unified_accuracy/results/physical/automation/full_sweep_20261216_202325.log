@@ -1,0 +1,661 @@
+========== PREFLIGHT ==========
+Data inventory: 50 batches
+PREFLIGHT: PASS
+Planned batches: 50
+
+PROGRESS: 1/50
+
+============================================================
+BATCH: P1_C1_batch_00
+ATTEMPT: 20261216_202325_688442
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_00.mif evidence/full_sweep/P1_C1_batch_00/20261216_202325_688442/before.mif evidence/full_sweep/P1_C1_batch_00/20261216_202325_688442/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 0 evidence/full_sweep/P1_C1_batch_00/20261216_202325_688442/capture_session.stp evidence/full_sweep/P1_C1_batch_00/20261216_202325_688442/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 0 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_00/20261216_202325_688442/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_00/20261216_202325_688442/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 0 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_00/20261216_202325_688442/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_00/20261216_202325_688442/analysis
+P1_C1_batch_00: PASS | 800 vectors | 100 samples | MAE=0.08937205 | RMSE=0.10970881 | 12.24s
+
+PROGRESS: 2/50
+
+============================================================
+BATCH: P1_C1_batch_01
+ATTEMPT: 20261216_202337_944648
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_01.mif evidence/full_sweep/P1_C1_batch_01/20261216_202337_944648/before.mif evidence/full_sweep/P1_C1_batch_01/20261216_202337_944648/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 1 evidence/full_sweep/P1_C1_batch_01/20261216_202337_944648/capture_session.stp evidence/full_sweep/P1_C1_batch_01/20261216_202337_944648/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 1 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_01/20261216_202337_944648/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_01/20261216_202337_944648/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 1 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_01/20261216_202337_944648/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_01/20261216_202337_944648/analysis
+P1_C1_batch_01: PASS | 800 vectors | 100 samples | MAE=0.09618547 | RMSE=0.12100641 | 12.64s
+
+PROGRESS: 3/50
+
+============================================================
+BATCH: P1_C1_batch_02
+ATTEMPT: 20261216_202350_589735
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_02.mif evidence/full_sweep/P1_C1_batch_02/20261216_202350_589735/before.mif evidence/full_sweep/P1_C1_batch_02/20261216_202350_589735/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 2 evidence/full_sweep/P1_C1_batch_02/20261216_202350_589735/capture_session.stp evidence/full_sweep/P1_C1_batch_02/20261216_202350_589735/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 2 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_02/20261216_202350_589735/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_02/20261216_202350_589735/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 2 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_02/20261216_202350_589735/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_02/20261216_202350_589735/analysis
+P1_C1_batch_02: PASS | 800 vectors | 100 samples | MAE=0.09089931 | RMSE=0.11414446 | 12.14s
+
+PROGRESS: 4/50
+
+============================================================
+BATCH: P1_C1_batch_03
+ATTEMPT: 20261216_202402_742398
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_03.mif evidence/full_sweep/P1_C1_batch_03/20261216_202402_742398/before.mif evidence/full_sweep/P1_C1_batch_03/20261216_202402_742398/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 3 evidence/full_sweep/P1_C1_batch_03/20261216_202402_742398/capture_session.stp evidence/full_sweep/P1_C1_batch_03/20261216_202402_742398/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 3 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_03/20261216_202402_742398/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_03/20261216_202402_742398/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 3 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_03/20261216_202402_742398/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_03/20261216_202402_742398/analysis
+P1_C1_batch_03: PASS | 800 vectors | 100 samples | MAE=0.10410253 | RMSE=0.12663517 | 12.08s
+
+PROGRESS: 5/50
+
+============================================================
+BATCH: P1_C1_batch_04
+ATTEMPT: 20261216_202414_837136
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_04.mif evidence/full_sweep/P1_C1_batch_04/20261216_202414_837136/before.mif evidence/full_sweep/P1_C1_batch_04/20261216_202414_837136/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 4 evidence/full_sweep/P1_C1_batch_04/20261216_202414_837136/capture_session.stp evidence/full_sweep/P1_C1_batch_04/20261216_202414_837136/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 4 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_04/20261216_202414_837136/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_04/20261216_202414_837136/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 4 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_04/20261216_202414_837136/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_04/20261216_202414_837136/analysis
+P1_C1_batch_04: PASS | 800 vectors | 100 samples | MAE=0.11232251 | RMSE=0.14101785 | 12.12s
+
+PROGRESS: 6/50
+
+============================================================
+BATCH: P1_C1_batch_05
+ATTEMPT: 20261216_202426_972637
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_05.mif evidence/full_sweep/P1_C1_batch_05/20261216_202426_972637/before.mif evidence/full_sweep/P1_C1_batch_05/20261216_202426_972637/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 5 evidence/full_sweep/P1_C1_batch_05/20261216_202426_972637/capture_session.stp evidence/full_sweep/P1_C1_batch_05/20261216_202426_972637/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 5 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_05/20261216_202426_972637/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_05/20261216_202426_972637/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 5 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_05/20261216_202426_972637/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_05/20261216_202426_972637/analysis
+P1_C1_batch_05: PASS | 800 vectors | 100 samples | MAE=0.09782968 | RMSE=0.11940413 | 12.13s
+
+PROGRESS: 7/50
+
+============================================================
+BATCH: P1_C1_batch_06
+ATTEMPT: 20261216_202439_114787
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_06.mif evidence/full_sweep/P1_C1_batch_06/20261216_202439_114787/before.mif evidence/full_sweep/P1_C1_batch_06/20261216_202439_114787/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 6 evidence/full_sweep/P1_C1_batch_06/20261216_202439_114787/capture_session.stp evidence/full_sweep/P1_C1_batch_06/20261216_202439_114787/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 6 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_06/20261216_202439_114787/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_06/20261216_202439_114787/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 6 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_06/20261216_202439_114787/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_06/20261216_202439_114787/analysis
+P1_C1_batch_06: PASS | 800 vectors | 100 samples | MAE=0.10120472 | RMSE=0.12621374 | 12.08s
+
+PROGRESS: 8/50
+
+============================================================
+BATCH: P1_C1_batch_07
+ATTEMPT: 20261216_202451_208481
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_07.mif evidence/full_sweep/P1_C1_batch_07/20261216_202451_208481/before.mif evidence/full_sweep/P1_C1_batch_07/20261216_202451_208481/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 7 evidence/full_sweep/P1_C1_batch_07/20261216_202451_208481/capture_session.stp evidence/full_sweep/P1_C1_batch_07/20261216_202451_208481/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 7 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_07/20261216_202451_208481/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_07/20261216_202451_208481/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 7 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_07/20261216_202451_208481/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_07/20261216_202451_208481/analysis
+P1_C1_batch_07: PASS | 800 vectors | 100 samples | MAE=0.09239937 | RMSE=0.11954896 | 12.08s
+
+PROGRESS: 9/50
+
+============================================================
+BATCH: P1_C1_batch_08
+ATTEMPT: 20261216_202503_303190
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_08.mif evidence/full_sweep/P1_C1_batch_08/20261216_202503_303190/before.mif evidence/full_sweep/P1_C1_batch_08/20261216_202503_303190/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 8 evidence/full_sweep/P1_C1_batch_08/20261216_202503_303190/capture_session.stp evidence/full_sweep/P1_C1_batch_08/20261216_202503_303190/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 8 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_08/20261216_202503_303190/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_08/20261216_202503_303190/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 8 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_08/20261216_202503_303190/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_08/20261216_202503_303190/analysis
+P1_C1_batch_08: PASS | 800 vectors | 100 samples | MAE=0.10432210 | RMSE=0.13373807 | 12.10s
+
+PROGRESS: 10/50
+
+============================================================
+BATCH: P1_C1_batch_09
+ATTEMPT: 20261216_202515_414561
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C1/batch_09.mif evidence/full_sweep/P1_C1_batch_09/20261216_202515_414561/before.mif evidence/full_sweep/P1_C1_batch_09/20261216_202515_414561/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 0 9 evidence/full_sweep/P1_C1_batch_09/20261216_202515_414561/capture_session.stp evidence/full_sweep/P1_C1_batch_09/20261216_202515_414561/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C1 --batch 9 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_09/20261216_202515_414561/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_09/20261216_202515_414561/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C1 --batch 9 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_09/20261216_202515_414561/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C1_batch_09/20261216_202515_414561/analysis
+P1_C1_batch_09: PASS | 800 vectors | 100 samples | MAE=0.10617321 | RMSE=0.13029289 | 12.08s
+
+PROGRESS: 11/50
+MEMORY: 800/800 words PASS
+SKIP: verified previous PASS
+
+PROGRESS: 12/50
+
+============================================================
+BATCH: P1_C2_batch_01
+ATTEMPT: 20261216_202527_514845
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_01.mif evidence/full_sweep/P1_C2_batch_01/20261216_202527_514845/before.mif evidence/full_sweep/P1_C2_batch_01/20261216_202527_514845/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 1 evidence/full_sweep/P1_C2_batch_01/20261216_202527_514845/capture_session.stp evidence/full_sweep/P1_C2_batch_01/20261216_202527_514845/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 1 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_01/20261216_202527_514845/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_01/20261216_202527_514845/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 1 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_01/20261216_202527_514845/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_01/20261216_202527_514845/analysis
+P1_C2_batch_01: PASS | 800 vectors | 100 samples | MAE=0.02760896 | RMSE=0.03441923 | 12.09s
+
+PROGRESS: 13/50
+
+============================================================
+BATCH: P1_C2_batch_02
+ATTEMPT: 20261216_202539_610484
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_02.mif evidence/full_sweep/P1_C2_batch_02/20261216_202539_610484/before.mif evidence/full_sweep/P1_C2_batch_02/20261216_202539_610484/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 2 evidence/full_sweep/P1_C2_batch_02/20261216_202539_610484/capture_session.stp evidence/full_sweep/P1_C2_batch_02/20261216_202539_610484/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 2 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_02/20261216_202539_610484/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_02/20261216_202539_610484/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 2 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_02/20261216_202539_610484/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_02/20261216_202539_610484/analysis
+P1_C2_batch_02: PASS | 800 vectors | 100 samples | MAE=0.02882803 | RMSE=0.03536709 | 12.08s
+
+PROGRESS: 14/50
+
+============================================================
+BATCH: P1_C2_batch_03
+ATTEMPT: 20261216_202551_704078
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_03.mif evidence/full_sweep/P1_C2_batch_03/20261216_202551_704078/before.mif evidence/full_sweep/P1_C2_batch_03/20261216_202551_704078/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 3 evidence/full_sweep/P1_C2_batch_03/20261216_202551_704078/capture_session.stp evidence/full_sweep/P1_C2_batch_03/20261216_202551_704078/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 3 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_03/20261216_202551_704078/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_03/20261216_202551_704078/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 3 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_03/20261216_202551_704078/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_03/20261216_202551_704078/analysis
+P1_C2_batch_03: PASS | 800 vectors | 100 samples | MAE=0.02908365 | RMSE=0.03743181 | 12.03s
+
+PROGRESS: 15/50
+
+============================================================
+BATCH: P1_C2_batch_04
+ATTEMPT: 20261216_202603_741600
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_04.mif evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/before.mif evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 4 evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/capture_session.stp evidence/full_sweep/P1_C2_batch_04/20261216_202603_741600/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 4 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_04/20261216_202603_741600/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_04/20261216_202603_741600/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 4 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_04/20261216_202603_741600/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_04/20261216_202603_741600/analysis
+P1_C2_batch_04: PASS | 800 vectors | 100 samples | MAE=0.02487902 | RMSE=0.03099270 | 12.14s
+
+PROGRESS: 16/50
+
+============================================================
+BATCH: P1_C2_batch_05
+ATTEMPT: 20261216_202615_894251
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_05.mif evidence/full_sweep/P1_C2_batch_05/20261216_202615_894251/before.mif evidence/full_sweep/P1_C2_batch_05/20261216_202615_894251/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 5 evidence/full_sweep/P1_C2_batch_05/20261216_202615_894251/capture_session.stp evidence/full_sweep/P1_C2_batch_05/20261216_202615_894251/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 5 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_05/20261216_202615_894251/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_05/20261216_202615_894251/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 5 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_05/20261216_202615_894251/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_05/20261216_202615_894251/analysis
+P1_C2_batch_05: PASS | 800 vectors | 100 samples | MAE=0.03223828 | RMSE=0.03982836 | 12.08s
+
+PROGRESS: 17/50
+
+============================================================
+BATCH: P1_C2_batch_06
+ATTEMPT: 20261216_202627_982700
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_06.mif evidence/full_sweep/P1_C2_batch_06/20261216_202627_982700/before.mif evidence/full_sweep/P1_C2_batch_06/20261216_202627_982700/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 6 evidence/full_sweep/P1_C2_batch_06/20261216_202627_982700/capture_session.stp evidence/full_sweep/P1_C2_batch_06/20261216_202627_982700/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 6 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 6 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_06/20261216_202627_982700/analysis
+P1_C2_batch_06: PASS | 800 vectors | 100 samples | MAE=0.02879342 | RMSE=0.03599598 | 12.12s
+
+PROGRESS: 18/50
+
+============================================================
+BATCH: P1_C2_batch_07
+ATTEMPT: 20261216_202640_117473
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_07.mif evidence/full_sweep/P1_C2_batch_07/20261216_202640_117473/before.mif evidence/full_sweep/P1_C2_batch_07/20261216_202640_117473/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 7 evidence/full_sweep/P1_C2_batch_07/20261216_202640_117473/capture_session.stp evidence/full_sweep/P1_C2_batch_07/20261216_202640_117473/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 7 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_07/20261216_202640_117473/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_07/20261216_202640_117473/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 7 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_07/20261216_202640_117473/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_07/20261216_202640_117473/analysis
+P1_C2_batch_07: PASS | 800 vectors | 100 samples | MAE=0.02836676 | RMSE=0.03562859 | 12.07s
+
+PROGRESS: 19/50
+
+============================================================
+BATCH: P1_C2_batch_08
+ATTEMPT: 20261216_202652_200746
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_08.mif evidence/full_sweep/P1_C2_batch_08/20261216_202652_200746/before.mif evidence/full_sweep/P1_C2_batch_08/20261216_202652_200746/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 8 evidence/full_sweep/P1_C2_batch_08/20261216_202652_200746/capture_session.stp evidence/full_sweep/P1_C2_batch_08/20261216_202652_200746/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 8 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_08/20261216_202652_200746/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_08/20261216_202652_200746/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 8 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_08/20261216_202652_200746/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_08/20261216_202652_200746/analysis
+P1_C2_batch_08: PASS | 800 vectors | 100 samples | MAE=0.02622178 | RMSE=0.03338057 | 12.04s
+
+PROGRESS: 20/50
+
+============================================================
+BATCH: P1_C2_batch_09
+ATTEMPT: 20261216_202704_247821
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C2/batch_09.mif evidence/full_sweep/P1_C2_batch_09/20261216_202704_247821/before.mif evidence/full_sweep/P1_C2_batch_09/20261216_202704_247821/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 1 9 evidence/full_sweep/P1_C2_batch_09/20261216_202704_247821/capture_session.stp evidence/full_sweep/P1_C2_batch_09/20261216_202704_247821/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C2 --batch 9 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_09/20261216_202704_247821/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_09/20261216_202704_247821/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C2 --batch 9 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_09/20261216_202704_247821/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C2_batch_09/20261216_202704_247821/analysis
+P1_C2_batch_09: PASS | 800 vectors | 100 samples | MAE=0.03064622 | RMSE=0.03755210 | 12.14s
+
+PROGRESS: 21/50
+
+============================================================
+BATCH: P1_C3_batch_00
+ATTEMPT: 20261216_202716_403228
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_00.mif evidence/full_sweep/P1_C3_batch_00/20261216_202716_403228/before.mif evidence/full_sweep/P1_C3_batch_00/20261216_202716_403228/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 0 evidence/full_sweep/P1_C3_batch_00/20261216_202716_403228/capture_session.stp evidence/full_sweep/P1_C3_batch_00/20261216_202716_403228/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 0 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_00/20261216_202716_403228/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_00/20261216_202716_403228/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 0 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_00/20261216_202716_403228/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_00/20261216_202716_403228/analysis
+P1_C3_batch_00: PASS | 800 vectors | 100 samples | MAE=0.01715983 | RMSE=0.02008514 | 12.12s
+
+PROGRESS: 22/50
+
+============================================================
+BATCH: P1_C3_batch_01
+ATTEMPT: 20261216_202728_538692
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_01.mif evidence/full_sweep/P1_C3_batch_01/20261216_202728_538692/before.mif evidence/full_sweep/P1_C3_batch_01/20261216_202728_538692/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 1 evidence/full_sweep/P1_C3_batch_01/20261216_202728_538692/capture_session.stp evidence/full_sweep/P1_C3_batch_01/20261216_202728_538692/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 1 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_01/20261216_202728_538692/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_01/20261216_202728_538692/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 1 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_01/20261216_202728_538692/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_01/20261216_202728_538692/analysis
+P1_C3_batch_01: PASS | 800 vectors | 100 samples | MAE=0.01527982 | RMSE=0.01796146 | 12.07s
+
+PROGRESS: 23/50
+
+============================================================
+BATCH: P1_C3_batch_02
+ATTEMPT: 20261216_202740_622397
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_02.mif evidence/full_sweep/P1_C3_batch_02/20261216_202740_622397/before.mif evidence/full_sweep/P1_C3_batch_02/20261216_202740_622397/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 2 evidence/full_sweep/P1_C3_batch_02/20261216_202740_622397/capture_session.stp evidence/full_sweep/P1_C3_batch_02/20261216_202740_622397/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 2 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_02/20261216_202740_622397/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_02/20261216_202740_622397/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 2 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_02/20261216_202740_622397/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_02/20261216_202740_622397/analysis
+P1_C3_batch_02: PASS | 800 vectors | 100 samples | MAE=0.01672939 | RMSE=0.01957061 | 12.07s
+
+PROGRESS: 24/50
+
+============================================================
+BATCH: P1_C3_batch_03
+ATTEMPT: 20261216_202752_706091
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_03.mif evidence/full_sweep/P1_C3_batch_03/20261216_202752_706091/before.mif evidence/full_sweep/P1_C3_batch_03/20261216_202752_706091/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 3 evidence/full_sweep/P1_C3_batch_03/20261216_202752_706091/capture_session.stp evidence/full_sweep/P1_C3_batch_03/20261216_202752_706091/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 3 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_03/20261216_202752_706091/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_03/20261216_202752_706091/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 3 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_03/20261216_202752_706091/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_03/20261216_202752_706091/analysis
+P1_C3_batch_03: PASS | 800 vectors | 100 samples | MAE=0.01684068 | RMSE=0.02040573 | 12.03s
+
+PROGRESS: 25/50
+
+============================================================
+BATCH: P1_C3_batch_04
+ATTEMPT: 20261216_202804_744342
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_04.mif evidence/full_sweep/P1_C3_batch_04/20261216_202804_744342/before.mif evidence/full_sweep/P1_C3_batch_04/20261216_202804_744342/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 4 evidence/full_sweep/P1_C3_batch_04/20261216_202804_744342/capture_session.stp evidence/full_sweep/P1_C3_batch_04/20261216_202804_744342/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 4 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_04/20261216_202804_744342/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_04/20261216_202804_744342/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 4 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_04/20261216_202804_744342/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_04/20261216_202804_744342/analysis
+P1_C3_batch_04: PASS | 800 vectors | 100 samples | MAE=0.01667088 | RMSE=0.01998245 | 12.13s
+
+PROGRESS: 26/50
+
+============================================================
+BATCH: P1_C3_batch_05
+ATTEMPT: 20261216_202816_888918
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_05.mif evidence/full_sweep/P1_C3_batch_05/20261216_202816_888918/before.mif evidence/full_sweep/P1_C3_batch_05/20261216_202816_888918/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 5 evidence/full_sweep/P1_C3_batch_05/20261216_202816_888918/capture_session.stp evidence/full_sweep/P1_C3_batch_05/20261216_202816_888918/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 5 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_05/20261216_202816_888918/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_05/20261216_202816_888918/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 5 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_05/20261216_202816_888918/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_05/20261216_202816_888918/analysis
+P1_C3_batch_05: PASS | 800 vectors | 100 samples | MAE=0.01597052 | RMSE=0.01908799 | 12.04s
+
+PROGRESS: 27/50
+
+============================================================
+BATCH: P1_C3_batch_06
+ATTEMPT: 20261216_202828_940480
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_06.mif evidence/full_sweep/P1_C3_batch_06/20261216_202828_940480/before.mif evidence/full_sweep/P1_C3_batch_06/20261216_202828_940480/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 6 evidence/full_sweep/P1_C3_batch_06/20261216_202828_940480/capture_session.stp evidence/full_sweep/P1_C3_batch_06/20261216_202828_940480/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 6 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_06/20261216_202828_940480/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_06/20261216_202828_940480/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 6 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_06/20261216_202828_940480/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_06/20261216_202828_940480/analysis
+P1_C3_batch_06: PASS | 800 vectors | 100 samples | MAE=0.01670790 | RMSE=0.01975115 | 12.03s
+
+PROGRESS: 28/50
+
+============================================================
+BATCH: P1_C3_batch_07
+ATTEMPT: 20261216_202840_981735
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_07.mif evidence/full_sweep/P1_C3_batch_07/20261216_202840_981735/before.mif evidence/full_sweep/P1_C3_batch_07/20261216_202840_981735/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 7 evidence/full_sweep/P1_C3_batch_07/20261216_202840_981735/capture_session.stp evidence/full_sweep/P1_C3_batch_07/20261216_202840_981735/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 7 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_07/20261216_202840_981735/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_07/20261216_202840_981735/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 7 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_07/20261216_202840_981735/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_07/20261216_202840_981735/analysis
+P1_C3_batch_07: PASS | 800 vectors | 100 samples | MAE=0.01709463 | RMSE=0.02045413 | 12.14s
+
+PROGRESS: 29/50
+
+============================================================
+BATCH: P1_C3_batch_08
+ATTEMPT: 20261216_202853_135156
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_08.mif evidence/full_sweep/P1_C3_batch_08/20261216_202853_135156/before.mif evidence/full_sweep/P1_C3_batch_08/20261216_202853_135156/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 8 evidence/full_sweep/P1_C3_batch_08/20261216_202853_135156/capture_session.stp evidence/full_sweep/P1_C3_batch_08/20261216_202853_135156/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 8 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_08/20261216_202853_135156/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_08/20261216_202853_135156/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 8 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_08/20261216_202853_135156/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_08/20261216_202853_135156/analysis
+P1_C3_batch_08: PASS | 800 vectors | 100 samples | MAE=0.01631114 | RMSE=0.01931813 | 12.14s
+
+PROGRESS: 30/50
+
+============================================================
+BATCH: P1_C3_batch_09
+ATTEMPT: 20261216_202905_283749
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C3/batch_09.mif evidence/full_sweep/P1_C3_batch_09/20261216_202905_283749/before.mif evidence/full_sweep/P1_C3_batch_09/20261216_202905_283749/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 2 9 evidence/full_sweep/P1_C3_batch_09/20261216_202905_283749/capture_session.stp evidence/full_sweep/P1_C3_batch_09/20261216_202905_283749/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C3 --batch 9 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_09/20261216_202905_283749/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_09/20261216_202905_283749/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C3 --batch 9 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_09/20261216_202905_283749/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C3_batch_09/20261216_202905_283749/analysis
+P1_C3_batch_09: PASS | 800 vectors | 100 samples | MAE=0.01649741 | RMSE=0.01905771 | 12.07s
+
+PROGRESS: 31/50
+
+============================================================
+BATCH: P1_C4_batch_00
+ATTEMPT: 20261216_202917_373756
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_00.mif evidence/full_sweep/P1_C4_batch_00/20261216_202917_373756/before.mif evidence/full_sweep/P1_C4_batch_00/20261216_202917_373756/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 0 evidence/full_sweep/P1_C4_batch_00/20261216_202917_373756/capture_session.stp evidence/full_sweep/P1_C4_batch_00/20261216_202917_373756/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 0 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_00/20261216_202917_373756/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_00/20261216_202917_373756/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 0 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_00/20261216_202917_373756/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_00/20261216_202917_373756/analysis
+P1_C4_batch_00: PASS | 800 vectors | 100 samples | MAE=0.01616307 | RMSE=0.01846929 | 12.08s
+
+PROGRESS: 32/50
+
+============================================================
+BATCH: P1_C4_batch_01
+ATTEMPT: 20261216_202929_470478
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_01.mif evidence/full_sweep/P1_C4_batch_01/20261216_202929_470478/before.mif evidence/full_sweep/P1_C4_batch_01/20261216_202929_470478/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 1 evidence/full_sweep/P1_C4_batch_01/20261216_202929_470478/capture_session.stp evidence/full_sweep/P1_C4_batch_01/20261216_202929_470478/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 1 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_01/20261216_202929_470478/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_01/20261216_202929_470478/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 1 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_01/20261216_202929_470478/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_01/20261216_202929_470478/analysis
+P1_C4_batch_01: PASS | 800 vectors | 100 samples | MAE=0.01495690 | RMSE=0.01739056 | 12.18s
+
+PROGRESS: 33/50
+
+============================================================
+BATCH: P1_C4_batch_02
+ATTEMPT: 20261216_202941_666051
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_02.mif evidence/full_sweep/P1_C4_batch_02/20261216_202941_666051/before.mif evidence/full_sweep/P1_C4_batch_02/20261216_202941_666051/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 2 evidence/full_sweep/P1_C4_batch_02/20261216_202941_666051/capture_session.stp evidence/full_sweep/P1_C4_batch_02/20261216_202941_666051/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 2 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_02/20261216_202941_666051/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_02/20261216_202941_666051/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 2 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_02/20261216_202941_666051/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_02/20261216_202941_666051/analysis
+P1_C4_batch_02: PASS | 800 vectors | 100 samples | MAE=0.01614155 | RMSE=0.01860830 | 12.13s
+
+PROGRESS: 34/50
+
+============================================================
+BATCH: P1_C4_batch_03
+ATTEMPT: 20261216_202953_807925
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_03.mif evidence/full_sweep/P1_C4_batch_03/20261216_202953_807925/before.mif evidence/full_sweep/P1_C4_batch_03/20261216_202953_807925/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 3 evidence/full_sweep/P1_C4_batch_03/20261216_202953_807925/capture_session.stp evidence/full_sweep/P1_C4_batch_03/20261216_202953_807925/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 3 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_03/20261216_202953_807925/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_03/20261216_202953_807925/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 3 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_03/20261216_202953_807925/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_03/20261216_202953_807925/analysis
+P1_C4_batch_03: PASS | 800 vectors | 100 samples | MAE=0.01574238 | RMSE=0.01864805 | 12.08s
+
+PROGRESS: 35/50
+
+============================================================
+BATCH: P1_C4_batch_04
+ATTEMPT: 20261216_203005_898180
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_04.mif evidence/full_sweep/P1_C4_batch_04/20261216_203005_898180/before.mif evidence/full_sweep/P1_C4_batch_04/20261216_203005_898180/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 4 evidence/full_sweep/P1_C4_batch_04/20261216_203005_898180/capture_session.stp evidence/full_sweep/P1_C4_batch_04/20261216_203005_898180/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 4 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_04/20261216_203005_898180/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_04/20261216_203005_898180/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 4 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_04/20261216_203005_898180/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_04/20261216_203005_898180/analysis
+P1_C4_batch_04: PASS | 800 vectors | 100 samples | MAE=0.01562816 | RMSE=0.01827918 | 12.13s
+
+PROGRESS: 36/50
+
+============================================================
+BATCH: P1_C4_batch_05
+ATTEMPT: 20261216_203018_038035
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_05.mif evidence/full_sweep/P1_C4_batch_05/20261216_203018_038035/before.mif evidence/full_sweep/P1_C4_batch_05/20261216_203018_038035/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 5 evidence/full_sweep/P1_C4_batch_05/20261216_203018_038035/capture_session.stp evidence/full_sweep/P1_C4_batch_05/20261216_203018_038035/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 5 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_05/20261216_203018_038035/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_05/20261216_203018_038035/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 5 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_05/20261216_203018_038035/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_05/20261216_203018_038035/analysis
+P1_C4_batch_05: PASS | 800 vectors | 100 samples | MAE=0.01510092 | RMSE=0.01760686 | 12.13s
+
+PROGRESS: 37/50
+
+============================================================
+BATCH: P1_C4_batch_06
+ATTEMPT: 20261216_203030_182516
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_06.mif evidence/full_sweep/P1_C4_batch_06/20261216_203030_182516/before.mif evidence/full_sweep/P1_C4_batch_06/20261216_203030_182516/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 6 evidence/full_sweep/P1_C4_batch_06/20261216_203030_182516/capture_session.stp evidence/full_sweep/P1_C4_batch_06/20261216_203030_182516/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 6 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_06/20261216_203030_182516/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_06/20261216_203030_182516/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 6 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_06/20261216_203030_182516/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_06/20261216_203030_182516/analysis
+P1_C4_batch_06: PASS | 800 vectors | 100 samples | MAE=0.01572871 | RMSE=0.01813584 | 12.13s
+
+PROGRESS: 38/50
+
+============================================================
+BATCH: P1_C4_batch_07
+ATTEMPT: 20261216_203042_323798
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_07.mif evidence/full_sweep/P1_C4_batch_07/20261216_203042_323798/before.mif evidence/full_sweep/P1_C4_batch_07/20261216_203042_323798/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 7 evidence/full_sweep/P1_C4_batch_07/20261216_203042_323798/capture_session.stp evidence/full_sweep/P1_C4_batch_07/20261216_203042_323798/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 7 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_07/20261216_203042_323798/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_07/20261216_203042_323798/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 7 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_07/20261216_203042_323798/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_07/20261216_203042_323798/analysis
+P1_C4_batch_07: PASS | 800 vectors | 100 samples | MAE=0.01553116 | RMSE=0.01790684 | 12.08s
+
+PROGRESS: 39/50
+
+============================================================
+BATCH: P1_C4_batch_08
+ATTEMPT: 20261216_203054_415783
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_08.mif evidence/full_sweep/P1_C4_batch_08/20261216_203054_415783/before.mif evidence/full_sweep/P1_C4_batch_08/20261216_203054_415783/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 8 evidence/full_sweep/P1_C4_batch_08/20261216_203054_415783/capture_session.stp evidence/full_sweep/P1_C4_batch_08/20261216_203054_415783/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 8 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_08/20261216_203054_415783/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_08/20261216_203054_415783/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 8 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_08/20261216_203054_415783/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_08/20261216_203054_415783/analysis
+P1_C4_batch_08: PASS | 800 vectors | 100 samples | MAE=0.01558137 | RMSE=0.01809916 | 12.08s
+
+PROGRESS: 40/50
+
+============================================================
+BATCH: P1_C4_batch_09
+ATTEMPT: 20261216_203106_503527
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C4/batch_09.mif evidence/full_sweep/P1_C4_batch_09/20261216_203106_503527/before.mif evidence/full_sweep/P1_C4_batch_09/20261216_203106_503527/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 3 9 evidence/full_sweep/P1_C4_batch_09/20261216_203106_503527/capture_session.stp evidence/full_sweep/P1_C4_batch_09/20261216_203106_503527/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C4 --batch 9 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_09/20261216_203106_503527/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_09/20261216_203106_503527/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C4 --batch 9 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_09/20261216_203106_503527/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_09/20261216_203106_503527/analysis
+P1_C4_batch_09: PASS | 800 vectors | 100 samples | MAE=0.01591367 | RMSE=0.01807518 | 8.67s
+
+PROGRESS: 41/50
+
+============================================================
+BATCH: P1_C5_batch_00
+ATTEMPT: 20261216_203115_188118
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_00.mif evidence/full_sweep/P1_C5_batch_00/20261216_203115_188118/before.mif evidence/full_sweep/P1_C5_batch_00/20261216_203115_188118/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 0 evidence/full_sweep/P1_C5_batch_00/20261216_203115_188118/capture_session.stp evidence/full_sweep/P1_C5_batch_00/20261216_203115_188118/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 0 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_00/20261216_203115_188118/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_00/20261216_203115_188118/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 0 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_00/20261216_203115_188118/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_00/20261216_203115_188118/analysis
+P1_C5_batch_00: PASS | 800 vectors | 100 samples | MAE=0.01612443 | RMSE=0.01840380 | 12.77s
+
+PROGRESS: 42/50
+
+============================================================
+BATCH: P1_C5_batch_01
+ATTEMPT: 20261216_204638_909486
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_01.mif evidence/full_sweep/P1_C5_batch_01/20261216_204638_909486/before.mif evidence/full_sweep/P1_C5_batch_01/20261216_204638_909486/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 1 evidence/full_sweep/P1_C5_batch_01/20261216_204638_909486/capture_session.stp evidence/full_sweep/P1_C5_batch_01/20261216_204638_909486/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 1 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_01/20261216_204638_909486/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_01/20261216_204638_909486/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 1 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_01/20261216_204638_909486/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_01/20261216_204638_909486/analysis
+P1_C5_batch_01: PASS | 800 vectors | 100 samples | MAE=0.01490529 | RMSE=0.01729756 | 12.39s
+
+PROGRESS: 43/50
+
+============================================================
+BATCH: P1_C5_batch_02
+ATTEMPT: 20261216_204651_310831
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_02.mif evidence/full_sweep/P1_C5_batch_02/20261216_204651_310831/before.mif evidence/full_sweep/P1_C5_batch_02/20261216_204651_310831/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 2 evidence/full_sweep/P1_C5_batch_02/20261216_204651_310831/capture_session.stp evidence/full_sweep/P1_C5_batch_02/20261216_204651_310831/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 2 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_02/20261216_204651_310831/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_02/20261216_204651_310831/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 2 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_02/20261216_204651_310831/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_02/20261216_204651_310831/analysis
+P1_C5_batch_02: PASS | 800 vectors | 100 samples | MAE=0.01609099 | RMSE=0.01852319 | 12.24s
+
+PROGRESS: 44/50
+
+============================================================
+BATCH: P1_C5_batch_03
+ATTEMPT: 20261216_204703_568163
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_03.mif evidence/full_sweep/P1_C5_batch_03/20261216_204703_568163/before.mif evidence/full_sweep/P1_C5_batch_03/20261216_204703_568163/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 3 evidence/full_sweep/P1_C5_batch_03/20261216_204703_568163/capture_session.stp evidence/full_sweep/P1_C5_batch_03/20261216_204703_568163/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 3 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_03/20261216_204703_568163/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_03/20261216_204703_568163/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 3 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_03/20261216_204703_568163/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_03/20261216_204703_568163/analysis
+P1_C5_batch_03: PASS | 800 vectors | 100 samples | MAE=0.01559164 | RMSE=0.01839371 | 12.03s
+
+PROGRESS: 45/50
+
+============================================================
+BATCH: P1_C5_batch_04
+ATTEMPT: 20261216_204715_608143
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_04.mif evidence/full_sweep/P1_C5_batch_04/20261216_204715_608143/before.mif evidence/full_sweep/P1_C5_batch_04/20261216_204715_608143/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 4 evidence/full_sweep/P1_C5_batch_04/20261216_204715_608143/capture_session.stp evidence/full_sweep/P1_C5_batch_04/20261216_204715_608143/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 4 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_04/20261216_204715_608143/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_04/20261216_204715_608143/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 4 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_04/20261216_204715_608143/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_04/20261216_204715_608143/analysis
+P1_C5_batch_04: PASS | 800 vectors | 100 samples | MAE=0.01556448 | RMSE=0.01816999 | 12.14s
+
+PROGRESS: 46/50
+
+============================================================
+BATCH: P1_C5_batch_05
+ATTEMPT: 20261216_204727_756391
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_05.mif evidence/full_sweep/P1_C5_batch_05/20261216_204727_756391/before.mif evidence/full_sweep/P1_C5_batch_05/20261216_204727_756391/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 5 evidence/full_sweep/P1_C5_batch_05/20261216_204727_756391/capture_session.stp evidence/full_sweep/P1_C5_batch_05/20261216_204727_756391/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 5 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_05/20261216_204727_756391/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_05/20261216_204727_756391/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 5 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_05/20261216_204727_756391/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_05/20261216_204727_756391/analysis
+P1_C5_batch_05: PASS | 800 vectors | 100 samples | MAE=0.01510092 | RMSE=0.01760686 | 12.03s
+
+PROGRESS: 47/50
+
+============================================================
+BATCH: P1_C5_batch_06
+ATTEMPT: 20261216_204739_800725
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_06.mif evidence/full_sweep/P1_C5_batch_06/20261216_204739_800725/before.mif evidence/full_sweep/P1_C5_batch_06/20261216_204739_800725/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 6 evidence/full_sweep/P1_C5_batch_06/20261216_204739_800725/capture_session.stp evidence/full_sweep/P1_C5_batch_06/20261216_204739_800725/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 6 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_06/20261216_204739_800725/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_06/20261216_204739_800725/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 6 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_06/20261216_204739_800725/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_06/20261216_204739_800725/analysis
+P1_C5_batch_06: PASS | 800 vectors | 100 samples | MAE=0.01571349 | RMSE=0.01810960 | 12.08s
+
+PROGRESS: 48/50
+
+============================================================
+BATCH: P1_C5_batch_07
+ATTEMPT: 20261216_204751_892582
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_07.mif evidence/full_sweep/P1_C5_batch_07/20261216_204751_892582/before.mif evidence/full_sweep/P1_C5_batch_07/20261216_204751_892582/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 7 evidence/full_sweep/P1_C5_batch_07/20261216_204751_892582/capture_session.stp evidence/full_sweep/P1_C5_batch_07/20261216_204751_892582/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 7 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_07/20261216_204751_892582/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_07/20261216_204751_892582/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 7 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_07/20261216_204751_892582/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_07/20261216_204751_892582/analysis
+P1_C5_batch_07: PASS | 800 vectors | 100 samples | MAE=0.01545708 | RMSE=0.01777709 | 12.03s
+
+PROGRESS: 49/50
+
+============================================================
+BATCH: P1_C5_batch_08
+ATTEMPT: 20261216_204803_938045
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_08.mif evidence/full_sweep/P1_C5_batch_08/20261216_204803_938045/before.mif evidence/full_sweep/P1_C5_batch_08/20261216_204803_938045/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 8 evidence/full_sweep/P1_C5_batch_08/20261216_204803_938045/capture_session.stp evidence/full_sweep/P1_C5_batch_08/20261216_204803_938045/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 8 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_08/20261216_204803_938045/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_08/20261216_204803_938045/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 8 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_08/20261216_204803_938045/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_08/20261216_204803_938045/analysis
+P1_C5_batch_08: PASS | 800 vectors | 100 samples | MAE=0.01551575 | RMSE=0.01798549 | 12.03s
+
+PROGRESS: 50/50
+
+============================================================
+BATCH: P1_C5_batch_09
+ATTEMPT: 20261216_204815_986503
+============================================================
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/test_memory_jtag.tcl data/C5/batch_09.mif evidence/full_sweep/P1_C5_batch_09/20261216_204815_986503/before.mif evidence/full_sweep/P1_C5_batch_09/20261216_204815_986503/after.mif
+MEMORY: 800/800 words PASS
+RUN: /mnt/c/altera_lite/25.1std/quartus/bin64/quartus_stp.exe -t scripts/capture_unified_accuracy.tcl 4 9 evidence/full_sweep/P1_C5_batch_09/20261216_204815_986503/capture_session.stp evidence/full_sweep/P1_C5_batch_09/20261216_204815_986503/raw_capture.csv
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/scripts/normalize_unified_capture.py --config C5 --batch 9 --raw /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_09/20261216_204815_986503/raw_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_09/20261216_204815_986503/normalized_capture.csv --period-ns 20
+RUN: /usr/bin/python3 /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/scripts/analyze_accuracy_capture.py --config C5 --batch 9 --capture /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_09/20261216_204815_986503/normalized_capture.csv --output /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_09/20261216_204815_986503/analysis
+P1_C5_batch_09: PASS | 800 vectors | 100 samples | MAE=0.01581360 | RMSE=0.01790134 | 12.09s
+
+========== SWEEP SUMMARY ==========
+{
+  "total_batches": 50,
+  "passed_batches": 50,
+  "input_vectors": 40000,
+  "output_vectors": 40000,
+  "final_samples": 5000,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "elapsed_seconds": 591.464,
+  "status": "PASS"
+}
+UNIFIED ACCURACY SWEEP: PASS

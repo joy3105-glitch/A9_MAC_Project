@@ -1,0 +1,69 @@
+Reading pref.tcl
+
+# 2025.2
+
+# ** Note: (vsim-220) 'questa_clean.ini' is used as the ini file.
+# vsim -c work.accuracy_memory_probe_top_tb -do "run_memory_top.do" 
+# Start time: 18:47:44 on Dec 16,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Note: (vopt-220) 'questa_clean.ini' is used as the ini file.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2685) [TFMPC] - Too few port connections for 'ram_inst'.  Expected 23, found 3.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'eccstatus'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'q_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'addressstall_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'addressstall_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'byteena_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'byteena_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'aclr1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'aclr0'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken3'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken2'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clocken0'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'clock1'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'address_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'data_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'data_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'rden_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'rden_a'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'wren_b'.
+# ** Warning: accuracy_editable_ram.sv(35): (vopt-2718) [TFMPC] - Missing connection for port 'wren_a'.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=0, Warnings=21.
+# //  Questa Altera Starter FPGA Edition-64
+# //  Version 2025.2 win64 May 31 2025
+# //
+# // Unpublished work. Copyright 2025 Siemens
+# //
+# // This material contains trade secrets or otherwise confidential information
+# // owned by Siemens Industry Software Inc. or its affiliates (collectively,
+# // "SISW"), or its licensors. Access to and use of this information is strictly
+# // limited as set forth in the Customer's applicable agreements with SISW.
+# //
+# // This material may not be copied, distributed, or otherwise disclosed outside
+# // of the Customer's facilities without the express written permission of SISW,
+# // and may not be used in any way not expressly authorized by SISW.
+# //
+# Loading sv_std.std
+# Loading work.accuracy_memory_probe_top_tb(fast)
+# do run_memory_top.do
+# ====================================
+# MEMORY PROBE TOP SIMULATION
+# ====================================
+# Reference checksum: 0x09
+# CHECK PASS: LED=00 EXPECTED=00
+# CHECK PASS: LED=09 EXPECTED=09
+# CHECK PASS: LED=09 EXPECTED=09
+# CHECK PASS: LED=09 EXPECTED=09
+# CHECK PASS: LED=00 EXPECTED=00
+# CHECK PASS: LED=09 EXPECTED=09
+# ====================================
+# Total checks : 6
+# Total errors : 0
+# Final LED    : 0x09
+# MEMORY PROBE TOP: PASS
+# ** Note: $finish    : accuracy_memory_probe_top_tb.sv(130)
+#    Time: 65200 ns  Iteration: 1  Instance: /accuracy_memory_probe_top_tb
+# Break at accuracy_memory_probe_top_tb.sv line 130
+# Stopped at accuracy_memory_probe_top_tb.sv line 130
+# End time: 18:47:46 on Dec 16,2026, Elapsed time: 0:00:02
+# Errors: 0, Warnings: 21

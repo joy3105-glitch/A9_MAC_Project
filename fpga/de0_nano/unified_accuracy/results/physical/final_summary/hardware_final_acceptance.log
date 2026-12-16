@@ -1,0 +1,37 @@
+========== 1. HARDWARE ACCEPTANCE ==========
+FUNCTIONAL: 7/7 configurations PASS
+FUNCTIONAL: 4585/4585 vectors PASS
+ACCURACY: 50/50 batches PASS
+ACCURACY: 40000/40000 vectors PASS
+MEMORY: 1640000/1640000 bits PASS
+GOLDEN MODEL: 5000/5000 samples PASS
+EVIDENCE: 150/150 SHA256 PASS
+BITSTREAM SHA256: PASS
+PLOTS: 20/20 files PASS
+
+{
+  "platform": "Terasic DE0-Nano",
+  "device": "EP4CE22F17C6",
+  "nominal_clock_mhz": 50,
+  "functional_configurations": 7,
+  "functional_vectors": 4585,
+  "accuracy_configurations": 5,
+  "accuracy_batches": 50,
+  "accuracy_vectors": 40000,
+  "total_vector_operations": 44585,
+  "accuracy_final_samples": 5000,
+  "matched_golden_samples": 5000,
+  "golden_mismatches": 0,
+  "verified_memory_bits": 1640000,
+  "verified_evidence_hashes": 150,
+  "figures": 10,
+  "plot_files": 20,
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40",
+  "status": "PASS"
+}
+
+HARDWARE FINAL ACCEPTANCE: PASS
+
+========== 2. ORIGINAL RTL INTEGRITY ==========
+
+========== ACC-INT-12D1: PASS ==========

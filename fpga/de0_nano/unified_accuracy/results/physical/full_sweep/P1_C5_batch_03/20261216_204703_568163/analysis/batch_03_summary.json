@@ -1,0 +1,29 @@
+{
+    "configuration": "P1_C5",
+    "batch": 3,
+    "expected_vectors": 800,
+    "input_vectors": 800,
+    "output_vectors": 800,
+    "expected_samples": 100,
+    "captured_samples": 100,
+    "golden_mismatches": 0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "measured_latencies": [
+        2
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "mae": 0.01559163741272981,
+    "mse": 0.00033832858220126917,
+    "rmse": 0.018393710397885173,
+    "max_error": 0.030961907278784645,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C5_batch_03/20261216_204703_568163/normalized_capture.csv",
+    "status": "PASS",
+    "errors": []
+}

@@ -1,0 +1,43 @@
+========== 1. PROJECT FILES ==========
+-rwxrwxrwx 1 joy joy 18K Dec 16 19:30 /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/accuracy_initial.mif
+-rwxrwxrwx 1 joy joy  66 Dec 16 19:30 /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/unified_accuracy.qpf
+-rwxrwxrwx 1 joy joy 21K Dec 16 19:35 /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/unified_accuracy.qsf
+-rwxrwxrwx 1 joy joy 175 Dec 16 19:30 /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/unified_accuracy.sdc
+-rwxrwxrwx 1 joy joy 76K Dec 16 19:35 /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/unified_accuracy.stp
+
+========== 2. PROJECT SETTINGS ==========
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_global_assignment -name TOP_LEVEL_ENTITY unified_accuracy_top
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mac_pipeline.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/mac_config_selector.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/unified_accuracy_core.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/accuracy_editable_ram.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/accuracy_issp_control.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/accuracy_start_controller.sv
+set_global_assignment -name SYSTEMVERILOG_FILE rtl/unified_accuracy_top.sv
+set_global_assignment -name MIF_FILE accuracy_initial.mif
+set_global_assignment -name SDC_FILE unified_accuracy.sdc
+set_global_assignment -name USE_SIGNALTAP_FILE unified_accuracy.stp
+set_global_assignment -name ENABLE_SIGNALTAP ON
+
+========== 3. SIGNALTAP TRIGGER SETTINGS ==========
+trigger {'attribute_mem_mode': 'false', 'gap_record': 'true', 'global_temp': '1', 'name': 'trigger: 2026/12/13 15:40:56  #1', 'position': 'pre', 'power_up_trigger_mode': 'false', 'record_data_gap': 'true', 'segment_size': '64', 'storage_mode': 'off', 'storage_qualifier_disabled': 'no', 'storage_qualifier_port_is_pin': 'true', 'storage_qualifier_port_name': 'auto_stp_external_storage_qualifier', 'storage_qualifier_port_tap_mode': 'classic', 'trigger_type': 'circular'}
+power_up_trigger {'position': 'pre', 'storage_qualifier_disabled': 'no'}
+storage_qualifier_level {'type': 'basic'}
+storage_qualifier_level {'type': 'basic'}
+storage_qualifier_level {'type': 'basic'}
+STP XML: PASS
+
+========== 4. STP INTEGRITY ==========
+0cd5eb092058642ab0911f26370207ff7ce2a1ccad2573b4c2f8bef8dd018d84  /mnt/c/A9_Quartus/Unified_Accuracy/Unified_Project/unified_accuracy.stp
+
+========== 5. CLOCK CONSTRAINT ==========
+create_clock -name CLOCK_50 -period 20.000 [get_ports {CLOCK_50}]
+
+derive_clock_uncertainty
+
+set_false_path -from [get_ports {KEY[*]}]
+set_false_path -to [get_ports {LED[*]}]
+
+========== ACC-INT-10D1: PASS ==========

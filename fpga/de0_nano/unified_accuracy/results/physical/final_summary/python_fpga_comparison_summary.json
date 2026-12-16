@@ -1,0 +1,12 @@
+{
+  "configurations": 5,
+  "batches": 50,
+  "compared_samples": 5000,
+  "matched_codes": 5000,
+  "golden_mismatches": 0,
+  "verified_file_hashes": 150,
+  "max_mae_difference": 0.0,
+  "max_rmse_difference": 0.0,
+  "max_error_difference": 0.0,
+  "status": "PASS"
+}

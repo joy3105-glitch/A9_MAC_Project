@@ -1,0 +1,46 @@
+=============================================
+INITIAL MEMORY - C1/batch_00
+=============================================
+test                : INITIAL MEMORY - C1/batch_00
+width               : 41
+depth               : 800
+total_words         : 800
+matched_words       : 0
+word_errors         : 800
+bit_errors          : 15697
+expected_checksum   : 0x09
+actual_checksum     : 0x4F
+status              : FAIL
+MISMATCH: {'address': 0, 'expected': '10001000000', 'actual': '1048DFA07FE'}
+MISMATCH: {'address': 1, 'expected': '0FFFDFFFD09', 'actual': '0014B074FFF'}
+MISMATCH: {'address': 2, 'expected': '0FFFFFFFE0B', 'actual': '001A10212FF'}
+MISMATCH: {'address': 3, 'expected': '0FFFE00000B', 'actual': '0F4090318FD'}
+MISMATCH: {'address': 4, 'expected': '00001FFFD08', 'actual': '0F8A40413FB'}
+MISMATCH: {'address': 5, 'expected': '00001FFFE06', 'actual': '0F69A0B0EF4'}
+MISMATCH: {'address': 6, 'expected': '00002000108', 'actual': '0FB5A0191F4'}
+MISMATCH: {'address': 7, 'expected': '0FFFE000008', 'actual': '00657FC91F3'}
+MISMATCH: {'address': 8, 'expected': '1FFFE0003FA', 'actual': '1FD1EFFD600'}
+MISMATCH: {'address': 9, 'expected': '00001FFFFF9', 'actual': '002FEFE5700'}
+=============================================
+UPDATED MEMORY - C5/batch_09
+=============================================
+test                : UPDATED MEMORY - C5/batch_09
+width               : 41
+depth               : 800
+total_words         : 800
+matched_words       : 800
+word_errors         : 0
+bit_errors          : 0
+expected_checksum   : 0x4F
+actual_checksum     : 0x4F
+status              : PASS
+=============================================
+FINAL MEMORY READBACK SUMMARY
+=============================================
+total_words         : 1600
+total_bits          : 65600
+matched_words       : 800
+word_errors         : 800
+bit_errors          : 15697
+status              : FAIL
+MEMORY READBACK VERIFICATION: FAIL

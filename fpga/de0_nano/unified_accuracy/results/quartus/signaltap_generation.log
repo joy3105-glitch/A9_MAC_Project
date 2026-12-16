@@ -1,0 +1,16 @@
+Hierarchy replacements: 340
+unified_setup_data_view: PASS
+data_view: PASS
+setup_view: PASS
+
+========== UNIFIED SIGNALTAP ==========
+Template      : /home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/bitstreams/accuracy_signaltap_final/C5/P1_C5_accuracy.stp
+Output        : /home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/quartus/unified_accuracy.stp
+Data nodes    : 73
+Storage nodes : 73
+Trigger nodes : 1
+Clock         : CLOCK_50
+Sample depth  : 1024
+Memory bits   : 74752
+Extra signals : ['unified_accuracy_core:u_core|active_config[0]', 'unified_accuracy_core:u_core|active_config[1]', 'unified_accuracy_core:u_core|active_config[2]', 'active_batch[0]', 'active_batch[1]', 'active_batch[2]', 'active_batch[3]']
+XML CHECK     : PASS

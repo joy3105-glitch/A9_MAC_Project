@@ -1,0 +1,640 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Signal Tap
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Wed Dec 16 19:15:02 2026
+Info: Command: quartus_stp -t C:\A9_Quartus\Unified_Accuracy\inspect_control_api.tcl
+========== TCL VERSION ==========
+8.6.1
+
+========== ::quartus::insystem_source_probe ==========
+PACKAGE VERSION: 1.0
+
+========== ::quartus::stp ==========
+PACKAGE VERSION: 1.0
+
+========== ::quartus::jtag ==========
+PACKAGE VERSION: 1.0
+
+========== ::quartus::insystem_memory_edit ==========
+PACKAGE VERSION: 1.0
+
+========== AVAILABLE COMMANDS ==========
+
+PATTERN: *source*
+end_insystem_source_probe get_fitter_resource_usage get_insystem_source_probe_instance_info read_source_data source start_insystem_source_probe write_source_data
+
+PATTERN: *probe*
+end_insystem_source_probe get_insystem_source_probe_instance_info read_probe_data start_insystem_source_probe
+
+PATTERN: *session*
+close_session open_session
+
+PATTERN: *data_log*
+export_data_log
+
+PATTERN: *trigger*
+
+
+PATTERN: *acquisition*
+
+
+========== get_insystem_source_probe_instance_info ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: get_insystem_source_probe_instance_info [-h] [-help] [-long_help] -device_name <device name> -hardware_name <hardware name>
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -device_name <device name>: Name of the device programmed with the design that includes  In-System Sources and Probes instances
+        -hardware_name <hardware name>: Name of the hardware that connects to the JTAG chain
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+Returns a list of the available In-System Sources and
+Probes instances and their configuration.
+{instance_index source_width probe_width
+instance_name}
+
+Example:
+
+{0 4 3 src1} {1 5 5 src2} {2 3 6 none}
+
+--------------
+Example Usage:
+--------------
+
+# List information of all In-System Sources and Probes instances
+puts "Information on all In-System Sources and Probes instances:"
+puts "index,source_width,probe_width,name"
+foreach instance [get_insystem_source_probe_instance_info -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"] {
+	puts "[lindex $instance 0],[lindex $instance 1],[lindex $instance 2],[lindex $instance 3]"
+}
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: JTAG communication error detected. Errors can be caused by hardware failure or poor signal integrity in the JTAG chain.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+TCL_ERROR	1   	ERROR: There is already an active In-System Sources and Probes session started. Unable to start another session.
+TCL_ERROR	1   	ERROR: The device is locked by another application.
+
+---------------------------------------------------------------------------
+
+
+========== start_insystem_source_probe ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: start_insystem_source_probe [-h] [-help] [-long_help] -device_name <device name> -hardware_name <hardware name>
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -device_name <device name>: Name of the device that holds the In-System Sources and Probes instances
+        -hardware_name <hardware name>: Name of programming hardware connected to the JTAG chain
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+Use this command before beginning any In-System
+Sources and Probes transactions
+
+--------------
+Example Usage:
+--------------
+
+#List probe data of instance 0
+start_insystem_source_probe -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"
+puts "probe data of instance 0"
+puts [read_probe_data -instance_index 0]
+end_insystem_source_probe
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: JTAG communication error detected. Errors can be caused by hardware failure or poor signal integrity in the JTAG chain.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+TCL_ERROR	1   	ERROR: There is already an active In-System Sources and Probes session started. Unable to start another session.
+TCL_ERROR	1   	ERROR: The device is locked by another application.
+
+---------------------------------------------------------------------------
+
+
+========== end_insystem_source_probe ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: end_insystem_source_probe [-h] [-help] [-long_help]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+This command releases the JTAG chain. Use when
+finished performing In-System Sources and Probes
+transactions.
+
+--------------
+Example Usage:
+--------------
+
+#List probe data of instance 0
+start_insystem_source_probe -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"
+puts "probe data of instance 0"
+puts [read_probe_data -instance_index 0]
+end_insystem_source_probe
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+TCL_ERROR	1   	ERROR: The In-System Sources and Probes instance was not started. This command cannot be used unless the In-System Sources and Probes trasaction is started.
+
+---------------------------------------------------------------------------
+
+
+========== read_probe_data ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: read_probe_data [-h] [-help] [-long_help] -instance_index <instance_index> [-value_in_hex]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -instance_index <instance_index>: Index of the In-System Sources and Probes instance to communicate with
+        -value_in_hex: Specifies that the value string is represented in hexadecimal format
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+Retrieves the current value of the probes.
+
+A string is returned specifying the status of each
+probe, with the MSB on the left and LSB on the
+right. By default, the value is represented as a
+binary string. Optionally, the option -value_in_hex
+makes the value a hex string.
+
+--------------
+Example Usage:
+--------------
+
+#List probe data of instance 0
+start_insystem_sourc_probe -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"
+puts "probe data of instance 0"
+puts [read_probe_data -instance_index 0]
+end_insystem_source_probe
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: The specified In-System Sources and Probes instance index is invalid.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+
+---------------------------------------------------------------------------
+
+
+========== read_source_data ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: read_source_data [-h] [-help] [-long_help] -instance_index <instance_index> [-value_in_hex]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -instance_index <instance_index>: Index of the In-System Sources and Probes instance to communicate with
+        -value_in_hex: Specifies that the value string is represented in hexadecimal format
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+Retrieves the current value of the sources.
+
+A string is returned specifying the status of each
+source, with the MSB on the left and LSB on the
+right. By default, the value is represented as a
+binary string.  Optionally, the option -value_in_hex
+makes the value a hex string.
+
+--------------
+Example Usage:
+--------------
+
+#List source data of instance 0
+start_insystem_source_probe -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"
+puts "source data of instance 0"
+puts [read_source_data -instance_index 0]
+end_insystem_source_probe
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: The specified In-System Sources and Probes instance index is invalid.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+
+---------------------------------------------------------------------------
+
+
+========== write_source_data ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: write_source_data [-h] [-help] [-long_help] -instance_index <instance_index> -value <value> [-value_in_hex]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -instance_index <instance_index>: Index of the In-System Sources and Probes instance to communicate with
+        -value <value>: Value for the source
+        -value_in_hex: Specify that the value string is represented in hexadecimal format
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::insystem_source_probe 1.0
+
+------------
+Description:
+------------
+
+                Sets values for the sources.
+
+A value string is sent to the source values.  MSB is
+on the left and LSB is on the right. The value string
+is is truncated on the left (MSB) side if necessary.
+	
+By default, the values are represented as a binary
+string.  Optionally, the option -value_in_hex makes
+the values hex strings.
+
+--------------
+Example Usage:
+--------------
+
+#List probe data of instance 0
+start_insystem_source_probe -hardware_name "USB-Blaster \[USB-0\]" -device_name "@1: EP1S25/_HARDCOPY_FPGA_PROTOTYPE (0x020030DD)"
+puts "write source data 10010"
+write_source_data -instance_index 0 -value "10010"
+puts "source data of instance 0"
+puts [read_source_data -instance_index 0]
+end_insystem_source_probe
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_ERROR	1   	ERROR: The specified device is not found.
+TCL_ERROR	1   	ERROR: The specified hardware is not found.
+TCL_ERROR	1   	ERROR: An internal Tcl interpreter error occurred.
+TCL_ERROR	1   	ERROR: The specified In-System Sources and Probes instance index is invalid.
+TCL_ERROR	1   	ERROR: No In-System Sources and Probes instance was found.
+
+---------------------------------------------------------------------------
+
+
+========== open_session ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: open_session [-h] [-help] [-long_help] -name <.stp file name>
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -name <.stp file name>: Signal Tap File (.stp) name
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::stp 1.0
+
+------------
+Description:
+------------
+
+Opens a session from the specified Signal Tap File (.stp).
+
+--------------
+Example Usage:
+--------------
+
+#opens signaltap session
+open_session -name stp1.stp
+
+#capture data to log named log1, timeout after 5 seconds if no trigger occurs
+run -instance auto_signaltap_0 -signal_set signal_set_1 -trigger trigger_1 -data_log log_1 -timeout 5
+
+#close signaltap session
+close_session
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_OK   	0   	INFO: Session has been opened from Signal Tap File
+TCL_ERROR	1   	ERROR: Can't open Signal Tap File for reading. Make sure the Signal Tap File exists and has read permission.
+TCL_ERROR	1   	ERROR: Session already open. Close session before attempting to open it again.
+TCL_ERROR	1   	ERROR: Signal Tap File contains syntax error. Make sure the Signal Tap File is formatted correctly before opening. Intel recommends that you do not manually edit Signal Tap Files, but use the Signal Tap dialog boxes in the Quartus Prime GUI.
+
+---------------------------------------------------------------------------
+
+
+========== close_session ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: close_session [-h] [-help] [-long_help]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::stp 1.0
+
+------------
+Description:
+------------
+
+Saves the current session to the existing Signal Tap File (.stp). 
+
+--------------
+Example Usage:
+--------------
+
+#opens signaltap session
+open_session -name stp1.stp
+
+#capture data to log named log1, timeout after 5 seconds if no trigger occurs
+run -instance auto_signaltap_0 -signal_set signal_set_1 -trigger trigger_1 -data_log log_1 -timeout 5
+
+#close signaltap session
+close_session
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_OK   	0   	INFO: Session has been saved in Signal Tap File and closed
+TCL_ERROR	1   	ERROR: Can't open Signal Tap File for writing. Make sure Signal Tap File exists, has write permission, and is not currently being used by another program.
+TCL_ERROR	1   	ERROR: Session has not been opened. Make sure a session is open before attempting to close it.
+
+---------------------------------------------------------------------------
+
+
+========== run ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: run [-h] [-help] [-long_help] [-check] [-data_log <data log>] [-device_name <device name>] [-hardware_name <hardware name>] [-instance <instance>] [-signal_set <signal set>] [-timeout <timeout>] [-trigger <trigger>]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -check: Option to check with last compilation result
+        -data_log <data log>: Name of data log to be recorded
+        -device_name <device name>: Device to use instead of the one specified in the stp file.  Tcl command, get_device_names, can be used to obtain the valid hardware names
+        -hardware_name <hardware name>: JTAG programming hardware to use instead of the one specified in the stp file.  Tcl command, get_hardware_names, can be used to obtain the valid hardware name
+        -instance <instance>: Name of instance that defines data acquisition
+        -signal_set <signal set>: Name of signal set that defines data acquisition
+        -timeout <timeout>: Timeout period for data acquisition in seconds
+        -trigger <trigger>: Name of trigger that defines data acquisition
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::stp 1.0
+
+------------
+Description:
+------------
+
+Starts data acquisition with the specified conditions in 
+the session and saves data into the specified data log 
+within the timeout period. 
+
+The "-check" option indicates whether to compare the data 
+acquisition conditions with the last compilation result.
+
+--------------
+Example Usage:
+--------------
+
+#opens signaltap session
+open_session -name stp1.stp
+
+#capture data to log named log1, timeout after 5 seconds if no trigger occurs
+run -instance auto_signaltap_0 -signal_set signal_set_1 -trigger trigger_1 -data_log log_1 -timeout 5
+
+#close signaltap session
+close_session
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_OK   	0   	INFO: Data has been acquired successfully
+TCL_ERROR	1   	ERROR: JTAG chain in use. Wait for JTAG communication to finish and run again.
+TCL_ERROR	1   	ERROR: Data acquisition stopped unexpectedly. Make sure device is stable and run again.
+TCL_ERROR	1   	ERROR: Trigger not compatible with device. Download a design with the current SRAM Object File after recompiling.
+TCL_ERROR	1   	ERROR: Instance, signal set, or trigger does not exist. Make sure the instance, signal set, and trigger exist in the Signal Tap File.
+TCL_ERROR	1   	ERROR: Session has not been opened. Make sure a session is open before attempting to close it.
+TCL_ERROR	1   	ERROR: Trigger did not occur in timeout period. Make sure trigger conditions are valid and/or increase timeout period.
+
+---------------------------------------------------------------------------
+
+
+========== export_data_log ==========
+AVAILABLE
+---------------------------------------------------------------------------
+
+Usage: export_data_log [-h] [-help] [-long_help] [-clock_period <clock period>] [-data_log <data log>] -filename <export file name> [-format <export format>] [-instance <instance>] [-signal_set <signal set>] [-trigger <trigger>]
+
+        -h: Quick usage
+        -help: Short help
+        -long_help: Long help with examples and possible return values
+
+        -clock_period <clock period>: The file name of the exported file
+        -data_log <data log>: Name of data log to be exported
+        -filename <export file name>: The file name of the exported file
+        -format <export format>: File format of the exported file
+        -instance <instance>: Name of instance that defines data log
+        -signal_set <signal set>: Name of signal set that defines data log
+        -trigger <trigger>: Name of trigger that defines data log
+
+------------------------
+Tcl Package and Version:
+------------------------
+
+Belongs to ::quartus::stp 1.0
+
+------------
+Description:
+------------
+
+                Exports the specified data log from the current open
+                session into another file in different format.
+
+If a data log is not explicitly specified, the last
+                active one is used.
+
+The supported file formats are Comma Separated Value
+file (.csv), Value Change Dump file (.vcd), and Table
+file (.tbl).
+
+--------------
+Example Usage:
+--------------
+
+#opens signaltap session
+open_session -name stp1.stp
+
+#capture data to log named log1, timeout after 5 seconds if no trigger occurs
+run -instance auto_signaltap_0 -signal_set signal_set_1 -trigger trigger_1 -data_log log_1 -timeout 5
+
+#export data into a VCD file
+export_log -instance auto_signaltap_0 -signal_set signal_set_1 -trigger trigger_1 -data_log log_1 -filename log_1.vcd -format vcd
+
+#close signaltap session
+close_session
+
+-------------
+Return Value:
+-------------
+
+Code Name	Code	String Return
+---------	----	-------------
+TCL_OK   	0   	INFO: Operation successful
+TCL_OK   	0   	INFO: Data has been acquired successfully
+TCL_ERROR	1   	ERROR: Error occured when the specified data log was exported to a file.
+TCL_ERROR	1   	ERROR: Instance, signal set, or trigger does not exist. Make sure the instance, signal set, and trigger exist in the Signal Tap File.
+TCL_ERROR	1   	ERROR: Session has not been opened. Make sure a session is open before attempting to close it.
+
+---------------------------------------------------------------------------
+
+
+========== API INSPECTION COMPLETED ==========
+Info (23030): Evaluation of Tcl script C:\A9_Quartus\Unified_Accuracy\inspect_control_api.tcl was successful
+Info: Quartus Prime Signal Tap was successful. 0 errors, 0 warnings
+    Info: Peak virtual memory: 4561 megabytes
+    Info: Processing ended: Wed Dec 16 19:15:02 2026
+    Info: Elapsed time: 00:00:00
+    Info: Total CPU time (on all processors): 00:00:00

@@ -1,0 +1,858 @@
+========== 1. UNIFIED CORE INTERFACE ==========
+module unified_accuracy_core #(
+    parameter INIT_FILE = "accuracy_initial.mif"
+)(
+    input logic clk,
+    input logic rst,
+    input logic start,
+
+    input logic [2:0] config_id,
+
+    output logic [2:0] active_config,
+    output logic config_error,
+
+    output logic running,
+    output logic done,
+    output wire pass,
+    output wire fail,
+
+    output logic [31:0] input_count,
+    output logic [31:0] output_count,
+    output logic [31:0] check_count,
+    output logic [31:0] error_count,
+    output logic [31:0] timing_error_count,
+
+    output logic [31:0] cycle_count,
+    output logic [31:0] latency_cycles,
+    output logic [31:0] ii_cycles,
+
+    output logic timeout,
+
+    // Debug signals for SignalTap.
+    output wire valid_in,
+    output wire valid_out,
+    output wire clear_acc,
+
+    output wire signed [15:0] A,
+    output wire signed [15:0] B,
+
+    output wire signed [7:0] actual_y,
+    output wire signed [7:0] expected_y,
+
+    output wire [31:0] output_index,
+    output wire expected_valid
+);
+
+    localparam integer VECTOR_COUNT = 800;
+    localparam integer LATENCY = 2;
+
+    localparam integer ROM_WIDTH = 41;
+
+    localparam integer ADDR_WIDTH =
+        (VECTOR_COUNT > 1) ? $clog2(VECTOR_COUNT) : 1;
+
+    localparam integer RUN_CYCLES =
+        VECTOR_COUNT + LATENCY + 4;
+
+    localparam integer TIMEOUT_CYCLES =
+        VECTOR_COUNT + LATENCY + 16;
+
+    // =========================================
+    // ROM controller
+    // =========================================
+
+    logic [31:0] read_count;
+
+    wire rom_read_en;
+    wire [ADDR_WIDTH-1:0] rom_address;
+    wire [ROM_WIDTH-1:0] rom_data;
+
+    logic rom_valid;
+
+    assign rom_read_en =
+        running && !rst && (read_count < VECTOR_COUNT);
+
+    assign rom_address =
+        rom_read_en ?
+        read_count[ADDR_WIDTH-1:0] : 10'd0;
+
+    accuracy_editable_ram #(
+        .INIT_FILE(INIT_FILE)
+    ) u_rom (
+        .clk(clk),
+        .address(rom_address),
+        .data(rom_data)
+    );
+
+    // =========================================
+    // Decode ROM word
+    // =========================================
+
+    wire signed [7:0] rom_expected;
+
+    assign valid_in =
+        running && rom_valid && !rst;
+
+    assign clear_acc =
+        rom_data[ROM_WIDTH-1] && valid_in;
+
+    assign A = rom_data[39:24];
+
+    assign B = rom_data[23:8];
+
+    assign rom_expected = rom_data[7:0];
+
+    // =========================================
+    // MAC datapath
+    // =========================================
+
+    wire mac_rst;
+
+    assign mac_rst = rst || !running;
+
+    wire selected_config_valid;
+
+    mac_config_selector u_dut (
+        .clk(clk),
+        .rst(mac_rst),
+
+        .config_id(active_config),
+
+        .clear_acc(clear_acc),
+        .valid_in(valid_in),
+
+        .A(A),
+        .B(B),
+
+        .Y(actual_y),
+        .valid_out(valid_out),
+
+        .config_valid(selected_config_valid)
+    );
+
+    // =========================================
+    // Reference pipeline
+    // =========================================
+
+    logic [LATENCY-1:0] ref_valid;
+
+    logic signed [7:0]
+        ref_y [0:LATENCY-1];
+
+    logic [31:0]
+        ref_index [0:LATENCY-1];
+
+    integer i;
+
+    assign expected_valid =
+        ref_valid[LATENCY-1];
+
+    assign expected_y =
+        ref_y[LATENCY-1];
+
+    assign output_index =
+        ref_index[LATENCY-1];
+
+    always_ff @(posedge clk) begin
+
+        if (rst || !running) begin
+
+            ref_valid <= '0;
+
+            for (i = 0; i < LATENCY; i = i + 1) begin
+                ref_y[i]     <= '0;
+                ref_index[i] <= '0;
+            end
+
+        end
+        else begin
+
+            ref_valid[0] <= valid_in;
+
+            if (valid_in) begin
+                ref_y[0]     <= rom_expected;
+                ref_index[0] <= input_count;
+            end
+
+            for (i = 1; i < LATENCY; i = i + 1) begin
+
+                ref_valid[i] <= ref_valid[i-1];
+                ref_y[i]     <= ref_y[i-1];
+                ref_index[i] <= ref_index[i-1];
+
+            end
+
+        end
+
+    end
+
+    // =========================================
+    // Performance and verification monitor
+    // =========================================
+
+========== 2. CORE COMPLETION LOGIC ==========
+
+            rom_valid <= 1'b0;
+
+            if (start && config_id > 3'd4) begin
+
+                running <= 1'b0;
+                done <= 1'b1;
+                timeout <= 1'b0;
+                config_error <= 1'b1;
+
+                input_count <= 0;
+                output_count <= 0;
+                check_count <= 0;
+                error_count <= 0;
+                timing_error_count <= 0;
+
+                cycle_count <= 0;
+                latency_cycles <= 0;
+                ii_cycles <= 0;
+
+            end
+            else if (start) begin
+
+                active_config <= config_id;
+                config_error <= 1'b0;
+
+                running <= 1'b1;
+                done    <= 1'b0;
+                timeout <= 1'b0;
+
+                read_count <= 0;
+
+                input_count        <= 0;
+                output_count       <= 0;
+                check_count        <= 0;
+                error_count        <= 0;
+                timing_error_count <= 0;
+
+                cycle_count       <= 0;
+                latency_cycles    <= 0;
+                ii_cycles         <= 0;
+                first_input_cycle <= 0;
+                last_output_cycle <= 0;
+
+            end
+
+        end
+        else begin
+
+            cycle_count <= cycle_count + 1'b1;
+
+            // ROM read enable delayed by one cycle.
+            rom_valid <= rom_read_en;
+
+            if (rom_read_en)
+                read_count <= read_count + 1'b1;
+
+            // Count accepted input vectors.
+            if (valid_in) begin
+
+                if (input_count == 0)
+                    first_input_cycle <= cycle_count;
+
+                input_count <= input_count + 1'b1;
+
+            end
+
+            // Observe actual output timing.
+            if (valid_out) begin
+
+                if (output_count == 0) begin
+
+                    latency_cycles <=
+                        cycle_count - first_input_cycle;
+
+                end
+                else begin
+
+                    ii_cycles <=
+                        cycle_count - last_output_cycle;
+
+                end
+
+                last_output_cycle <= cycle_count;
+
+                output_count <= output_count + 1'b1;
+
+            end
+
+            // Check every aligned output.
+            if (valid_out && expected_valid) begin
+
+                check_count <= check_count + 1'b1;
+
+                if (actual_y != expected_y)
+                    error_count <= error_count + 1'b1;
+
+            end
+
+            // Detect missing, early or extra outputs.
+            if (valid_mismatch || ii_mismatch)
+                timing_error_count <=
+                    timing_error_count + 1'b1;
+
+            // Finish after all expected outputs and
+            // several additional guard cycles.
+            if (cycle_count >= RUN_CYCLES) begin
+
+                if ((input_count == VECTOR_COUNT) &&
+                    (output_count == VECTOR_COUNT) &&
+                    (check_count == VECTOR_COUNT)) begin
+
+                    running <= 1'b0;
+                    done    <= 1'b1;
+
+                end
+                else if (cycle_count >= TIMEOUT_CYCLES) begin
+
+                    running <= 1'b0;
+                    done    <= 1'b1;
+                    timeout <= 1'b1;
+
+                end
+
+            end
+
+        end
+
+    end
+
+    // =========================================
+    // Final benchmark status
+    // =========================================
+
+    assign pass =
+        done &&
+        !timeout &&
+        !config_error &&
+        selected_config_valid &&
+        (input_count == VECTOR_COUNT) &&
+        (output_count == VECTOR_COUNT) &&
+        (check_count == VECTOR_COUNT) &&
+        (error_count == 0) &&
+        (timing_error_count == 0) &&
+        (latency_cycles == LATENCY) &&
+        ((VECTOR_COUNT == 1) || (ii_cycles == 1));
+
+    assign fail = done && !pass;
+
+endmodule
+
+========== 3. ORIGINAL BOARD TOP ==========
+module de0_nano_benchmark_top #(
+    parameter integer ARCH = 1,
+
+    parameter integer INPUT_WIDTH  = 10,
+    parameter integer INPUT_FRAC   = 6,
+
+    parameter integer ACC_WIDTH    = 23,
+    parameter integer ACC_FRAC     = 12,
+
+    parameter integer OUTPUT_WIDTH = 8,
+    parameter integer OUTPUT_FRAC  = 4,
+
+    parameter integer VECTOR_COUNT = 655,
+
+    parameter ROM_FILE = "../rom/mac_vectors_C3.hex",
+
+    parameter integer DEBOUNCE_CYCLES = 500000
+)(
+    input  wire CLOCK_50,
+    input  wire [1:0] KEY,
+
+    output wire [7:0] LED
+);
+
+    // =========================================
+    // Reset synchronization
+    // KEY[0] is active low.
+    // =========================================
+
+    logic [1:0] reset_sync;
+
+    always_ff @(posedge CLOCK_50 or negedge KEY[0]) begin
+        if (!KEY[0])
+            reset_sync <= 2'b11;
+        else
+            reset_sync <= {reset_sync[0], 1'b0};
+    end
+
+    wire rst;
+
+    assign rst = reset_sync[1];
+
+    // =========================================
+    // KEY[1] synchronization
+    // =========================================
+
+    logic [1:0] key_sync;
+
+    always_ff @(posedge CLOCK_50) begin
+        if (rst)
+            key_sync <= 2'b11;
+        else
+            key_sync <= {key_sync[0], KEY[1]};
+    end
+
+    // =========================================
+    // Button debounce
+    // =========================================
+
+    localparam integer DB_WIDTH =
+        (DEBOUNCE_CYCLES > 1)
+        ? $clog2(DEBOUNCE_CYCLES)
+        : 1;
+
+    logic [DB_WIDTH-1:0] debounce_count;
+
+    logic key_stable;
+    logic key_previous;
+
+    always_ff @(posedge CLOCK_50) begin
+
+        if (rst) begin
+
+            debounce_count <= '0;
+            key_stable     <= 1'b1;
+            key_previous   <= 1'b1;
+
+        end
+        else begin
+
+            key_previous <= key_stable;
+
+            if (key_sync[1] == key_stable) begin
+
+                debounce_count <= '0;
+
+            end
+            else if (
+                debounce_count == DEBOUNCE_CYCLES - 1
+            ) begin
+
+                key_stable     <= key_sync[1];
+                debounce_count <= '0;
+
+            end
+            else begin
+
+                debounce_count <= debounce_count + 1'b1;
+
+            end
+
+        end
+
+    end
+
+    // Generate one clock pulse on a button press.
+
+    wire start_pulse;
+
+    assign start_pulse =
+        key_previous && !key_stable && !rst;
+
+    // =========================================
+    // Benchmark status
+    // =========================================
+
+    (* keep = "true" *) wire running;
+    (* keep = "true" *) wire done;
+    (* keep = "true" *) wire pass;
+    (* keep = "true" *) wire fail;
+    (* keep = "true" *) wire timeout;
+
+    wire start;
+
+    assign start = start_pulse && !running;
+
+    // =========================================
+    // Benchmark counters
+    // =========================================
+
+    (* keep = "true" *)
+    wire [31:0] input_count;
+
+    (* keep = "true" *)
+    wire [31:0] output_count;
+
+    (* keep = "true" *)
+    wire [31:0] check_count;
+
+    (* keep = "true" *)
+    wire [31:0] error_count;
+
+    (* keep = "true" *)
+    wire [31:0] timing_error_count;
+
+    (* keep = "true" *)
+    wire [31:0] cycle_count;
+
+    (* keep = "true" *)
+    wire [31:0] latency_cycles;
+
+    (* keep = "true" *)
+    wire [31:0] ii_cycles;
+
+    // =========================================
+    // SignalTap debug signals
+    // =========================================
+
+    (* keep = "true" *) wire valid_in;
+    (* keep = "true" *) wire valid_out;
+    (* keep = "true" *) wire clear_acc;
+
+    (* keep = "true" *)
+    wire signed [INPUT_WIDTH-1:0] A;
+
+    (* keep = "true" *)
+    wire signed [INPUT_WIDTH-1:0] B;
+
+    (* keep = "true" *)
+    wire signed [OUTPUT_WIDTH-1:0] actual_y;
+
+    (* keep = "true" *)
+    wire signed [OUTPUT_WIDTH-1:0] expected_y;
+
+    (* keep = "true" *)
+    wire [31:0] output_index;
+
+    (* keep = "true" *) wire expected_valid;
+
+    // =========================================
+    // Parameterized benchmark core
+    // =========================================
+
+    mac_benchmark_core #(
+        .ARCH(ARCH),
+
+        .INPUT_WIDTH(INPUT_WIDTH),
+        .INPUT_FRAC(INPUT_FRAC),
+
+        .ACC_WIDTH(ACC_WIDTH),
+        .ACC_FRAC(ACC_FRAC),
+
+        .OUTPUT_WIDTH(OUTPUT_WIDTH),
+        .OUTPUT_FRAC(OUTPUT_FRAC),
+
+        .VECTOR_COUNT(VECTOR_COUNT),
+        .ROM_FILE(ROM_FILE)
+
+    ) u_benchmark (
+
+        .clk(CLOCK_50),
+        .rst(rst),
+        .start(start),
+
+        .running(running),
+        .done(done),
+        .pass(pass),
+        .fail(fail),
+
+        .input_count(input_count),
+        .output_count(output_count),
+        .check_count(check_count),
+        .error_count(error_count),
+        .timing_error_count(timing_error_count),
+
+        .cycle_count(cycle_count),
+        .latency_cycles(latency_cycles),
+        .ii_cycles(ii_cycles),
+
+        .timeout(timeout),
+
+        .valid_in(valid_in),
+        .valid_out(valid_out),
+        .clear_acc(clear_acc),
+
+        .A(A),
+        .B(B),
+
+        .actual_y(actual_y),
+        .expected_y(expected_y),
+
+        .output_index(output_index),
+        .expected_valid(expected_valid)
+
+    );
+
+    // =========================================
+    // LED status
+    // =========================================
+
+    assign LED[0] = running;
+    assign LED[1] = pass;
+    assign LED[2] = fail;
+    assign LED[3] = done;
+
+    assign LED[4] = timeout;
+    assign LED[5] = (error_count != 0);
+    assign LED[6] = (timing_error_count != 0);
+
+    assign LED[7] = !running && !done && !rst;
+
+endmodule
+
+========== 4. EDITABLE RAM ==========
+module accuracy_editable_ram #(
+    parameter INIT_FILE = "accuracy_initial.mif"
+)(
+    input  wire        clk,
+    input  wire [9:0]  address,
+    output wire [40:0] data
+);
+
+    altsyncram #(
+        .operation_mode("ROM"),
+
+        .width_a(41),
+        .widthad_a(10),
+        .numwords_a(800),
+        .width_byteena_a(1),
+
+        .outdata_reg_a("UNREGISTERED"),
+        .address_aclr_a("NONE"),
+        .outdata_aclr_a("NONE"),
+
+        .clock_enable_input_a("BYPASS"),
+        .clock_enable_output_a("BYPASS"),
+
+        .intended_device_family("Cyclone IV E"),
+        .ram_block_type("M9K"),
+
+        .init_file(INIT_FILE),
+        .power_up_uninitialized("FALSE"),
+
+        .lpm_type("altsyncram"),
+        .lpm_hint(
+            "ENABLE_RUNTIME_MOD=YES, INSTANCE_NAME=ACCV"
+        )
+
+    ) ram_inst (
+        .clock0(clk),
+        .address_a(address),
+        .q_a(data)
+    );
+
+endmodule
+
+========== 5. AVAILABLE RTL FILES ==========
+total 24K
+-rw-r--r-- 1 joy joy  901 Dec 16 17:49 accuracy_editable_ram.sv
+-rw-r--r-- 1 joy joy 2.2K Dec 16 17:43 accuracy_memory_probe_top.sv
+-rw-r--r-- 1 joy joy 3.5K Dec 16 19:05 mac_config_selector.sv
+-rw-r--r-- 1 joy joy 8.9K Dec 16 19:08 unified_accuracy_core.sv
+
+========== 6. PIN ASSIGNMENTS ==========
+set_global_assignment -name FAMILY "Cyclone IV E"
+set_global_assignment -name DEVICE EP4CE22F17C6
+set_location_assignment PIN_R8 -to CLOCK_50
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to CLOCK_50
+set_location_assignment PIN_J15 -to KEY[0]
+set_location_assignment PIN_E1  -to KEY[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to KEY[1]
+set_location_assignment PIN_A15 -to LED[0]
+set_location_assignment PIN_A13 -to LED[1]
+set_location_assignment PIN_B13 -to LED[2]
+set_location_assignment PIN_A11 -to LED[3]
+set_location_assignment PIN_D1  -to LED[4]
+set_location_assignment PIN_F3  -to LED[5]
+set_location_assignment PIN_B1  -to LED[6]
+set_location_assignment PIN_L3  -to LED[7]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[0]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[1]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[2]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[3]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[4]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[5]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[6]
+set_instance_assignment -name IO_STANDARD "3.3-V LVTTL" -to LED[7]
+
+========== 7. ORIGINAL SIGNALTAP GENERATOR ==========
+import argparse
+import copy
+import re
+import xml.etree.ElementTree as ET
+from pathlib import Path
+
+W = Path("/mnt/c/A9_Quartus/hardware/de0_nano/benchmark")
+
+TEMPLATE = (
+    W / "quartus_signaltap/P1_C3/P1_C3_benchmark.stp"
+)
+
+WIDTHS = {
+    "C1": 6,
+    "C2": 8,
+    "C3": 10,
+    "C4": 12,
+    "C5": 16,
+}
+
+AB_PATTERN = re.compile(r"\|([AB])\[(\d+)\]$")
+
+
+def ab_info(node):
+    match = AB_PATTERN.search(node.get("name", ""))
+
+    if match:
+        return match.group(1), int(match.group(2))
+
+    return None
+
+
+def resize_ab(parent, width):
+    for signal in ("A", "B"):
+        nodes = [
+            node for node in parent
+            if ab_info(node)
+            and ab_info(node)[0] == signal
+        ]
+
+        assert len(nodes) == 10, (
+            parent.tag, signal, len(nodes)
+        )
+
+        template = copy.deepcopy(nodes[0])
+        position = list(parent).index(nodes[0])
+
+        for node in nodes:
+            parent.remove(node)
+
+        for bit in range(width):
+            node = copy.deepcopy(template)
+
+            node.set(
+                "name",
+                AB_PATTERN.sub(
+                    f"|{signal}[{bit}]",
+                    template.get("name")
+                )
+            )
+
+            parent.insert(position + bit, node)
+
+
+def generate(config):
+    width = WIDTHS[config]
+    expected_count = 34 + 2 * width
+
+    tree = ET.parse(TEMPLATE)
+    root = tree.getroot()
+
+    data_vec = root.find(".//data_input_vec")
+    storage_vec = root.find(".//storage_qualifier_input_vec")
+
+    assert data_vec is not None
+    assert storage_vec is not None
+
+    resize_ab(data_vec, width)
+    resize_ab(storage_vec, width)
+
+    data_names = [node.get("name") for node in data_vec]
+    storage_names = [
+        node.get("name") for node in storage_vec
+    ]
+
+    assert len(data_names) == expected_count
+    assert len(set(data_names)) == expected_count
+    assert data_names == storage_names
+
+    data_index = {
+        name: i for i, name in enumerate(data_names)
+    }
+
+    storage_index = {
+        name: i for i, name in enumerate(storage_names)
+    }
+
+    for tag in (
+        "unified_setup_data_view",
+        "data_view",
+        "setup_view",
+    ):
+        view = root.find(f".//{tag}")
+        assert view is not None
+
+        resize_ab(view, width)
+
+        indexed_nodes = []
+
+        for node in view.iter():
+            name = node.get("name")
+
+            if "data_index" in node.attrib:
+                assert name in data_index
+
+                node.set(
+                    "data_index",
+                    str(data_index[name])
+                )
+
+                indexed_nodes.append(name)
+
+            if "storage_index" in node.attrib:
+                assert name in storage_index
+
+                node.set(
+                    "storage_index",
+                    str(storage_index[name])
+                )
+
+        assert len(indexed_nodes) == expected_count
+        assert set(indexed_nodes) == set(data_names)
+
+        print(f"{tag}: PASS")
+
+    trigger = root.find(".//trigger_input_vec")
+
+    assert trigger is not None
+    assert len(trigger) == 1
+    assert trigger[0].get("name").endswith("|running")
+
+    cfg = f"P1_{config}"
+
+    destination = W / "quartus_signaltap" / cfg
+    destination.mkdir(parents=True, exist_ok=True)
+
+    output = destination / f"{cfg}_benchmark.stp"
+
+    if output.resolve() == TEMPLATE.resolve():
+        raise RuntimeError("Cannot overwrite original STP")
+
+    ET.indent(tree, space="  ")
+
+    tree.write(
+        output,
+        encoding="utf-8",
+        xml_declaration=True
+    )
+
+    ET.parse(output)
+
+    print("=" * 50)
+    print("Configuration :", cfg)
+    print("Input width   :", width)
+    print("Data nodes    :", len(data_names))
+    print("Storage nodes :", len(storage_names))
+    print("Trigger nodes :", len(trigger))
+    print("Output        :", output)
+    print("XML CHECK     : PASS")
+    print("=" * 50)
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser()
+
+    parser.add_argument(
+        "config",
+        choices=["C1", "C2", "C4", "C5"]
+    )
+
+    args = parser.parse_args()
+
+    generate(args.config)

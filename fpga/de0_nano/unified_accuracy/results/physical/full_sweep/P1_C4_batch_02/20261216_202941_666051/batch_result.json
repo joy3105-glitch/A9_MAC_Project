@@ -1,0 +1,37 @@
+{
+  "configuration": "P1_C4",
+  "batch": 2,
+  "expected_vectors": 800,
+  "input_vectors": 800,
+  "output_vectors": 800,
+  "expected_samples": 100,
+  "captured_samples": 100,
+  "golden_mismatches": 0,
+  "input_errors": 0,
+  "output_errors": 0,
+  "timing_errors": 0,
+  "measured_latencies": [
+    2
+  ],
+  "measured_output_ii": [
+    1
+  ],
+  "throughput_mmac_s": 50.0,
+  "hardware_pass": 1,
+  "hardware_fail": 0,
+  "mae": 0.01614155005217904,
+  "mse": 0.0003462688901594652,
+  "rmse": 0.018608301646293925,
+  "max_error": 0.03243433059293971,
+  "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/unified_accuracy/results/physical/full_sweep/P1_C4_batch_02/20261216_202941_666051/normalized_capture.csv",
+  "status": "PASS",
+  "errors": [],
+  "attempt": "20261216_202941_666051",
+  "elapsed_seconds": 12.13,
+  "memory_word_errors": 0,
+  "memory_bit_errors": 0,
+  "raw_capture_sha256": "79b969e8f476c4d32d35cfca86b15d138e4254e93b20762f44372f2979324a14",
+  "normalized_capture_sha256": "dc0ed262c8b8e254777e4fc224a6410a606d7f40982f9ac65bf1560fd2cb21fc",
+  "samples_sha256": "46637ef57af92e7ff6deec581f90f2429f1bf61d5c42de06566557aebe9c38df",
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40"
+}

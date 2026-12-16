@@ -1,0 +1,12 @@
+Model Technology ModelSim SE-64 vlog 2025.2 Compiler 2025.05 May 31 2025
+Start time: 18:41:10 on Dec 16,2026
+vlog -ini C:\A9_Quartus\Unified_Accuracy\Memory_Simulation\questa_clean.ini -sv accuracy_editable_ram.sv accuracy_editable_ram_tb.sv 
+** Note: (vlog-220) 'C:\A9_Quartus\Unified_Accuracy\Memory_Simulation\questa_clean.ini' is used as the ini file.
+** Note: (vlog-223) The environment variable MODELSIM will be deprecated in future releases. Please use QSIM_INI instead.
+-- Compiling module accuracy_editable_ram
+-- Compiling module accuracy_editable_ram_tb
+
+Top level modules:
+	accuracy_editable_ram_tb
+End time: 18:41:10 on Dec 16,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0

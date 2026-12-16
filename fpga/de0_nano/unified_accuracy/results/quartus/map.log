@@ -1,0 +1,214 @@
+TBBmalloc: skip allocation functions replacement in ucrtbase.dll: unknown prologue for function _msize
+Info: *******************************************************************
+Info: Running Quartus Prime Analysis & Synthesis
+    Info: Version 25.1std.0 Build 1129 10/21/2025 SC Lite Edition
+    Info: Copyright (C) 2025  Altera Corporation. All rights reserved.
+    Info: Your use of Altera Corporation's design tools, logic functions 
+    Info: and other software and tools, and any partner logic 
+    Info: functions, and any output files from any of the foregoing 
+    Info: (including device programming or simulation files), and any 
+    Info: associated documentation or information are expressly subject 
+    Info: to the terms and conditions of the Altera Program License 
+    Info: Subscription Agreement, the Altera Quartus Prime License Agreement,
+    Info: the Altera IP License Agreement, or other applicable license
+    Info: agreement, including, without limitation, that your use is for
+    Info: the sole purpose of programming logic devices manufactured by
+    Info: Altera and sold by Altera or its authorized distributors.  Please
+    Info: refer to the Altera Software License Subscription Agreements 
+    Info: on the Quartus Prime software download page.
+    Info: Processing started: Wed Dec 16 19:30:46 2026
+Info: Command: quartus_map unified_accuracy -c unified_accuracy
+Info (20032): Parallel compilation is enabled and will use up to 4 processors
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/mac_pipeline.sv
+    Info (12023): Found entity 1: mac_pipeline File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/mac_config_selector.sv
+    Info (12023): Found entity 1: mac_config_selector File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/unified_accuracy_core.sv
+    Info (12023): Found entity 1: unified_accuracy_core File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_core.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/accuracy_editable_ram.sv
+    Info (12023): Found entity 1: accuracy_editable_ram File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_editable_ram.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/accuracy_issp_control.sv
+    Info (12023): Found entity 1: accuracy_issp_control File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_issp_control.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/accuracy_start_controller.sv
+    Info (12023): Found entity 1: accuracy_start_controller File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_start_controller.sv Line: 1
+Info (12021): Found 1 design units, including 1 entities, in source file rtl/unified_accuracy_top.sv
+    Info (12023): Found entity 1: unified_accuracy_top File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_top.sv Line: 1
+Info (12127): Elaborating entity "unified_accuracy_top" for the top level hierarchy
+Info (12128): Elaborating entity "accuracy_issp_control" for hierarchy "accuracy_issp_control:u_control" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_top.sv Line: 99
+Info (12128): Elaborating entity "altsource_probe" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_issp_control.sv Line: 31
+Info (12130): Elaborated megafunction instantiation "accuracy_issp_control:u_control|altsource_probe:u_issp" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_issp_control.sv Line: 31
+Info (12133): Instantiated megafunction "accuracy_issp_control:u_control|altsource_probe:u_issp" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_issp_control.sv Line: 31
+    Info (12134): Parameter "lpm_type" = "altsource_probe"
+    Info (12134): Parameter "instance_id" = "ACCT"
+    Info (12134): Parameter "sld_auto_instance_index" = "YES"
+    Info (12134): Parameter "source_width" = "16"
+    Info (12134): Parameter "probe_width" = "128"
+    Info (12134): Parameter "source_initial_value" = "0"
+    Info (12134): Parameter "enable_metastability" = "YES"
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp|sld_jtag_endpoint_adapter:jtag_signal_adapter" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsource_probe.v Line: 169
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter_impl" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp|sld_jtag_endpoint_adapter:jtag_signal_adapter|sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/sld_jtag_endpoint_adapter.vhd Line: 232
+Info (12128): Elaborating entity "altsource_probe_body" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp|altsource_probe_body:altsource_probe_body_inst" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsource_probe.v Line: 205
+Info (12128): Elaborating entity "altsource_probe_impl" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp|altsource_probe_body:altsource_probe_body_inst|altsource_probe_impl:\wider_probe_gen:wider_probe_inst" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsource_probe_body.vhd Line: 508
+Info (12128): Elaborating entity "sld_rom_sr" for hierarchy "accuracy_issp_control:u_control|altsource_probe:u_issp|altsource_probe_body:altsource_probe_body_inst|altsource_probe_impl:\wider_probe_gen:wider_probe_inst|sld_rom_sr:\instance_id_gen:rom_info_inst" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsource_probe_body.vhd Line: 756
+Info (12128): Elaborating entity "accuracy_start_controller" for hierarchy "accuracy_start_controller:u_start_controller" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_top.sv Line: 177
+Info (12128): Elaborating entity "unified_accuracy_core" for hierarchy "unified_accuracy_core:u_core" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_top.sv Line: 223
+Info (12128): Elaborating entity "accuracy_editable_ram" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_core.sv Line: 84
+Info (12128): Elaborating entity "altsyncram" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_editable_ram.sv Line: 39
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_editable_ram.sv Line: 39
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/accuracy_editable_ram.sv Line: 39
+    Info (12134): Parameter "operation_mode" = "ROM"
+    Info (12134): Parameter "width_a" = "41"
+    Info (12134): Parameter "widthad_a" = "10"
+    Info (12134): Parameter "numwords_a" = "800"
+    Info (12134): Parameter "width_byteena_a" = "1"
+    Info (12134): Parameter "outdata_reg_a" = "UNREGISTERED"
+    Info (12134): Parameter "address_aclr_a" = "NONE"
+    Info (12134): Parameter "outdata_aclr_a" = "NONE"
+    Info (12134): Parameter "clock_enable_input_a" = "BYPASS"
+    Info (12134): Parameter "clock_enable_output_a" = "BYPASS"
+    Info (12134): Parameter "intended_device_family" = "Cyclone IV E"
+    Info (12134): Parameter "ram_block_type" = "M9K"
+    Info (12134): Parameter "init_file" = "accuracy_initial.mif"
+    Info (12134): Parameter "power_up_uninitialized" = "FALSE"
+    Info (12134): Parameter "lpm_type" = "altsyncram"
+    Info (12134): Parameter "lpm_hint" = "ENABLE_RUNTIME_MOD=YES, INSTANCE_NAME=ACCV"
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_jth1.tdf
+    Info (12023): Found entity 1: altsyncram_jth1 File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_jth1.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_jth1" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/altsyncram.tdf Line: 792
+Info (12021): Found 1 design units, including 1 entities, in source file db/altsyncram_udg2.tdf
+    Info (12023): Found entity 1: altsyncram_udg2 File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_udg2.tdf Line: 28
+Info (12128): Elaborating entity "altsyncram_udg2" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|altsyncram_udg2:altsyncram1" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_jth1.tdf Line: 35
+Info (12128): Elaborating entity "sld_mod_ram_rom" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_jth1.tdf Line: 36
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_jth1.tdf Line: 36
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/altsyncram_jth1.tdf Line: 36
+    Info (12134): Parameter "CVALUE" = "00000000000000000000000000000000000000000"
+    Info (12134): Parameter "IS_DATA_IN_RAM" = "1"
+    Info (12134): Parameter "IS_READABLE" = "1"
+    Info (12134): Parameter "NODE_NAME" = "1094927190"
+    Info (12134): Parameter "NUMWORDS" = "800"
+    Info (12134): Parameter "SHIFT_COUNT_BITS" = "6"
+    Info (12134): Parameter "WIDTH_WORD" = "41"
+    Info (12134): Parameter "WIDTHAD" = "10"
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_jtag_endpoint_adapter:jtag_signal_adapter" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/sld_mod_ram_rom.vhd Line: 302
+Info (12128): Elaborating entity "sld_jtag_endpoint_adapter_impl" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_jtag_endpoint_adapter:jtag_signal_adapter|sld_jtag_endpoint_adapter_impl:sld_jtag_endpoint_adapter_impl_inst" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/sld_jtag_endpoint_adapter.vhd Line: 232
+Info (12128): Elaborating entity "sld_rom_sr" for hierarchy "unified_accuracy_core:u_core|accuracy_editable_ram:u_rom|altsyncram:ram_inst|altsyncram_jth1:auto_generated|sld_mod_ram_rom:mgl_prim2|sld_rom_sr:\ram_rom_logic_gen:name_gen:info_rom_sr" File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/sld_mod_ram_rom.vhd Line: 828
+Info (12128): Elaborating entity "mac_config_selector" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/unified_accuracy_core.sv Line: 130
+Warning (10230): Verilog HDL assignment warning at mac_config_selector.sv(53): truncated value with size 32 to match size of target (3) File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 53
+Info (12128): Elaborating entity "mac_pipeline" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[0].u_mac" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 102
+Info (12128): Elaborating entity "mac_pipeline" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[1].u_mac" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 102
+Info (12128): Elaborating entity "mac_pipeline" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[2].u_mac" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 102
+Info (12128): Elaborating entity "mac_pipeline" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[3].u_mac" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 102
+Info (12128): Elaborating entity "mac_pipeline" for hierarchy "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[4].u_mac" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_config_selector.sv Line: 102
+Info (11170): Starting IP generation for the debug fabric: alt_sld_fab.
+Info (11172): 2026.12.16.19:31:07 Progress: Loading sld153c757c/alt_sld_fab_wrapper_hw.tcl
+Info (11172): Alt_sld_fab.alt_sld_fab: SLD fabric agents which did not specify prefer_host were connected to JTAG
+Info (11172): Alt_sld_fab: Generating "alt_sld_fab" for QUARTUS_SYNTH
+Info (11172): Alt_sld_fab: "alt_sld_fab" instantiated alt_sld_fab "alt_sld_fab"
+Info (11172): Presplit: "alt_sld_fab" instantiated altera_super_splitter "presplit"
+Info (11172): Splitter: "alt_sld_fab" instantiated altera_sld_splitter "splitter"
+Info (11172): Sldfabric: "alt_sld_fab" instantiated altera_sld_jtag_hub "sldfabric"
+Info (11172): Ident: "alt_sld_fab" instantiated altera_connection_identification_hub "ident"
+Info (11172): Alt_sld_fab: Done "alt_sld_fab" with 6 modules, 6 files
+Info (11171): Finished IP generation for the debug fabric: alt_sld_fab.
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld153c757c/alt_sld_fab.v
+    Info (12023): Found entity 1: alt_sld_fab File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/alt_sld_fab.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab.v
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab.v Line: 9
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_ident.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_ident File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_ident.sv Line: 33
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_presplit.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_presplit File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_presplit.sv Line: 3
+Info (12021): Found 2 design units, including 1 entities, in source file db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd
+    Info (12022): Found design unit 1: alt_sld_fab_alt_sld_fab_sldfabric-rtl File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd Line: 142
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_sldfabric File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_sldfabric.vhd Line: 11
+Info (12021): Found 1 design units, including 1 entities, in source file db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_splitter.sv
+    Info (12023): Found entity 1: alt_sld_fab_alt_sld_fab_splitter File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/ip/sld153c757c/submodules/alt_sld_fab_alt_sld_fab_splitter.sv Line: 3
+Info (278001): Inferred 5 megafunctions from design logic
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[2].u_mac|Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[1].u_mac|Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[0].u_mac|Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[3].u_mac|Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (278003): Inferred multiplier megafunction ("lpm_mult") from the following logic: "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[4].u_mac|Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[2].u_mac|lpm_mult:Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[2].u_mac|lpm_mult:Mult0" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (12134): Parameter "LPM_WIDTHA" = "10"
+    Info (12134): Parameter "LPM_WIDTHB" = "10"
+    Info (12134): Parameter "LPM_WIDTHP" = "20"
+    Info (12134): Parameter "LPM_WIDTHR" = "20"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_l5t.tdf
+    Info (12023): Found entity 1: mult_l5t File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/mult_l5t.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[1].u_mac|lpm_mult:Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[1].u_mac|lpm_mult:Mult0" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (12134): Parameter "LPM_WIDTHA" = "8"
+    Info (12134): Parameter "LPM_WIDTHB" = "8"
+    Info (12134): Parameter "LPM_WIDTHP" = "16"
+    Info (12134): Parameter "LPM_WIDTHR" = "16"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_73t.tdf
+    Info (12023): Found entity 1: mult_73t File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/mult_73t.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[0].u_mac|lpm_mult:Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[0].u_mac|lpm_mult:Mult0" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (12134): Parameter "LPM_WIDTHA" = "6"
+    Info (12134): Parameter "LPM_WIDTHB" = "6"
+    Info (12134): Parameter "LPM_WIDTHP" = "12"
+    Info (12134): Parameter "LPM_WIDTHR" = "12"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_v2t.tdf
+    Info (12023): Found entity 1: mult_v2t File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/mult_v2t.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[3].u_mac|lpm_mult:Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[3].u_mac|lpm_mult:Mult0" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (12134): Parameter "LPM_WIDTHA" = "12"
+    Info (12134): Parameter "LPM_WIDTHB" = "12"
+    Info (12134): Parameter "LPM_WIDTHP" = "24"
+    Info (12134): Parameter "LPM_WIDTHR" = "24"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "6"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_t5t.tdf
+    Info (12023): Found entity 1: mult_t5t File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/mult_t5t.tdf Line: 29
+Info (12130): Elaborated megafunction instantiation "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[4].u_mac|lpm_mult:Mult0" File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+Info (12133): Instantiated megafunction "unified_accuracy_core:u_core|mac_config_selector:u_dut|mac_pipeline:gen_mac[4].u_mac|lpm_mult:Mult0" with the following parameter: File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/rtl/mac_pipeline.sv Line: 138
+    Info (12134): Parameter "LPM_WIDTHA" = "16"
+    Info (12134): Parameter "LPM_WIDTHB" = "16"
+    Info (12134): Parameter "LPM_WIDTHP" = "32"
+    Info (12134): Parameter "LPM_WIDTHR" = "32"
+    Info (12134): Parameter "LPM_WIDTHS" = "1"
+    Info (12134): Parameter "LPM_REPRESENTATION" = "SIGNED"
+    Info (12134): Parameter "INPUT_A_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "INPUT_B_IS_CONSTANT" = "NO"
+    Info (12134): Parameter "MAXIMIZE_SPEED" = "5"
+Info (12021): Found 1 design units, including 1 entities, in source file db/mult_36t.tdf
+    Info (12023): Found entity 1: mult_36t File: C:/A9_Quartus/Unified_Accuracy/Unified_Project/db/mult_36t.tdf Line: 29
+Warning (12241): 1 hierarchies have connectivity warnings - see the Connectivity Checks report folder
+Info (286031): Timing-Driven Synthesis is running on partition "Top"
+Info (13000): Registers with preset signals will power-up high File: c:/altera_lite/25.1std/quartus/libraries/megafunctions/sld_jtag_hub.vhd Line: 386
+Info (13003): DEV_CLRn pin will set, and not reset, register with preset signal due to NOT Gate Push-Back
+Info (286031): Timing-Driven Synthesis is running on partition "sld_hub:auto_hub"
+Info (16010): Generating hard_block partition "hard_block:auto_generated_inst"
+    Info (16011): Adding 0 node(s), including 0 DDIO, 0 PLL, 0 transceiver and 0 LCELL
+Info (21057): Implemented 2537 device resources after synthesis - the final resource count might be different
+    Info (21058): Implemented 6 input pins
+    Info (21059): Implemented 9 output pins
+    Info (21061): Implemented 2472 logic cells
+    Info (21064): Implemented 41 RAM segments
+    Info (21062): Implemented 8 DSP elements
+Info: Quartus Prime Analysis & Synthesis was successful. 0 errors, 2 warnings
+    Info: Peak virtual memory: 4939 megabytes
+    Info: Processing ended: Wed Dec 16 19:31:40 2026
+    Info: Elapsed time: 00:00:54
+    Info: Total CPU time (on all processors): 00:01:39

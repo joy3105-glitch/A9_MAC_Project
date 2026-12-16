@@ -1,0 +1,67 @@
+========================================
+MAC CONFIGURATION SELECTOR VERIFICATION
+========================================
+C1 Batch 00: Checks=800 Errors=0
+C1 Batch 01: Checks=800 Errors=0
+C1 Batch 02: Checks=800 Errors=0
+C1 Batch 03: Checks=800 Errors=0
+C1 Batch 04: Checks=800 Errors=0
+C1 Batch 05: Checks=800 Errors=0
+C1 Batch 06: Checks=800 Errors=0
+C1 Batch 07: Checks=800 Errors=0
+C1 Batch 08: Checks=800 Errors=0
+C1 Batch 09: Checks=800 Errors=0
+C1 SUMMARY: Checks=8000 Errors=0
+C2 Batch 00: Checks=800 Errors=0
+C2 Batch 01: Checks=800 Errors=0
+C2 Batch 02: Checks=800 Errors=0
+C2 Batch 03: Checks=800 Errors=0
+C2 Batch 04: Checks=800 Errors=0
+C2 Batch 05: Checks=800 Errors=0
+C2 Batch 06: Checks=800 Errors=0
+C2 Batch 07: Checks=800 Errors=0
+C2 Batch 08: Checks=800 Errors=0
+C2 Batch 09: Checks=800 Errors=0
+C2 SUMMARY: Checks=8000 Errors=0
+C3 Batch 00: Checks=800 Errors=0
+C3 Batch 01: Checks=800 Errors=0
+C3 Batch 02: Checks=800 Errors=0
+C3 Batch 03: Checks=800 Errors=0
+C3 Batch 04: Checks=800 Errors=0
+C3 Batch 05: Checks=800 Errors=0
+C3 Batch 06: Checks=800 Errors=0
+C3 Batch 07: Checks=800 Errors=0
+C3 Batch 08: Checks=800 Errors=0
+C3 Batch 09: Checks=800 Errors=0
+C3 SUMMARY: Checks=8000 Errors=0
+C4 Batch 00: Checks=800 Errors=0
+C4 Batch 01: Checks=800 Errors=0
+C4 Batch 02: Checks=800 Errors=0
+C4 Batch 03: Checks=800 Errors=0
+C4 Batch 04: Checks=800 Errors=0
+C4 Batch 05: Checks=800 Errors=0
+C4 Batch 06: Checks=800 Errors=0
+C4 Batch 07: Checks=800 Errors=0
+C4 Batch 08: Checks=800 Errors=0
+C4 Batch 09: Checks=800 Errors=0
+C4 SUMMARY: Checks=8000 Errors=0
+C5 Batch 00: Checks=800 Errors=0
+C5 Batch 01: Checks=800 Errors=0
+C5 Batch 02: Checks=800 Errors=0
+C5 Batch 03: Checks=800 Errors=0
+C5 Batch 04: Checks=800 Errors=0
+C5 Batch 05: Checks=800 Errors=0
+C5 Batch 06: Checks=800 Errors=0
+C5 Batch 07: Checks=800 Errors=0
+C5 Batch 08: Checks=800 Errors=0
+C5 Batch 09: Checks=800 Errors=0
+C5 SUMMARY: Checks=8000 Errors=0
+========================================
+Configurations : 5
+Total batches  : 50
+Total checks   : 40000
+Total errors   : 0
+Invalid checks : 12
+Invalid errors : 0
+MAC CONFIGURATION SELECTOR: PASS
+fpga/de0_nano/unified_accuracy/tb/mac_config_selector_tb.sv:343: $finish called at 808491000 (1ps)
