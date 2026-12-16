@@ -1,395 +1,255 @@
-# A9 – Thiết kế và tối ưu datapath Multiply-Accumulate fixed-point cho FPGA và ASIC
+# A9 – Thiết kế và tối ưu Datapath Multiply-Accumulate Fixed-point cho FPGA và ASIC
 
 ## 1. Giới thiệu
 
-Đề tài nghiên cứu thiết kế datapath Multiply-Accumulate (MAC)
-sử dụng số học fixed-point và đánh giá ảnh hưởng của bit-width
-và pipeline đến độ chính xác, hiệu năng và chi phí phần cứng
-trên FPGA và ASIC.
+Đề tài nghiên cứu MAC Datapath sử dụng số học Fixed-point, khảo sát ảnh hưởng của bit-width, fractional bits và pipeline đến độ chính xác số học, hiệu năng và chi phí phần cứng trên FPGA và ASIC.
 
-Phép toán MAC:
+Phép toán MAC: `S[n] = S[n-1] + A[n] × B[n]`.
 
-    S[n] = S[n-1] + A[n] * B[n]
+Phạm vi nghiên cứu gồm ba kiến trúc và năm cấu hình số học, tạo thành 15 cấu hình MAC độc lập. Kết quả bao gồm Golden Model, RTL, Testbench, phân tích sai số, PPA, thực nghiệm DE0-Nano và đề xuất cấu hình theo tiêu chí nghiên cứu.
 
-## 2. Kiến trúc thiết kế
+## 2. Kiến trúc và đặc tả số học
 
-| Kiến trúc | Mô tả | Latency | II |
+| Kiến trúc | Mô tả | Latency (cycle) | II (cycle) |
 |---|---|---:|---:|
-| P0 | Parameterized MAC | 1 cycle | 1 |
-| P1 | MAC với một tầng pipeline bổ sung | 2 cycles | 1 |
-| P2 | MAC với hai tầng pipeline bổ sung | 3 cycles | 1 |
+| P0 | [Parameterized MAC](rtl/mac_parameterized.sv) | 1 | 1 |
+| P1 | [MAC với một pipeline stage bổ sung](rtl/mac_pipeline.sv) | 2 | 1 |
+| P2 | [MAC với hai pipeline stage bổ sung](rtl/mac_pipeline2.sv) | 3 | 1 |
 
-Mã nguồn SystemVerilog:
+| Cấu hình | Input width | Fractional bits | Product width | Accumulator width | Accumulator fractional bits |
+|---|---:|---:|---:|---:|---:|
+| C1 | 6 | 2 | 12 | 15 | 4 |
+| C2 | 8 | 4 | 16 | 19 | 8 |
+| C3 | 10 | 6 | 20 | 23 | 12 |
+| C4 | 12 | 8 | 24 | 27 | 16 |
+| C5 | 16 | 12 | 32 | 35 | 24 |
 
-- [P0 – Parameterized MAC](rtl/mac_parameterized.sv)
-- [P1 – Pipelined MAC](rtl/mac_pipeline.sv)
-- [P2 – Two-stage pipelined MAC](rtl/mac_pipeline2.sv)
+Thiết kế sử dụng signed Fixed-point, biểu diễn bù hai. Product có số fractional bits bằng hai lần số fractional bits đầu vào. Output cố định ở Q4.4 (8 bit). Rounding sử dụng nearest, ties away from zero; Accumulator áp dụng Saturation tại mỗi bước tích lũy và Output áp dụng Saturation khi Overflow.
 
-## 3. Đặc tả số học
+## 3. Golden Model và kiểm chứng chức năng
 
-Thiết kế sử dụng signed fixed-point, biểu diễn bù hai.
+Golden Model bằng Python tạo kết quả tham chiếu cho Self-checking Testbench. Các kiểm tra bao gồm dữ liệu thông thường, trường hợp biên, tín hiệu điều khiển và tính tương đương RTL với Golden Model.
 
-- Rounding: nearest, ties away from zero.
-- Accumulator overflow: saturation at each accumulation step.
-- Output overflow: saturation.
-- Output format: Q4.4, 8 bits.
-
-### Các cấu hình khảo sát
-
-| Config | Input width | Fraction bits | Product width | Accumulator width |
-|---|---:|---:|---:|---:|
-| C1 | 6 | 2 | 12 | 15 |
-| C2 | 8 | 4 | 16 | 19 |
-| C3 | 10 | 6 | 20 | 23 |
-| C4 | 12 | 8 | 24 | 27 |
-| C5 | 16 | 12 | 32 | 35 |
-
-Ba kiến trúc và năm cấu hình bit-width tạo thành
-15 cấu hình thực nghiệm.
-
-## 4. Reference model và verification
-
-- Floating-point reference model.
-- Fixed-point golden model.
-- Parameterized RTL.
-- Self-checking testbench.
-- Boundary và control verification.
-- RTL-to-golden equivalence verification.
-- ASIC gate-level functional verification.
-
-| Verification | Configurations | Checks | Errors |
+| Kiểm chứng | Cấu hình PASS | Số lần đối chiếu | Lỗi |
 |---|---:|---:|---:|
 | ModelSim RTL | 15/15 | 9825 | 0 |
-| ASIC post-layout functional | 15/15 | 9825 | 0 |
+| ASIC Post-layout Functional Verification | 15/15 | 9825 | 0 |
 
-Mã nguồn và kết quả:
+Mã nguồn và bằng chứng: [Numeric specification](python/numeric_spec.py), [Golden Model](python/golden_model.py), [Testbench](tb/), [ModelSim summary](fpga/modelsim/results/summary.csv), [ASIC verification](asic_physical/evidence/verification/).
 
-- [Numeric specification](python/numeric_spec.py)
-- [Golden model](python/golden_model.py)
-- [Testbenches](tb/)
-- [ModelSim verification](fpga/modelsim/results/summary.csv)
-- [ASIC post-layout verification](asic_physical/evidence/verification/)
+## 4. Đánh giá độ chính xác số học
 
-## 5. Numerical error analysis
+Mỗi cấu hình sử dụng 1000 chuỗi dữ liệu, mỗi chuỗi gồm 8 phép MAC, với đầu vào trong khoảng [-0.75, 0.75]. Sai số được tính so với Floating-point reference.
 
-Thực nghiệm sử dụng 1000 mẫu, mỗi mẫu gồm 8 phép MAC,
-với dữ liệu đầu vào trong khoảng [-0.75, 0.75].
+| Cấu hình | MAE | RMSE | Maximum Error |
+|---|---:|---:|---:|
+| C1 | 0.09948110 | 0.12448749 | 0.44791830 |
+| C2 | 0.02807671 | 0.03527891 | 0.11458170 |
+| C3 | 0.01652622 | 0.01958046 | 0.04930690 |
+| C4 | 0.01564879 | 0.01812609 | 0.03625339 |
+| C5 | 0.01558777 | 0.01802058 | 0.03132426 |
 
-| Config | MAE | RMSE |
+Tăng bit-width và fractional bits giúp giảm sai số trong phạm vi khảo sát. Mức cải thiện giảm dần từ C3 đến C5, trong điều kiện Output Q4.4 cố định.
+
+Nguồn: [Bit-width sweep](results/bitwidth_sweep.csv), [Fractional-bit sweep](results/fractional_sweep.csv), [Rounding và Truncation](results/rounding_sweep.csv), [Overflow](results/overflow_sweep.csv).
+
+## 5. PPA trên FPGA
+
+Nền tảng chính là Cyclone IV E EP4CE22F17C6, sử dụng Quartus Prime Lite 25.1std, tần số mục tiêu 50 MHz. Kết quả iCE40 HX8K được giữ làm tham chiếu lịch sử.
+
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Compilation và Timing tại 50 MHz của MAC độc lập | 15/15 PASS |
+| Assembler | 15/15 PASS |
+| Power Analyzer | 15/15 PASS |
+| Total Thermal Power | 104.65–115.02 mW |
+| Core Dynamic Power | 1.36–4.51 mW |
+| Core Static Power | 77.43–77.47 mW |
+| I/O Thermal Power | 25.83–34.47 mW |
+
+Power được ước lượng bằng phương pháp vectorless, với core và input I/O toggle rate mặc định 12.5%, ambient temperature 25°C, junction temperature tự động, confidence Low và không sử dụng board thermal model. Fmax là kết quả STA sau fitting. Cả hai không phải giá trị đo trực tiếp trên board.
+
+Nguồn: [Quartus summary](fpga/quartus/results/quartus_summary.csv), [FPGA Performance và Area](results/fpga_performance_area.csv), [FPGA PPA](results/fpga_ppa_summary.csv), [Power summary](fpga/quartus/results/power/quartus_power_summary.csv), [Implementation reports](fpga/quartus/reports/).
+
+## 6. PPA và kiểm tra vật lý ASIC
+
+ASIC được triển khai bằng OpenLane 1.0.2, SKY130A, thư viện sky130_fd_sc_hd, clock period 20 ns, core utilization mục tiêu 40% và placement density mục tiêu 0.45. Kết quả Post-layout là kết quả ASIC chính thức; Pre-layout được giữ làm tham chiếu.
+
+| Kiểm tra | Kết quả |
+|---|---:|
+| RTL-to-GDSII | 15/15 |
+| Post-layout Functional Verification | 15/15 PASS |
+| Typical Timing tại 50 MHz | 15/15 PASS |
+| Multicorner Timing tại 50 MHz | 10/15 PASS |
+| Routing DRC, Magic DRC và LVS | 0 lỗi trên 15 cấu hình |
+| Antenna-clean | 5/15 |
+
+Các cấu hình không đạt Multicorner Timing: P0_C2, P0_C3, P0_C4, P0_C5 và P1_C5.
+
+Các cấu hình Antenna-clean: P0_C1, P1_C1, P1_C2, P2_C1 và P2_C2. Mười cấu hình còn lại có Antenna violation.
+
+Fmax được ước lượng bằng period sweep tại TT, 25°C, 1.8 V, I/O delay 4 ns; Power được ước lượng tại 50 MHz. Functional simulation không sử dụng SDF timing annotation. CVC/ERC và KLayout DRC chưa được xác nhận đầy đủ. Có GDSII không đồng nghĩa với hoàn thành ASIC Sign-off.
+
+Nguồn: [ASIC PPA](results/asic_ppa_summary.csv), [Post-layout summary](asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv), [GDSII](asic_physical/evidence/layouts/), [Netlist](asic_physical/evidence/netlists/), [Reports](asic_physical/evidence/reports/), [OpenLane configurations](asic_physical/designs/).
+
+## 7. Thực nghiệm DE0-Nano
+
+Thực nghiệm sử dụng Terasic DE0-Nano, EP4CE22F17C6, clock danh định 50 MHz, USB-Blaster JTAG và SignalTap. Hai nội dung chính là Functional Verification và Accuracy Verification.
+
+### 7.1. Chuẩn bị và mô phỏng
+
+Demo và Self-test là các thiết kế chuẩn bị ban đầu đã được mô phỏng và biên dịch. Kết quả vật lý chính thức sử dụng Streaming Benchmark và Unified Accuracy Verification, không mặc nhiên xác nhận Demo và Self-test đã chạy trên board.
+
+Streaming Benchmark tích hợp ROM chứa Test vector, MAC DUT, Controller, Comparator, bộ đếm và LED trạng thái. Mô phỏng chức năng đạt 15/15 cấu hình, 45 lượt chạy, 29475 output vector và 448560 lần kiểm tra, không có lỗi. Mô phỏng Accuracy đạt 50/50 batch.
+
+Benchmark compilation đạt 15/15, nhưng Timing tại 50 MHz đạt 14/15; P0_C5 có Fmax 46.87 MHz, setup slack -1.334 ns và TNS -8.555 ns. Đây là kết quả toàn hệ thống Benchmark, khác với MAC độc lập.
+
+Bộ file chuẩn bị ban đầu gồm 122 SOF: 15 Functional, 50 Accuracy, 7 Functional có SignalTap và 50 Accuracy có SignalTap. Hệ thống Unified Accuracy được phát triển sau đó.
+
+Nguồn: [Demo](fpga/de0_nano/demo/), [Self-test](fpga/de0_nano/selftest/), [Benchmark RTL](fpga/de0_nano/benchmark/rtl/), [Testbench](fpga/de0_nano/benchmark/tb/), [ROM](fpga/de0_nano/benchmark/rom/), [Functional simulation](fpga/de0_nano/benchmark/results/functional_sweep/), [Accuracy simulation](fpga/de0_nano/benchmark/results/accuracy_sweep/), [Benchmark Quartus](fpga/de0_nano/benchmark/results/quartus_sweep/), [Bitstream](fpga/de0_nano/benchmark/bitstreams/).
+
+### 7.2. Functional Verification trên board
+
+Bảy cấu hình được chọn: P0_C3, P1_C1–P1_C5 và P2_C3. Cách lựa chọn cho phép khảo sát pipeline tại C3 và bit-width trên P1. Mỗi cấu hình xử lý 655 Test vector. Sau khi nạp SOF, reset và khởi động Benchmark, kết quả được thu bằng SignalTap, chuẩn hóa và đối chiếu với Golden Model.
+
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Cấu hình PASS | 7/7 |
+| Input / Output vector | 4585 / 4585 |
+| Input / Output / Timing Error | 0 / 0 / 0 |
+| II | 1 cycle |
+| Throughput tại clock danh định 50 MHz | 50 MMAC/s |
+
+| Kiến trúc | Latency (cycle) | Latency tại 50 MHz |
 |---|---:|---:|
-| C1 | 0.09948110 | 0.12448749 |
-| C2 | 0.02807671 | 0.03527891 |
-| C3 | 0.01652622 | 0.01958046 |
-| C4 | 0.01564879 | 0.01812609 |
-| C5 | 0.01558777 | 0.01802058 |
+| P0 | 1 | 20 ns |
+| P1 | 2 | 40 ns |
+| P2 | 3 | 60 ns |
 
-Các khảo sát:
+Nguồn: [Functional summary](fpga/de0_nano/benchmark/results/physical_test/functional_summary.csv), [Physical evidence](fpga/de0_nano/benchmark/results/physical_test/), [Hardware guide](fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md).
 
-- [Bit-width sweep](results/bitwidth_sweep.csv)
-- [Fractional-bit sweep](results/fractional_sweep.csv)
-- [Rounding và truncation](results/rounding_sweep.csv)
-- [Overflow và saturation](results/overflow_sweep.csv)
+### 7.3. Unified Accuracy Verification
 
-## 6. FPGA implementation
+Hệ thống thuộc thực nghiệm DE0-Nano, không phải kiến trúc MAC mới. Hệ thống tích hợp năm MAC P1 độc lập, Configuration Selector, RAM có thể cập nhật qua JTAG, ISSP, Controller, SignalTap và chương trình Python tự động hóa.
 
-### Công cụ và thiết bị
+RAM dùng chung gồm 800 word, mỗi word 41 bit: bit 40 là clear_acc, bit 39:24 là A, bit 23:8 là B và bit 7:0 là expected output. Các operand có bit-width nhỏ hơn được sign-extend lên 16 bit khi lưu trữ; MAC được chọn sử dụng đúng tham số số học ban đầu.
 
-- Quartus Prime Lite 25.1.
-- ModelSim Altera.
-- Questa Altera FPGA Edition.
-- Cyclone IV E – EP4CE22F17C6.
-- DE0-Nano.
-- Target clock: 50 MHz.
+Mỗi batch được cập nhật qua JTAG, thực hiện Memory Readback, lựa chọn cấu hình qua ISSP, khởi động, thu SignalTap Capture, chuẩn hóa dữ liệu và đối chiếu input, output, timing với dữ liệu tham chiếu. Một bitstream chung hỗ trợ toàn bộ 50 batch, giảm số bitstream Accuracy riêng biệt cần thiết từ 50 xuống 1; không tính các lần nạp phục vụ phát triển và khôi phục kết nối.
 
-Toàn bộ 15 cấu hình đã hoàn thành synthesis,
-fitting và timing evaluation.
-
-| Kết quả | Trạng thái |
-|---|---|
-| ModelSim verification | 15/15 PASS |
-| Quartus compilation | 15/15 hoàn thành |
-| Timing tại 50 MHz | 15/15 PASS |
-| DE0-Nano Demo | Compilation hoàn thành |
-| DE0-Nano Self-test | Compilation hoàn thành |
-| Physical board verification | Chưa xác nhận |
-
-iCE40 HX8K (Yosys/nextpnr) is retained as a reference.
-Cyclone IV E (Quartus) is the main FPGA target.
-
-### Kết quả FPGA
-
-- [Quartus resource và timing summary](fpga/quartus/results/quartus_summary.csv)
-- [Accuracy-hardware comparison](fpga/quartus/results/quartus_accuracy_hardware.csv)
-- [Pareto analysis](fpga/quartus/results/quartus_pareto.csv)
-- [Optimization recommendation](fpga/quartus/results/quartus_recommendation.csv)
-- [Quartus implementation reports](fpga/quartus/reports/)
-
-### DE0-Nano hardware
-
-Cấu hình đại diện: P1_C3.
-
-- [MAC Demo](fpga/de0_nano/demo/)
-- [MAC Self-test – 655 vectors](fpga/de0_nano/selftest/)
-- [Demo programming file](fpga/de0_nano/demo/quartus/output_files/de0_nano_mac.sof)
-- [Self-test programming file](fpga/de0_nano/selftest/quartus/output_files/de0_nano_selftest.sof)
-
-Hai thiết kế đã được mô phỏng và biên dịch thành công.
-Kết quả hoạt động trên board thực tế chưa được xác nhận.
-
-### DE0-Nano streaming benchmark
-
-A complete FPGA benchmark system has been developed
-for the Cyclone IV E EP4CE22F17C6 device.
-
-The benchmark includes:
-
-- Parameterized P0, P1 and P2 MAC datapaths.
-- ROM-based input and golden reference vectors.
-- Continuous streaming with initiation interval II = 1.
-- Automatic output comparison.
-- Latency, throughput and error monitoring.
-- Reset, start, completion and timeout control.
-- Onboard LED status indication.
-- SignalTap internal signal capture.
-
-#### Pre-hardware verification
-
-| Experiment | Result |
-|---|---|
-| Functional benchmark simulation | 15/15 PASS |
-| Accuracy benchmark simulation | 50/50 batches PASS |
-| Final numerical samples | 5000 |
-| Golden mismatches | 0 |
-| Benchmark Quartus compilation | 15/15 completed |
-| Benchmark timing at 50 MHz | 14/15 PASS |
-| Functional SignalTap builds | 7/7 completed |
-| Accuracy SignalTap builds | 50/50 completed |
-| Functional capture analyzer self-test | PASS |
-| Accuracy capture analyzer self-test | PASS |
-| Result aggregation self-test | PASS |
-| Physical FPGA verification | NOT_TESTED |
-
-The P0_C5 benchmark does not meet the 50 MHz
-timing constraint.
-
-The benchmark resource results include ROM, control,
-comparison and monitoring logic. They must not be
-confused with the standalone MAC resource results.
-
-#### Accuracy experiment
-
-The same floating-point dataset is used for all
-five bit-width configurations.
-
-Each configuration contains 1000 samples, with
-8 MAC operations per sample.
-
-| Configuration | Samples | MAE | RMSE | Maximum error |
-|---|---:|---:|---:|---:|
-| P1_C1 | 1000 | 0.09948110 | 0.12448749 | 0.44791830 |
-| P1_C2 | 1000 | 0.02807671 | 0.03527891 | 0.11458170 |
-| P1_C3 | 1000 | 0.01652622 | 0.01958046 | 0.04930690 |
-| P1_C4 | 1000 | 0.01564879 | 0.01812609 | 0.03625339 |
-| P1_C5 | 1000 | 0.01558777 | 0.01802058 | 0.03132426 |
-
-These are verified simulation results, not
-measurements from the physical FPGA board.
-
-#### Hardware programming package
-
-| Programming file group | SOF files |
+| Chỉ tiêu | Kết quả |
 |---|---:|
-| Functional benchmark | 15 |
-| Accuracy benchmark | 50 |
-| Functional benchmark with SignalTap | 7 |
-| Accuracy benchmark with SignalTap | 50 |
-| Total | 122 |
+| Cấu hình số học P1 | 5 |
+| Batch PASS | 50/50 |
+| Input / Output vector | 40000 / 40000 |
+| Mẫu cuối chuỗi MAC | 5000 |
+| Mẫu khớp Golden Model | 5000/5000 |
+| Golden Model Mismatch | 0 |
+| Input / Output / Timing Error | 0 / 0 / 0 |
+| Memory Word / Bit Error | 0 / 0 |
+| Số bit RAM được đối chiếu sau cập nhật | 1640000 |
 
-The planned SignalTap hardware experiment uses
-7 functional and 50 accuracy programming files.
+Mỗi cấu hình gồm 10 batch, mỗi batch gồm 100 chuỗi với 8 phép MAC/chuỗi. Kết quả đầu ra khớp Golden Model ở mức mã Fixed-point; MAE, RMSE và Maximum Error tính lại từ dữ liệu FPGA khớp kết quả Python tại mục 4.
 
-All official programming files have passed
-the pre-hardware inventory verification.
+Tổng cộng hai nội dung thực nghiệm xử lý 44585 phép MAC, không phải 44585 mẫu độc lập tính MAE. Hardware Final Acceptance: **PASS**. Manifest xác nhận 150 hash bằng chứng.
 
-The nominal onboard clock is 50 MHz.
-At II = 1, the expected steady-state throughput
-is 50 MMAC/s.
+Nguồn: [Unified RTL](fpga/de0_nano/unified_accuracy/rtl/), [Automation scripts](fpga/de0_nano/unified_accuracy/scripts/), [Bitstream](fpga/de0_nano/unified_accuracy/bitstreams/unified_accuracy/), [Accuracy summary](fpga/de0_nano/unified_accuracy/results/physical/final_summary/hardware_accuracy_config_summary.csv), [Python–FPGA comparison](fpga/de0_nano/unified_accuracy/results/physical/final_summary/python_fpga_accuracy_comparison.csv), [Hardware acceptance](fpga/de0_nano/unified_accuracy/results/physical/final_summary/hardware_final_acceptance.json), [Hardware report](fpga/de0_nano/unified_accuracy/docs/HARDWARE_VERIFICATION_REPORT.md).
 
-#### Benchmark source and evidence
+## 8. Phân tích Pareto và lựa chọn cấu hình
 
-- [Benchmark RTL](fpga/de0_nano/benchmark/rtl/)
-- [Benchmark testbenches](fpga/de0_nano/benchmark/tb/)
-- [Benchmark scripts](fpga/de0_nano/benchmark/scripts/)
-- [ROM datasets](fpga/de0_nano/benchmark/rom/)
-- [Functional simulation](fpga/de0_nano/benchmark/results/functional_sweep/)
-- [Accuracy simulation](fpga/de0_nano/benchmark/results/accuracy_sweep/)
-- [Quartus benchmark results](fpga/de0_nano/benchmark/results/quartus_sweep/)
-- [Implementation reports](fpga/de0_nano/benchmark/reports/)
-- [Programming files](fpga/de0_nano/benchmark/bitstreams/)
-- [Bitstream verification](fpga/de0_nano/benchmark/results/bitstream_verification/)
-- [Physical test results](fpga/de0_nano/benchmark/results/physical_test/)
-- [Hardware test guide](fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md)
-
-Synthetic analyzer self-tests are stored separately
-from physical FPGA captures.
-
-No physical hardware PASS is claimed before
-actual board testing and capture verification.
-
-## 7. ASIC implementation
-
-### Công nghệ và công cụ
-
-- SKY130 – 130 nm.
-- OpenLane.
-- Yosys.
-- OpenROAD.
-- OpenSTA.
-- Magic, Netgen và KLayout.
-- Target clock: 50 MHz.
-
-Pre-layout synthesis is retained as a reference.
-Post-layout results are the main ASIC results.
-
-### Physical design results
-
-| Hạng mục | Kết quả |
-|---|---:|
-| RTL-to-GDSII flow | 15/15 |
-| GDSII layouts | 15/15 |
-| Post-layout functional verification | 15/15 PASS |
-| Typical timing tại 50 MHz | 15/15 PASS |
-| Multi-corner timing tại 50 MHz | 10/15 PASS |
-| Routing DRC | 15/15 không có lỗi |
-| Magic DRC | 15/15 không có lỗi |
-| LVS | 15/15 không có lỗi |
-| Antenna-clean configurations | 5/15 |
-
-### Sản phẩm ASIC
-
-- [GDSII layouts](asic_physical/evidence/layouts/)
-- [Gate-level netlists](asic_physical/evidence/netlists/)
-- [Physical design reports](asic_physical/evidence/reports/)
-- [Final post-layout PPA summary](asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv)
-- [Optimization recommendation](asic_physical/evidence/summary/asic_postlayout_recommendation.csv)
-- [Verification logs](asic_physical/evidence/verification/)
-- [OpenLane configurations](asic_physical/designs/)
-
-### Final experimental results
-
-- [Final summary - 15 configurations](results/final_summary.csv)
-- [Summary generation script](python/build_final_summary.py)
-
-The final summary contains 15 configurations and 50 fields,
-combining numerical accuracy, FPGA Quartus results
-and ASIC post-layout results.
-
-## 8. Optimization recommendation
-
-P1_C3 được đề xuất là cấu hình cân bằng giữa độ chính xác
-và chi phí phần cứng trong phạm vi khảo sát.
-
-| Metric | P1_C3 |
-|---|---:|
-| Input width | 10 bits |
-| Input fractional bits | 6 bits |
-| MAE | 0.01652622 |
-| Latency | 2 cycles |
-| Initiation interval | 1 cycle |
-| FPGA logic elements | 202 |
-| FPGA registers | 54 |
-| FPGA Fmax | 72.93 MHz |
-| ASIC post-layout core area | 25689.64 um2 |
-| ASIC estimated power at 50 MHz | 0.872 mW |
-| ASIC estimated post-layout Fmax | 100.10 MHz |
-
-Điều kiện lựa chọn MAE <= 0.02 là tiêu chí thực nghiệm
-được sử dụng để phân tích trade-off, không phải giới hạn
-bắt buộc của mọi ứng dụng MAC.
-
-Selection criteria:
-
-- MAE <= 0.02.
-- Functional verification PASS.
-- FPGA timing PASS at 50 MHz.
-- ASIC multicorner timing PASS at 50 MHz.
-
-Eligible configurations:
-P1_C3, P1_C4, P2_C3, P2_C4, P2_C5.
-
-P1_C3 has the lowest FPGA LE count and ASIC core area
-among these candidates. P2_C3 is an alternative
-with lower estimated ASIC power and higher ASIC Fmax.
-
-All five candidates have antenna violations.
-
-## 9. Repository structure
-
-    A9_MAC_Project/
-    ├── python/          # Reference model và numerical analysis
-    ├── rtl/             # MAC datapath
-    ├── tb/              # Verification testbenches
-    ├── vectors/         # Working test vectors
-    ├── scripts/         # Experiment automation
-    ├── results/         # Numerical, RTL, reference and final results
-    ├── fpga/
-    │   ├── modelsim/
-    │   ├── quartus/
-    │   └── de0_nano/
-    │       ├── demo/
-    │       ├── selftest/
-    │       └── benchmark/
-    ├── asic_physical/
-    │   ├── designs/
-    │   ├── scripts/
-    │   └── evidence/
-    ├── docs/
-    └── README.md
-
-## 10. Giới hạn thực nghiệm
-
-- FPGA board verification chưa được xác nhận.
-- ASIC power là giá trị ước lượng, không phải kết quả đo chip.
-- ASIC Fmax được ước lượng tại typical corner,
-  với điều kiện I/O delay cố định.
-- Một số cấu hình còn vi phạm multi-corner timing
-  hoặc antenna.
-- Kết quả GDSII phục vụ nghiên cứu và đánh giá thiết kế,
-  chưa phải tape-out sign-off.
-- Một số script phụ thuộc môi trường thực nghiệm gốc
-  và cần cấu hình lại đường dẫn khi tái lập.
-
-## 11. Tài liệu
-
-- [Experimental details](docs/experimental_details.md)
-
-- [Hướng dẫn tái lập thực nghiệm](docs/reproduction_guide.md)
-
-- [Experimental history](docs/experimental_history.md)
-
-## Final experimental figures
-
-The final figures are generated from
-`results/final_summary.csv`.
-
-All figures are exported as PNG images at 300 DPI.
-
-| Figure group | Directory | Figures |
+| Phân tích | Hàm mục tiêu | Kết quả |
 |---|---|---:|
-| FPGA Quartus | [FPGA figures](results/final_figures/fpga/) | 5 |
-| ASIC post-layout | [ASIC figures](results/final_figures/asic/) | 5 |
-| Pareto analysis | [Pareto figures](results/final_figures/pareto/) | 5 |
+| FPGA chính | Min MAE, LE; Max Fmax | 10/15 |
+| FPGA bổ sung | Min MAE, LE, Total Thermal Power; Max Fmax | 13/15 |
+| ASIC | Min MAE, Core Area, Power; Max Fmax | 9/10 khả thi |
 
-The final Pareto analysis identifies:
+Tập khả thi FPGA gồm 15 cấu hình đạt Timing tại 50 MHz. Tập khả thi ASIC gồm 10 cấu hình đạt Functional Verification và Multicorner Timing tại 50 MHz. Latency và Antenna không thuộc các hàm mục tiêu Pareto hiện tại. Phân tích FPGA có Power mang tính bổ sung do confidence Low.
 
-- FPGA: 10 Pareto-optimal configurations out of 15.
-- ASIC: 9 Pareto-optimal configurations out of 10
-  multicorner timing-feasible configurations.
-- Cross-platform eligible configurations: 5.
-- Recommended configuration: P1-C3.
+Tiêu chí lựa chọn đa nền tảng gồm MAE ≤ 0.02, Functional Verification PASS, FPGA Timing PASS và ASIC Multicorner Timing PASS tại 50 MHz; ưu tiên Core Area ASIC nhỏ nhất. Ngưỡng MAE là tiêu chí thực nghiệm, không phải yêu cầu bắt buộc của mọi ứng dụng.
 
-Pareto results:
-[pareto_summary.csv](results/final_figures/pareto/pareto_summary.csv).
+| Ứng viên | MAE | FPGA LE | ASIC Core Area (µm²) |
+|---|---:|---:|---:|
+| P1_C3 | 0.016526 | 202 | 25689.64 |
+| P1_C4 | 0.015649 | 224 | 32618.78 |
+| P2_C3 | 0.016526 | 224 | 27552.68 |
+| P2_C4 | 0.015649 | 249 | 35223.78 |
+| P2_C5 | 0.015588 | 303 | 56168.87 |
 
-The ASIC recommendation is for research evaluation,
-not tape-out readiness, due to remaining antenna violations.
+**P1_C3 là cấu hình đề xuất** theo tiêu chí trên, có Core Area ASIC và LE FPGA nhỏ nhất trong nhóm ứng viên.
+
+| Chỉ tiêu | P1_C3 |
+|---|---:|
+| FPGA LE / Register / 9-bit multiplier | 202 / 54 / 2 |
+| FPGA Fmax | 72.93 MHz |
+| FPGA Total Thermal Power | 112.32 mW |
+| FPGA Core Dynamic Power | 1.92 mW |
+| ASIC Core Area | 25689.64 µm² |
+| ASIC Estimated Power tại 50 MHz | 0.872 mW |
+| ASIC Estimated Fmax tại TT | 100.10 MHz |
+| Latency / II | 2 / 1 cycle |
+| Physical Functional Verification | PASS |
+| Physical Accuracy Verification | 10/10 batch PASS |
+| ASIC Antenna pin violation | 1 |
+
+P2_C3 là phương án thay thế nếu ưu tiên Power ASIC thấp hơn và Fmax ASIC cao hơn. Cả năm ứng viên còn Antenna violation, do đó không có ứng viên đáp ứng đồng thời tiêu chí hiện tại và yêu cầu Antenna-clean. P1_C3 không phải cấu hình tối ưu tuyệt đối hoặc thiết kế đã hoàn thành Sign-off.
+
+Nguồn: [Pareto chính](results/final_figures/pareto/pareto_summary.csv), [FPGA Pareto bổ sung](results/fpga_ppa_pareto.csv), [Cấu hình đề xuất](results/recommended_config_summary.csv).
+
+## 9. Kết quả tổng hợp và tái lập
+
+[Bảng tổng hợp cuối cùng](results/final_summary.csv) chứa 15 cấu hình và 59 trường dữ liệu. Để tái tạo từ kết quả đã lưu, thực hiện từ thư mục gốc:
+
+```sh
+python3 python/build_final_summary.py
+python3 python/finalize_fpga_ppa.py
+```
+
+Script thứ hai bổ sung các trường FPGA Power; không bỏ qua bước này khi tái tạo bảng hoàn chỉnh. Không cần chạy lại synthesis hoặc physical design để tổng hợp kết quả hiện có.
+
+| Nhóm biểu đồ | Thư mục | Số biểu đồ |
+|---|---|---:|
+| FPGA | [FPGA figures](results/final_figures/fpga/) | 5 |
+| ASIC | [ASIC figures](results/final_figures/asic/) | 5 |
+| Pareto | [Pareto figures](results/final_figures/pareto/) | 5 |
+| Thực nghiệm board | [Hardware figures](fpga/de0_nano/unified_accuracy/results/physical/final_summary/plots/) | 10 |
+
+## 10. Cấu trúc repository
+
+```text
+A9_MAC_Project/
+├── python/          # Golden Model và phân tích số học
+├── rtl/             # MAC Datapath
+├── tb/              # Testbench
+├── vectors/         # Test vector làm việc
+├── scripts/         # Script thực nghiệm
+├── results/         # Bảng kết quả và biểu đồ
+├── fpga/
+│   ├── modelsim/
+│   ├── quartus/
+│   └── de0_nano/
+│       ├── demo/
+│       ├── selftest/
+│       ├── benchmark/
+│       └── unified_accuracy/
+├── asic_physical/
+│   ├── designs/
+│   ├── scripts/
+│   └── evidence/
+├── docs/
+└── README.md
+```
+
+## 11. Giới hạn nghiên cứu
+
+- Sai số phụ thuộc tập dữ liệu và Output Q4.4; chưa khảo sát riêng chi phí phần cứng theo từng phương pháp Rounding và Overflow.
+- Functional Verification vật lý bao phủ 7/15 cấu hình; Accuracy Verification bao phủ năm cấu hình P1. Các cấu hình chưa thử trên board không được xem là FAIL.
+- Thực nghiệm board xác nhận chức năng và timing theo chu kỳ tại clock danh định, không đo trực tiếp Fmax hoặc công suất điện. Tài nguyên Benchmark và Unified Accuracy không thay thế PPA MAC độc lập.
+- FPGA Total Thermal Power bao gồm công suất tĩnh và I/O của device, không so sánh trực tiếp với ASIC Power như phép đo chuẩn hóa công nghệ.
+- ASIC PPA là kết quả ước lượng Post-layout; chưa chế tạo chip, chưa hoàn thành Sign-off.
+- Một số script phụ thuộc đường dẫn môi trường gốc; chưa xác nhận đầy đủ khả năng tái lập từ fresh clone.
+
+## 12. Tài liệu
+
+- [Điều kiện và phương pháp thực nghiệm](docs/experimental_details.md)
+- [Hướng dẫn tái lập thực nghiệm](docs/reproduction_guide.md)
+- [Lịch sử thực nghiệm](docs/experimental_history.md)
+- [Báo cáo kiểm chứng phần cứng](fpga/de0_nano/unified_accuracy/docs/HARDWARE_VERIFICATION_REPORT.md)

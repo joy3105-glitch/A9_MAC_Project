@@ -1102,3 +1102,194 @@ included in the Git repository.
 SHA256:
 
 de1c9df19376bb4ce6502d4d47203bbfb900b6f5cbfadb23551670ffbd6fa1f7
+
+## 18. Hoàn thiện FPGA Implementation và Power Sweep (tháng 12/2026)
+
+Các kết quả iCE40 tại mục 8 được giữ làm kết quả tham chiếu lịch sử. Nền tảng FPGA chính thức được chuyển sang Cyclone IV E EP4CE22F17C6 trên DE0-Nano, sử dụng Quartus Prime Lite 25.1std.
+
+### 18.1. FPGA Performance và Area
+
+Khảo sát MAC core độc lập trên toàn bộ 15 cấu hình P0–P2 × C1–C5, với target clock 50 MHz. Cả 15 cấu hình hoàn thành compilation và đáp ứng timing tại tần số mục tiêu.
+
+| Config | LE | Registers | 9-bit multiplier elements | Fmax (MHz) |
+|---|---:|---:|---:|---:|
+| P0_C1 | 73 | 24 | 1 | 81.79 |
+| P0_C2 | 183 | 28 | 1 | 58.85 |
+| P0_C3 | 204 | 32 | 2 | 54.61 |
+| P0_C4 | 223 | 36 | 2 | 55.21 |
+| P0_C5 | 263 | 44 | 2 | 53.93 |
+| P1_C1 | 80 | 38 | 1 | 116.71 |
+| P1_C2 | 182 | 46 | 1 | 76.95 |
+| P1_C3 | 202 | 54 | 2 | 72.93 |
+| P1_C4 | 224 | 62 | 2 | 70.86 |
+| P1_C5 | 281 | 78 | 2 | 67.49 |
+| P2_C1 | 94 | 40 | 1 | 120.44 |
+| P2_C2 | 200 | 48 | 1 | 74.31 |
+| P2_C3 | 224 | 56 | 2 | 74.48 |
+| P2_C4 | 249 | 64 | 2 | 66.23 |
+| P2_C5 | 303 | 80 | 2 | 63.77 |
+
+### 18.2. FPGA Power
+
+Assembler và Power Analyzer hoàn thành 15/15 cấu hình. Điều kiện ước lượng: clock 50 MHz, vectorless, core và input I/O toggle rate mặc định 12.5%, ambient temperature 25°C, junction temperature tự động, confidence Low, không có board thermal model.
+
+- Total thermal power: 104.65–115.02 mW.
+- Core dynamic power: 1.36–4.51 mW.
+- Core static power: 77.43–77.47 mW.
+- P1_C3: total thermal power 112.32 mW, core dynamic 1.92 mW, core static 77.45 mW, I/O thermal power 32.95 mW.
+
+Đây là kết quả ước lượng bằng công cụ, không phải công suất đo trực tiếp trên board. Không so sánh trực tiếp FPGA total thermal power với ASIC estimated power như hai phép đo cùng điều kiện.
+
+Nguồn: [FPGA Performance và Area](../results/fpga_performance_area.csv), [FPGA Power](../fpga/quartus/results/power/quartus_power_summary.csv), [FPGA PPA](../results/fpga_ppa_summary.csv).
+
+## 19. Hoàn thiện ASIC Physical Verification
+
+Kết quả chính thức mở rộng phạm vi Physical Design từ 6 cấu hình đại diện lên toàn bộ 15 cấu hình, như đã ghi tại mục 17. Post-layout functional simulation đạt 9825 checks, 0 errors; không sử dụng SDF timing annotation.
+
+| Config | Multicorner timing 50 MHz | Antenna pin violations |
+|---|---|---:|
+| P0_C1 | PASS | 0 |
+| P0_C2 | FAIL | 1 |
+| P0_C3 | FAIL | 1 |
+| P0_C4 | FAIL | 1 |
+| P0_C5 | FAIL | 1 |
+| P1_C1 | PASS | 0 |
+| P1_C2 | PASS | 0 |
+| P1_C3 | PASS | 1 |
+| P1_C4 | PASS | 2 |
+| P1_C5 | FAIL | 3 |
+| P2_C1 | PASS | 0 |
+| P2_C2 | PASS | 0 |
+| P2_C3 | PASS | 1 |
+| P2_C4 | PASS | 1 |
+| P2_C5 | PASS | 5 |
+
+Routing DRC, Magic DRC và LVS ghi nhận 0 lỗi cho cả 15 cấu hình. Typical timing đạt 15/15; multicorner timing đạt 10/15; antenna-clean đạt 5/15. CVC/ERC và KLayout DRC chưa được xác nhận đầy đủ. Có GDSII không đồng nghĩa đã hoàn thành sign-off.
+
+ASIC Fmax là giá trị ước lượng bằng clock-period sweep tại TT, 25°C, 1.8 V, I/O delay 4 ns; power được ước lượng tại 50 MHz. Core area khác với standard-cell area ở giai đoạn Pre-layout.
+
+Nguồn: [ASIC PPA](../results/asic_ppa_summary.csv), [Post-layout final summary](../asic_physical/evidence/summary/asic_postlayout_final_summary_all.csv).
+
+## 20. Chuẩn bị thực nghiệm DE0-Nano
+
+### 20.1. Streaming Benchmark
+
+Xây dựng hệ thống kiểm thử tích hợp MAC core, bộ dữ liệu kiểm thử, bộ điều khiển, bộ đếm và tín hiệu quan sát SignalTap. Mô phỏng trước khi nạp board đạt 15 cấu hình × 3 lần chạy, tổng cộng 45 lần chạy, 29475 kết quả đầu ra và 448560 checks, không ghi nhận lỗi.
+
+Benchmark compilation đạt 15/15; timing đạt 14/15 tại 50 MHz. Riêng P0_C5 có Fmax 46.87 MHz, setup slack -1.334 ns và TNS -8.555 ns. Đây là kết quả của hệ thống Benchmark, không phải MAC core độc lập tại mục 18.
+
+### 20.2. Chuẩn bị Bitstream
+
+Giai đoạn chuẩn bị ban đầu có 122 file SOF: 15 Functional, 50 Accuracy, 7 Functional tích hợp SignalTap và 50 Accuracy tích hợp SignalTap. Các file này được giữ làm bằng chứng lịch sử. Hệ thống Unified Accuracy phát triển sau đó thay thế nhu cầu sử dụng 50 Accuracy Bitstream riêng trong quy trình kiểm thử chính thức.
+
+Nguồn: [Hardware Test Guide](../fpga/de0_nano/benchmark/HARDWARE_TEST_GUIDE.md).
+
+## 21. Thực nghiệm vật lý trên DE0-Nano (hoàn thành ngày 16/12/2026)
+
+### 21.1. Functional Verification
+
+Thực nghiệm tại clock danh định 50 MHz trên 7 cấu hình: P0_C3, P1_C1–P1_C5 và P2_C3. Nhóm C3 khảo sát ảnh hưởng Pipeline; nhóm P1 khảo sát ảnh hưởng Bit-width.
+
+Mỗi cấu hình sử dụng 655 vector, nạp SOF qua USB-Blaster/JTAG, reset và khởi động bằng nút nhấn, quan sát LED và thu SignalTap capture. Dữ liệu capture được chuẩn hóa và đối chiếu với Fixed-point Golden Model, đồng thời kiểm tra số lượng dữ liệu, Latency và II.
+
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Cấu hình kiểm thử vật lý | 7/7 PASS |
+| Input vectors | 4585 |
+| Output checks | 4585 |
+| Input errors | 0 |
+| Output errors | 0 |
+| Timing errors trong capture | 0 |
+| II | 1 cycle |
+
+Latency P0/P1/P2 lần lượt là 1/2/3 cycles, tương ứng 20/40/60 ns tại clock danh định 50 MHz. Throughput trong điều kiện streaming liên tục là 50 MMAC/s. Tám cấu hình còn lại không thuộc tập Functional Verification vật lý đã chọn, không được coi là FAIL.
+
+Nguồn: [Functional summary](../fpga/de0_nano/benchmark/results/physical_test/functional_summary.csv).
+
+### 21.2. Phát triển Unified Accuracy Verification
+
+Unified Accuracy là hệ thống phục vụ thực nghiệm DE0-Nano, không phải kiến trúc MAC thứ tư. Hệ thống tích hợp năm MAC core P1_C1–P1_C5, RAM có thể cập nhật qua JTAG, ISSP để điều khiển và SignalTap để thu dữ liệu.
+
+RAM có 800 word × 41 bit; mỗi word gồm clear_acc (1 bit), A (16 bit), B (16 bit) và expected output (8 bit). Bộ chọn cấu hình đưa dữ liệu tới MAC core tương ứng. Python automation thực hiện cập nhật RAM, đọc lại đối chiếu, điều khiển bắt đầu, thu capture, chuẩn hóa và phân tích kết quả.
+
+Một Unified Bitstream hỗ trợ toàn bộ 50 batch, giảm số Bitstream riêng cần thiết từ 50 xuống 1 (98%). Đây là mức giảm số file cần dùng, không phải mức giảm thời gian thực nghiệm. Trong quá trình phát triển và khôi phục kết nối vẫn có các lần nạp lại Bitstream.
+
+### 21.3. Kết quả Unified Accuracy Verification
+
+Mỗi cấu hình có 10 batch; mỗi batch gồm 100 chuỗi MAC, mỗi chuỗi 8 vector. Tổng cộng 50 batch, 40000 vector và 5000 kết quả tích lũy cuối chuỗi.
+
+| Chỉ tiêu | Kết quả |
+|---|---:|
+| Cấu hình P1 | 5/5 PASS |
+| Batch | 50/50 PASS |
+| MAC vector operations | 40000 |
+| Final samples | 5000 |
+| Bit-exact matches với Golden Model | 5000/5000 |
+| Golden Model mismatches | 0 |
+| RAM bits đối chiếu | 1640000 |
+| RAM readback errors | 0 |
+| Evidence hashes kiểm tra | 150 |
+
+| Config | MAE | RMSE | Max Error |
+|---|---:|---:|---:|
+| C1 | 0.099481 | 0.124487 | 0.447918 |
+| C2 | 0.028077 | 0.035279 | 0.114582 |
+| C3 | 0.016526 | 0.019580 | 0.049307 |
+| C4 | 0.015649 | 0.018126 | 0.036253 |
+| C5 | 0.015588 | 0.018021 | 0.031324 |
+
+Các chỉ số sai số được tính so với Floating-point Reference; kết quả từ board khớp các chỉ số tính lại bằng Python trên cùng tập dữ liệu. Bit-exact equivalence với Fixed-point Golden Model không có nghĩa sai số so với Floating-point Reference bằng 0.
+
+Tổng thời gian ghi nhận cho 50 batch là 603.571 s (gồm batch đầu 12.107 s và 49 batch còn lại 591.464 s). Không dùng giá trị này làm thời gian xử lý riêng của MAC core.
+
+### 21.4. Tổng kết và bằng chứng
+
+Hai nội dung thực nghiệm vật lý có tổng cộng 44585 MAC vector operations. Hardware Final Acceptance: PASS. Tài nguyên hệ thống kiểm thử không thay thế PPA của MAC core độc lập. Thực nghiệm không đo trực tiếp Power hoặc Fmax cực đại trên board.
+
+- [Hardware Verification Report](../fpga/de0_nano/unified_accuracy/docs/HARDWARE_VERIFICATION_REPORT.md)
+- [Hardware final acceptance](../fpga/de0_nano/unified_accuracy/results/physical/final_summary/hardware_final_acceptance.json)
+- [Accuracy configuration summary](../fpga/de0_nano/unified_accuracy/results/physical/final_summary/hardware_accuracy_config_summary.csv)
+- [Python–FPGA comparison](../fpga/de0_nano/unified_accuracy/results/physical/final_summary/python_fpga_accuracy_comparison.csv)
+- [Evidence manifest](../fpga/de0_nano/unified_accuracy/results/physical/final_summary/accuracy_evidence_manifest.csv)
+- [Hardware figures](../fpga/de0_nano/unified_accuracy/results/physical/final_summary/plots/)
+
+## 22. Tổng hợp kết quả và lựa chọn cấu hình cuối cùng
+
+### 22.1. Final Summary và Pareto
+
+Bảng final_summary.csv được hoàn thiện với 15 cấu hình và 59 trường dữ liệu. Quy trình tổng hợp sử dụng build_final_summary.py rồi finalize_fpga_ppa.py theo đúng thứ tự.
+
+Pareto chính thức trên FPGA sử dụng ba mục tiêu: minimize MAE, minimize LE và maximize Fmax. Trong 15 cấu hình đáp ứng compilation và timing 50 MHz, có 10 cấu hình không bị chi phối. Khảo sát bổ sung thêm minimize total thermal power có 13/15 cấu hình không bị chi phối; cần lưu ý confidence Low của Power Analyzer.
+
+Pareto ASIC Post-layout sử dụng bốn mục tiêu: minimize MAE, minimize core area, minimize power và maximize estimated Fmax. Trong 10 cấu hình đáp ứng functional verification và multicorner timing 50 MHz, có 9 cấu hình không bị chi phối. Antenna và Latency không phải mục tiêu hoặc điều kiện lọc của các phân tích Pareto này.
+
+Nguồn: [Final summary](../results/final_summary.csv), [Pareto summary](../results/final_figures/pareto/pareto_summary.csv), [FPGA Pareto bổ sung](../results/fpga_ppa_pareto.csv).
+
+### 22.2. Cấu hình đề xuất
+
+Áp dụng MAE <= 0.02, functional simulation PASS, FPGA timing 50 MHz PASS và ASIC multicorner timing 50 MHz PASS, thu được năm ứng viên: P1_C3, P1_C4, P2_C3, P2_C4, P2_C5. Ngưỡng MAE là tiêu chí thực nghiệm, không phải yêu cầu bắt buộc của đề tài.
+
+P1_C3 được đề xuất theo ưu tiên giảm ASIC core area trong nhóm ứng viên, đồng thời có FPGA LE thấp nhất trong nhóm và Latency 2 cycles.
+
+| Metric | P1_C3 | P2_C3 |
+|---|---:|---:|
+| MAE | 0.016526 | 0.016526 |
+| FPGA LE | 202 | 224 |
+| FPGA Fmax (MHz) | 72.93 | 74.48 |
+| ASIC core area (um2) | 25689.64 | 27552.68 |
+| ASIC power tại 50 MHz (mW) | 0.872 | 0.724 |
+| ASIC estimated Fmax (MHz) | 100.10 | 116.41 |
+| Latency (cycles) | 2 | 3 |
+| II (cycles) | 1 | 1 |
+
+P2_C3 là lựa chọn thay thế khi ưu tiên ASIC power và estimated Fmax. P2_C4 có ASIC estimated Fmax cao nhất trong nhóm; P2_C5 có MAE thấp nhất. Cả năm ứng viên còn Antenna violations; P1_C3 có một Antenna pin violation. Nếu bổ sung điều kiện antenna-clean, không còn ứng viên nào thỏa toàn bộ tiêu chí trên. Không kết luận P1_C3 tối ưu tuyệt đối hoặc đủ điều kiện tape-out.
+
+## 23. Tổng kết giai đoạn kỹ thuật và hoàn thiện tài liệu
+
+Tại thời điểm hoàn thành thực nghiệm ngày 16/12/2026, các nội dung thiết kế, kiểm chứng, khảo sát số học, FPGA/ASIC PPA, Physical Verification, thực nghiệm DE0-Nano, Pareto và lựa chọn cấu hình đã có kết quả trong phạm vi nghiên cứu.
+
+Mã nguồn và bằng chứng kỹ thuật được đồng bộ tại commit `0a26a6c5ae82e3e1c1522c4a43b198d59d7894bc` (Complete DE0-Nano functional and unified accuracy verification).
+
+Giai đoạn tiếp theo tập trung chuẩn hóa README, Experimental Details, Reproduction Guide, Experimental History và Hardware Verification Report; sau đó hoàn thiện báo cáo đồ án và slide bảo vệ. Chưa xác nhận tái lập toàn bộ flow từ Fresh Clone, chưa chế tạo chip và chưa đo trực tiếp công suất phần cứng. Các giới hạn này cần được trình bày trong báo cáo cuối cùng.
+
+Các mục 1–17 được giữ nguyên như hồ sơ lịch sử. Khi có khác biệt về phạm vi, trạng thái hoặc số liệu giữa các giai đoạn, sử dụng các kết quả chính thức ở mục 18–23 và [README](../README.md), [Experimental Details](experimental_details.md). Hướng dẫn vận hành hiện hành xem [Reproduction Guide](reproduction_guide.md). Giá trị SHA256 của archive ASIC ghi ở mục 17.5 được bảo toàn theo lịch sử nhưng cần đối chiếu trực tiếp với archive trước khi sử dụng làm bằng chứng toàn vẹn.
