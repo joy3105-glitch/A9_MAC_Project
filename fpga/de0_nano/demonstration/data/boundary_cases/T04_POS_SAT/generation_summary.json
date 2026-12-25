@@ -1,0 +1,28 @@
+{
+  "case": "T04_POS_SAT",
+  "configuration": "P1_C3",
+  "input_width": 10,
+  "input_frac": 6,
+  "acc_width": 23,
+  "acc_frac": 12,
+  "output_width": 8,
+  "output_frac": 4,
+  "vectors": 800,
+  "samples": 100,
+  "clear_acc_count": 100,
+  "memory_width": 41,
+  "memory_depth": 800,
+  "memory_bits": 32800,
+  "float_reference": 49.0,
+  "expected_code": 127,
+  "expected_fixed": 7.9375,
+  "scope": "DATA_GENERATION_ONLY",
+  "status": "PASS",
+  "sha256": {
+    "batch_00.csv": "59720b1616fd16b7ad3fea6a734655503e22677b6c1bcb4cdfb07b3095a47bdf",
+    "batch_00.hex": "3e174463ea5f47fb2b49bc2c41b7b38d5b1a9a2f0dcc8b1c60e467834c979d76",
+    "batch_00.mif": "2e65bec1f5a814708aaddb34295656e79aef46ee8d0f77e03f1fb484b8682054",
+    "boundary_detailed.csv": "a77b8786c623a0e0340b7baf94bb5932d3d70788232dda385ebebf8f2961ea35",
+    "boundary_reference.csv": "a8264c9854269990e87d395dee3770b4bfe195bda5e466b1f1c66efbdb60f160"
+  }
+}

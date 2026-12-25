@@ -1,0 +1,28 @@
+{
+  "case": "T07_NEG_TIE",
+  "configuration": "P1_C3",
+  "input_width": 10,
+  "input_frac": 6,
+  "acc_width": 23,
+  "acc_frac": 12,
+  "output_width": 8,
+  "output_frac": 4,
+  "vectors": 800,
+  "samples": 100,
+  "clear_acc_count": 100,
+  "memory_width": 41,
+  "memory_depth": 800,
+  "memory_bits": 32800,
+  "float_reference": -0.03125,
+  "expected_code": -1,
+  "expected_fixed": -0.0625,
+  "scope": "DATA_GENERATION_ONLY",
+  "status": "PASS",
+  "sha256": {
+    "batch_00.csv": "998ce9fd42dae78f2610abc0853321c8738cdb4ecf30810e7a150866c056f66e",
+    "batch_00.hex": "71c42eecef4806be4568b45bb7d00b7de84b23d4cb6cce0135102d6ae450dd8d",
+    "batch_00.mif": "23d1a83905e257e671c40dab6a6ec267ff5bc406911254a77faeecae5471add8",
+    "boundary_detailed.csv": "63927fbaeb5d1b6322fd41cf1ffff112d74a6847fec9876d513fe07ab01022fd",
+    "boundary_reference.csv": "0b7e452125722dae92b8c6ef305268c7fa7b48cac7926b8d89403934db72a9ef"
+  }
+}
