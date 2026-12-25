@@ -3,12 +3,12 @@
     "functional": {
         "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
         "expected_configurations": 7,
-        "passed_configurations": 0,
+        "passed_configurations": 7,
         "failed_configurations": 0,
-        "not_tested_configurations": 7,
+        "not_tested_configurations": 0,
         "expected_vectors": 4585,
-        "verified_vectors": 0,
-        "status": "NOT_TESTED"
+        "verified_vectors": 4585,
+        "status": "PASS"
     },
     "accuracy": {
         "data_source": "USER_SUPPLIED_FPGA_CAPTURE",
@@ -23,5 +23,11 @@
         "captured_samples": 0,
         "status": "NOT_TESTED"
     },
-    "overall_status": "NOT_TESTED"
+    "overall_status": "INCOMPLETE",
+    "scope": "LEGACY_BENCHMARK_WORKFLOW",
+    "note": "Legacy accuracy workflow was superseded by Unified Accuracy Verification.",
+    "official_final_acceptance": {
+        "path": "fpga/de0_nano/unified_accuracy/results/physical/final_summary/hardware_final_acceptance.json",
+        "status": "PASS"
+    }
 }

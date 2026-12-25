@@ -1,0 +1,27 @@
+{
+    "configuration": "P0_C3",
+    "clock_mhz": 50,
+    "expected_vectors": 655,
+    "input_vectors": 655,
+    "output_vectors": 655,
+    "expected_latency": 1,
+    "measured_latencies": [
+        1
+    ],
+    "expected_ii": 1,
+    "measured_input_ii": [
+        1
+    ],
+    "measured_output_ii": [
+        1
+    ],
+    "throughput_mmac_s": 50.0,
+    "input_errors": 0,
+    "output_errors": 0,
+    "timing_errors": 0,
+    "hardware_pass": 1,
+    "hardware_fail": 0,
+    "capture_file": "/home/joy/A9_MAC_Project/fpga/de0_nano/benchmark/results/physical_test/functional/P0_C3_capture.csv",
+    "status": "PASS",
+    "errors": []
+}
