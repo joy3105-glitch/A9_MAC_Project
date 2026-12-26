@@ -1,0 +1,8 @@
+{
+  "test": "C3_Batch_07",
+  "configuration": "P1_C3",
+  "batch": 7,
+  "boundary_case": null,
+  "bitstream_sha256": "906b5e047558ca613252ff143fd2c18c0280e52f266b1c531e309675441caa40",
+  "scope": "ADDITIONAL_DEMONSTRATION"
+}

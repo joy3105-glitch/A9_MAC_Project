@@ -1,0 +1,10 @@
+{
+  "configuration": "P1_C3",
+  "batch": 5,
+  "total_words": 800,
+  "total_bits": 32800,
+  "matched_words": 800,
+  "word_errors": 0,
+  "bit_errors": 0,
+  "status": "PASS"
+}

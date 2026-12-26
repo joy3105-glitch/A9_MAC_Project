@@ -133,3 +133,52 @@ The Windows Quartus and hardware package paths
 are defined in hardware_demo.py.
 
 Update these paths when moving to another computer.
+
+## Hardware Verification Evidence
+
+Physical DE0-Nano tests performed on 2026-12-25:
+
+- Board: Terasic DE0-Nano (EP4CE22F17C6)
+- Architecture: P1_C3
+- Nominal clock: 50 MHz
+- Hardware runs: 17/17 PASS
+- Verified MAC outputs: 13,600
+- Final accumulation samples: 1,700
+- Golden model mismatches: 0
+- Input/output/timing errors: 0
+- Memory word/bit errors: 0
+- Latency: 2 clock cycles
+- Initiation Interval: 1 clock cycle
+
+The 17 runs include ten individual boundary tests,
+one combined boundary test and six C3 batch runs.
+C3 Batch 04 was executed twice.
+
+### Published evidence
+
+- [Hardware summary](results/demo_hardware_summary.csv)
+- [Raw and normalized captures](results/)
+- [SHA256 manifest](results/hardware_evidence_SHA256SUMS.txt)
+
+Each run includes the original SignalTap CSV,
+normalized capture, input vectors, reference data,
+analysis results and memory readback summary.
+
+The 154 evidence files were verified before publication.
+Dry-run results and temporary workspace files are excluded.
+
+These additional demonstration runs are separate
+from the official 44,585 MAC operations.
+
+Boundary tests intentionally exercise saturation.
+Their numerical errors do not indicate functional
+verification failures when the outputs match
+the fixed-point golden model.
+
+### Integrity verification
+
+From the repository root, run:
+
+    sha256sum -c fpga/de0_nano/demonstration/results/hardware_evidence_SHA256SUMS.txt
+
+Expected result: 154/154 files OK.
